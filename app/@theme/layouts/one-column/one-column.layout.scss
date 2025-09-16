@@ -1,0 +1,147 @@
+@import '../../styles/themes';
+@import '~bootstrap/scss/mixins/breakpoints';
+@import '~@nebular/theme/styles/global/breakpoints';
+
+// @include nb-install-component() {
+//   .menu-sidebar ::ng-deep .scrollable {
+//     padding-top: 0.5rem;
+//     scrollbar-width: thick; // For Firefox
+//     scrollbar-color: #4e59a1 transparent; // For Firefox (thumb color, track color)
+//   }
+
+//   .menu-sidebar.expanded {
+//     width: 14rem;
+//     // background-color: black;
+
+//     ::ng-deep .main-container {
+//       width: 14rem;
+
+//       .scrollable {
+//         width: 14rem;
+
+//         nb-menu {
+
+//           .menu-item {
+          
+//           a {
+          
+//           font-family: Open Sans, sans-serif;
+          
+//           font-size: 0.8125rem;
+          
+//           font-weight: 600;
+          
+//           line-height: .8rem;
+          
+//           padding: 0.4rem .9rem;
+          
+//           .menu-icon {
+          
+//           font-size:0.9rem;
+          
+//           }
+          
+//           .menu-items {
+          
+//           background-color: transparent;
+          
+//           margin: 0;
+          
+//           padding: 0 0.7rem;
+          
+//           }
+          
+//           }
+          
+//           .menu-items {
+          
+//           background-color: transparent;
+          
+//           margin: 0;
+          
+//           padding: 0 0.7rem;
+          
+//           }
+//           a:not([href]) .menu-title {
+//             color: grey !important;
+//             cursor: default; // optional: make it look disabled
+//           }
+          
+//           }
+          
+//           }
+        
+//       }
+      
+//     }
+//     ::ng-deep nb-theme-dark nb-toast.status-warning {
+//       color: black !important; // sets message color
+//     }
+    
+//     ::ng-deep nb-theme-dark nb-toast.status-warning .title {
+//       color: black !important; // sets title color
+//     }
+    
+//     ::ng-deep nb-theme-dark nb-toast.status-warning .message {
+//       color: black !important; // sets message color (if wrapped in .message)
+//     }
+    
+    
+    
+//   }
+// }
+
+@include nb-install-component() {
+  .menu-sidebar ::ng-deep .scrollable {
+    padding-top: 0.5rem;
+    scrollbar-width: thick; // For Firefox
+    scrollbar-color: #4e59a1 transparent; // For Firefox (thumb color, track color)
+  }
+
+  .menu-sidebar.expanded {
+    width: 14rem;
+
+    ::ng-deep .main-container {
+      width: 14rem;
+
+      .scrollable {
+        width: 14rem;
+
+        nb-menu {
+          .menu-item {
+            a {
+              font-family: Open Sans, sans-serif;
+              font-size: 0.8125rem;
+              font-weight: 600;
+              line-height: 0.8rem;
+              padding: 0.4rem 0.9rem;
+
+              .menu-icon {
+                font-size: 0.9rem;
+              }
+
+              .menu-items {
+                background-color: transparent;
+                margin: 0;
+                padding: 0 0.7rem;
+              }
+            }
+
+            .menu-items {
+              background-color: transparent;
+              margin: 0;
+              padding: 0 0.7rem;
+            }
+
+            a:not([href]) .menu-title {
+              color: grey !important;
+              cursor: default;
+            }
+          }
+        }
+      }
+    }
+
+  
+  }
+}

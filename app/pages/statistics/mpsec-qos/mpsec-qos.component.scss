@@ -1,0 +1,49 @@
+@import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+
+  nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    nb-select {
+      flex-basis: 30%;
+      min-width: 125px;
+    }
+
+    input {
+      min-width: 225px;
+    }
+
+    button {
+      padding: 0.25rem 0.5rem;
+      font-size: 1.25rem;
+    }
+  }
+
+  nb-card-body {
+    overflow: visible;
+
+    ng-select {
+      // flex-basis: 20%;
+      // min-width: 200px;
+      font-size: 0.75rem;
+    }
+  }
+}
+nb-icon.pull-right {
+  height: 28px;
+  width: 28px;
+}
+img.csv-img {
+  width: 28px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+img.pdf-img {
+  width: 28px;
+  margin-left: 15px;
+  cursor: pointer;
+}

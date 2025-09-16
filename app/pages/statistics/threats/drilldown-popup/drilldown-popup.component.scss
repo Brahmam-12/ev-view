@@ -1,0 +1,97 @@
+@import "../../../../@theme/styles/themes.scss";
+
+@include nb-install-component() {
+  nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    nb-select {
+      flex-basis: 30%;
+      min-width: 125px;
+    }
+
+    input {
+      min-width: 225px;
+    }
+  }
+}
+
+:host ::ng-deep ng2-smart-table {
+  table tr th,
+  table tr td {
+    padding: 0.2rem 0.5rem;
+    font-size: 13px;
+    line-height: -1px;
+    border: none;
+    border-right: 1px solid #ddd;
+  }
+  table tbody tr th,
+  table tbody tr td {
+    border: 1px solid #ddd;
+  }
+
+  table tr.ng2-smart-titles th {
+    padding: 0.25rem 0.75rem;
+    font-size: 13px;
+    padding-right: 0.75rem !important;
+  }
+
+  table tr.ng2-smart-titles th a {
+    padding-right: 0.5rem !important;
+    font-size: 15px;
+  }
+
+  input {
+    color: #1a2138;
+  }
+
+  table thead {
+    position: sticky;
+    top: 0;
+    list-style: none;
+    border: none;
+    z-index: 1; /* Ensure the header is above the scrollable body */
+  }
+}
+
+.table-container {
+  max-height: 55rem;
+  overflow-y: auto;
+}
+
+.smart-table-card-body {
+  overflow: auto;
+  padding: 0px 2px 8px 8px;
+}
+
+
+nb-icon {
+  cursor: pointer;
+}
+
+nb-icon.pull-right {
+  height: 28px;
+  width: 28px;
+  margin-left: 15px;
+}
+
+img.csv-img {
+  width: 28px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+img.pdf-img {
+  width: 28px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+.right-header {
+  display: flex;
+  gap: 35px;
+}
+.type{
+    color: orangered;
+}

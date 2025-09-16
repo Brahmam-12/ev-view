@@ -1,0 +1,61 @@
+<div class="header-container">
+  <div class="logo-container">
+    <a (click)="toggleSidebar()" href="#" class="sidebar-toggle"><nb-icon icon="menu-2-outline"></nb-icon></a>
+    <a class="logo" href="#" (click)="navigateHome()">EnterpriseView</a>
+    <br>
+    <span class="version">Version {{version}}</span>
+  </div>
+</div>
+
+<div class="header-container">
+  <nb-actions size="small">
+    <nb-action *ngIf="router.url.includes('/pages/analytics') || router.url.includes('/pages/statistics') ||   router.url.includes('/pages/dlp-report') || router.url.includes('/pages/ssl-vpn-stats')  || router.url.includes('/pages/web-filter') || router.url.includes('/pages/ddos') || router.url.includes('/pages/ips') || router.url.includes('/pages/ids') || router.url.includes('/pages/login-stats') || router.url.includes('/pages/user-config') || router.url.includes('/pages/blocked-data') || router.url.includes('/pages/threat-overview-dashboard') || router.url.includes('/pages/user-web-usage')">
+      <ng-select class="custom" [items]="currentAllDevices" bindLabel="device_name" bindValue="device_id" [(ngModel)]="selectedDevice" (change)="updateDisplayedData(selectedDevice)" (clear)="updateDisplayedData('undefined')" placeholder="Select a FatPipe...">
+      </ng-select>
+    </nb-action>
+
+    <nb-action *ngIf="router.url.includes('/pages/user-web-usage')" style="gap: 10px;">
+      <ng-select class="custom" [items]="currentAllUsers" bindLabel="label_name" bindValue="user_ip" [(ngModel)]="currentUser" (change)="updateDisplayedDataUser(currentUser)" (clear)="updateDisplayedDataUser('undefined')" placeholder="Select a User...">
+      </ng-select>
+      <!-- <button nbButton (click)="setBlockState()"  [ngClass]="{'blocked-btn': !blockedState, 'unblocked-btn': blockedState }" style="padding: 10px 8px;">
+        {{ blockedState ? 'Unblock' : 'Block' }}
+      </button> -->
+    </nb-action>
+
+    <!-- <nb-action *ngIf="router.url.includes('/pages/user-web-usage')" style="gap: 10px;">
+      <ng-select class="default" size="tiny" [items]="typeOfAlert" bindLabel="name" bindValue="value" [(ngModel)]="selectedAlert" placeholder='Select an alert type'>
+      </ng-select>
+      <button nbButton status="primary" style="padding: 10px 8px;" (click)="sendFunction()" >Send</button>
+    </nb-action> -->
+    <!-- <nb-action>
+      <div class="popover-container">
+        <nb-icon icon="alert-triangle-outline" nbTooltipPlacement="bottom" [nbPopover]="componentList"></nb-icon>
+      </div>
+    </nb-action> -->
+
+    <nb-action *ngIf="isShow" (click)="openFullscreen()">
+      <nb-icon nbTooltip="View FullScreen" nbTooltipStatus="primary" icon="expand-outline" icon-height="50em" icon-width="50em"></nb-icon>
+    </nb-action>
+    <nb-action *ngIf="!isShow" (click)="closeFullscreen()">
+      <nb-icon nbTooltip="Exit FullScreen" nbTooltipStatus="primary" icon="collapse-outline" icon-height="50em" icon-width="50em"></nb-icon>
+    </nb-action>
+
+    <nb-action class="control-item">
+      <nb-select [selected]="currentTheme" (selectedChange)="changeTheme($event)" status="primary" size="small">
+        <nb-option *ngFor="let theme of themes" [value]="theme.value">{{ theme.name }}</nb-option>
+      </nb-select>
+    </nb-action>
+
+    <nb-action class="control-item">
+      <nb-select [selected]="currentTime" (change)="updateTimeData(currentTime)" (selectedChange)="changeTime($event)" status="primary" size="small">
+        <nb-option *ngFor="let times of times" [value]="times.value">{{ times.name }}</nb-option>
+      </nb-select>
+    </nb-action>
+    <nb-action (click)="openPdfManual()">
+      <img [src]="iconPath" class="pdf-icon" />
+    </nb-action>
+    <nb-action class="user-action" *nbIsGranted="['view', 'user']">
+      <nb-user [nbContextMenu]="userMenu" onlyPicture="false" [name]="user?.username"></nb-user>
+    </nb-action>
+  </nb-actions>
+</div>

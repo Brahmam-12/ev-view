@@ -1,0 +1,132 @@
+<div class="row">
+    <div class="col-md-12 spacing">
+      <button class="font" nbButton size="small" routerLink="/pages/statistics/application">Application</button>
+      <span style="font-weight: 700;"> / </span>
+      <button class="font" nbButton size="small" style="color:blue" disabled
+        routerLink="/pages/details-pages/top-host">Top Patterns</button>
+    </div>
+    <div class="col-md-12">
+      <nb-card>
+        <nb-card-header>
+          <span style="font-size:20px">Top Patterns</span>
+          <div>
+            <a class="header-link" routerLink="/pages/details-pages/top-conversations"
+            [queryParams]="{timePeriod:selectedItem,value:'pattern_name',fromDateTime:patterns_start_time,toDateTime:patterns_end_time}">Top-Conversations</a>&nbsp; &nbsp; &nbsp; 
+            <nb-select [(ngModel)]="selectedItem" size="small" (selectedChange)="getData(selectedItem)">
+              <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+            </nb-select>
+          </div>       
+        </nb-card-header>
+        <nb-card-header  *ngIf="selectedItem=='custom'?true:false">  
+          <span class="align-items:pull-right">
+          <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="patternsDateTimePickerFrom" [(ngModel)]="patterns_start_time">
+            <nb-date-timepicker #patternsDateTimePickerFrom singleColumn  [step]="10" ></nb-date-timepicker>   &nbsp;
+            <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="patternsDateTimePickerTo" [(ngModel)]="patterns_end_time">
+            <nb-date-timepicker  #patternsDateTimePickerTo  singleColumn  [step]="10" ></nb-date-timepicker> &nbsp;
+            <button class="view-btn" nbButton size="tiny" status="primary" (click)="customizePatterns()">View</button>                         
+          </span>                        
+        </nb-card-header>
+      </nb-card>
+    </div>
+    <div class="col-lg-12 col-xl-6">
+      <nb-card size="medium">
+        <nb-card-header>
+          <span>Top Inbound Patterns</span>
+          <div class="pdf-chart">
+            <nb-icon class="pull-right"(click)="printChart('top-patterns-inbound',selectedItem,'Top Patterns Inbound',patterns_start_time,patterns_end_time)"icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('top-patterns-inbound',selectedItem,'Top Patterns Inbound',patterns_start_time,patterns_end_time)"  [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+          </div>
+        </nb-card-header>
+        <nb-card-body>
+          <div id="top-patterns-inbound" echarts [options]="options" [merge]="inboundHostsOption" (chartInit)="onInboundHostsChartInit($event)"
+            [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+    <div class="col-lg-12 col-xl-6">
+      <nb-card size="medium">
+        <nb-card-header>
+          <span>Top Outbound Patterns</span>
+          <div class="pdf-chart">
+            <nb-icon class="pull-right"(click)="printChart('top-patterns-outbound',selectedItem,'Top Patterns Outbound',patterns_start_time,patterns_end_time)"icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('top-patterns-outbound',selectedItem,'Top Patterns Outbound',patterns_start_time,patterns_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+          </div>
+        </nb-card-header>
+        <nb-card-body>
+          <div id="top-patterns-outbound" echarts [options]="options" [merge]="outboundHostsOption" (chartInit)="onOutboundHostsChartInit($event)"
+            [loading]="loading1" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+    <div class="col-lg-12 col-xl-12">
+      <nb-card>
+        <nb-card-header>
+          <span>Top Inbound Patterns</span>
+          <div class="print-csv-pdf">
+            <!-- <input size="tiny" class="search" nbInput type="text" [(ngModel)]="inbound" placeholder="Search"/>  -->
+            <nb-icon class="pull-right" (click)="printTable('Top-Inbound-Patterns',selectedItem,'Top Inbound Patterns',patterns_start_time,patterns_end_time)"icon="printer-outline" size="small"></nb-icon>
+            <img class="pdf-img" (click)="pdfTable('Top-Inbound-Patterns',selectedItem,'Top Inbound Patterns',patterns_start_time,patterns_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+            <img class="csv-img" (click)="cvsDownload('Top-Inbound-Patterns')"  [src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+          </div>
+        </nb-card-header>
+        <nb-card-body [nbSpinner]="loading2" nbSpinnerStatus="primary" nbSpinnerSize="small" class="table-card-body">
+          <!-- <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+            <thead>
+              <tr>
+                <th scope="col">Patterns</th>
+                <th scope="col">Usage</th>
+                <th scope="col">Packets</th>
+                <th scope="col">Flows</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let inboundtable of inboundTable | customerFilter:inbound">
+                <td><a routerLink="/pages/details-pages/top-patterns-details"
+                    [queryParams]="{ip:inboundtable.pattern_name,timePeriod:selectedItem}">{{inboundtable.pattern_name}}</a></td>
+                <td>{{inboundtable.total_bytes}}</td>
+                <td>{{inboundtable.packets}}</td>
+                <td>{{inboundtable.flows}}</td>
+              </tr>
+            </tbody>
+          </table> -->
+          <ng2-smart-table [settings]="settings" [source]="source"></ng2-smart-table>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  
+    <div class="col-lg-12 col-xl-12">
+      <nb-card>
+        <nb-card-header>
+          <span>Top Outbound Patterns</span>
+          <div class="print-csv-pdf">
+            <!-- <input size="tiny" class="search" nbInput type="text" [(ngModel)]="outbound" placeholder="Search"/>  -->
+            <nb-icon class="pull-right" (click)="printTable('Top-Outbound-Patterns',selectedItem,'Top Outbound Patterns',patterns_start_time,patterns_end_time)"icon="printer-outline" size="small"></nb-icon>        
+               <img class="pdf-img" (click)="pdfTable('Top-Outbound-Patterns',selectedItem,'Top Outbound Patterns',patterns_start_time,patterns_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"  alt="">
+               <img class="csv-img" (click)="cvsDownload('Top-Outbound-Patterns')" [src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+              </div>
+        </nb-card-header>
+        <nb-card-body [nbSpinner]="loading3" nbSpinnerStatus="primary" nbSpinnerSize="small" class="table-card-body">
+          <!-- <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+            <thead>
+              <tr>
+                <th scope="col">Patterns</th>
+                <th scope="col">Usage</th>
+                <th scope="col">Packets</th>
+                <th scope="col">Flows</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let outboundtable of outboundTable  | customerFilter:outbound">
+                <td><a routerLink="/pages/details-pages/top-patterns-details"
+                    [queryParams]="{ip:outboundtable.pattern_name,timePeriod:selectedItem}">{{outboundtable.pattern_name}}</a></td>
+                <td>{{outboundtable.total_bytes}}</td>
+                <td>{{outboundtable.packets}}</td>
+                <td>{{outboundtable.flows}}</td>
+              </tr>
+            </tbody>
+          </table> -->
+          <ng2-smart-table [settings]="settings1" [source]="source1"></ng2-smart-table>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>

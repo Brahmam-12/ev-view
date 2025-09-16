@@ -1,0 +1,173 @@
+<div class="row" *ngIf="type != 'app'">
+  <div class="col-xl-12" *ngIf="sslvpnchart">
+    <nb-card size="medium" style="height:30rem; margin: 0px;">
+      <nb-card-header>
+        <span>User Login Hours</span>
+        <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" aria-label="Close" (click)="cancel()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <!-- <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem3" size="tiny" (selectedChange)="getPatterns(selectedItem3)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+        </div> -->
+      </nb-card-header>
+      <nb-card-body>
+        <div id="chart-container" style="height: 400px; width: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-md-12">
+    <nb-card class="table-container">
+      <nb-card-header>
+        <span [innerHTML]="header">
+          <span class="type" *ngIf="data.name != 'No Data'"></span>
+        </span>
+        <div class="right-header">
+          <div >
+            <nb-icon class="pull-right" (click)="printTable()"icon="printer-outline" size="small"></nb-icon>
+            <img class="pdf-img" (click)="pdfTable()" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+            <img class="csv-img" (click)="cvsDownload()"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+          </div>
+          <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" aria-label="Close" (click)="cancel()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </nb-card-header>
+
+      <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="smart-table-card-body">
+        <!-- <cdk-virtual-scroll-viewport itemSize="50" class="example-viewport" (scrolledIndexChange)="onScroll()"> -->
+          <ng2-smart-table [settings]="settings" [source]="source"></ng2-smart-table>
+        <!-- </cdk-virtual-scroll-viewport> -->
+
+        <!-- <div *ngIf="!drillDownData.length" class="no-data-message">
+          No data available
+        </div> -->
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+</div>
+
+<div class="row" *ngIf="type === 'app'">
+  <div class="col-md-12">
+    <nb-card class="table-container">
+      <nb-card-header>
+        <span>User- Session Details / <span [ngClass]="{ 'text-primary': !isDark }">{{name}}</span></span>
+        <div class="right-header">
+          <div >
+            <nb-icon class="pull-right" (click)="printTable('sessions')"icon="printer-outline" size="small"></nb-icon>
+            <img class="pdf-img" (click)="pdfTable('sessions')" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+            <img class="csv-img" (click)="cvsDownload('sessions')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+          </div>
+          <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" aria-label="Close" (click)="cancel()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="smart-table-card-body">
+        <ng2-smart-table [settings]="settings1" [source]="source1"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-md-12">
+    <nb-card class="table-container">
+      <nb-card-header>
+        <span>User- SIEM Alerts / <span [ngClass]="{ 'text-primary': !isDark }">{{name}}</span></span>
+        <div class="right-header">
+          <div >
+            <nb-icon class="pull-right" (click)="printTable('siemalerts')"icon="printer-outline" size="small"></nb-icon>
+            <img class="pdf-img" (click)="pdfTable('siemalerts')" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+            <img class="csv-img" (click)="cvsDownload('siemalerts')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+          </div>
+          <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" aria-label="Close" (click)="cancel()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="smart-table-card-body">
+        <ng2-smart-table [settings]="settings2" [source]="source2"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-md-12">
+    <nb-card class="table-container">
+      <nb-card-header>
+        <span>User- WebFilter Details / <span [ngClass]="{ 'text-primary': !isDark }">{{name}}</span></span>
+        <div class="right-header">
+          <div >
+            <nb-icon class="pull-right" (click)="printTable('webfilter')"icon="printer-outline" size="small"></nb-icon>
+            <img class="pdf-img" (click)="pdfTable('webfilter')" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+            <img class="csv-img" (click)="cvsDownload('webfilter')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+          </div>
+          <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" aria-label="Close" (click)="cancel()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="smart-table-card-body">
+        <ng2-smart-table [settings]="settings3" [source]="source3"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-md-12">
+    <nb-card class="table-container">
+      <nb-card-header>
+        <span>User- DNS Details / <span [ngClass]="{ 'text-primary': !isDark }">{{name}}</span></span>
+        <div class="right-header">
+          <div >
+            <nb-icon class="pull-right" (click)="printTable('dns')"icon="printer-outline" size="small"></nb-icon>
+            <img class="pdf-img" (click)="pdfTable('dns')" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+            <img class="csv-img" (click)="cvsDownload('dns')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+          </div>
+          <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" aria-label="Close" (click)="cancel()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="smart-table-card-body">
+        <ng2-smart-table [settings]="settings4" [source]="source4"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-md-12">
+    <nb-card class="table-container">
+      <nb-card-header>
+        <span>User- IDS Details / <span [ngClass]="{ 'text-primary': !isDark }">{{name}}</span></span>
+        <div class="right-header">
+          <div >
+            <nb-icon class="pull-right" (click)="printTable('ids')"icon="printer-outline" size="small"></nb-icon>
+            <img class="pdf-img" (click)="pdfTable('ids')" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+            <img class="csv-img" (click)="cvsDownload('ids')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+          </div>
+          <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" aria-label="Close" (click)="cancel()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="smart-table-card-body">
+        <ng2-smart-table [settings]="settings5" [source]="source5"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-md-12">
+    <nb-card class="table-container">
+      <nb-card-header>
+        <span>User- Threat Details / <span [ngClass]="{ 'text-primary': !isDark }">{{name}}</span></span>
+        <div class="right-header">
+          <div >
+            <nb-icon class="pull-right" (click)="printTable('threat')"icon="printer-outline" size="small"></nb-icon>
+            <img class="pdf-img" (click)="pdfTable('threat')" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+            <img class="csv-img" (click)="cvsDownload('threat')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+          </div>
+          <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" aria-label="Close" (click)="cancel()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="smart-table-card-body">
+        <ng2-smart-table [settings]="settings6" [source]="source6"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div> 
+</div> 

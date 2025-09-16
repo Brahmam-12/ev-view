@@ -1,0 +1,27 @@
+<nb-card size="small">
+  <nb-card-header>
+    <span>ISP Uptime</span>
+    <nb-select [(ngModel)]="selectedItem" size="tiny" (selectedChange)="getData(selectedItem)">
+      <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+    </nb-select>
+  </nb-card-header>
+  <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="small">
+    <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+      <thead>
+        <tr>
+          <th class="w-50" scope="col">ISP Name</th>
+          <th class="w-50" scope="col">Uptime</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ISP of ispEntries">
+          <td>{{ISP.name}}</td>
+          <td>
+            <nb-progress-bar [nbTooltip]="ISP.uptime / 100 | percent: '1.0-2'" [value]="ISP.uptime | number: '1.0-2'" [status]="ISP.status" [displayValue]="true" size="small"></nb-progress-bar>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </nb-card-body>
+</nb-card>

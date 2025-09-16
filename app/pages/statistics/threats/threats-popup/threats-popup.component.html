@@ -1,0 +1,10 @@
+
+<div [ngClass]="{ 'dark-modal-header': isDark }" aria-label="Close">
+    <h6 class="modal-body"> URL</h6>
+</div>
+<div  class="modal-body" [ngClass]="{ 'dark-modal-body': isDark }">
+    <p >{{ url }}</p>
+</div>
+<div class="modal-footer" [ngClass]="{ 'dark-modal-footer': isDark }" >
+    <button nbButton size="small" status="danger" (click)="close()" >Close</button>
+</div>

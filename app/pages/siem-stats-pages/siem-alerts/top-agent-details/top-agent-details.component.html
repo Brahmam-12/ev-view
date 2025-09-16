@@ -1,0 +1,21 @@
+<div [ngClass]="{'dark-modal-header': isDark}" [nbSpinner]="loading" nbSpinnerStatus="success" nbSpinnerSize="large">
+    <div class="modal-row" style="border: none;">
+      <div class="modal-body" style="border: none;">
+        <div class="col-md-12" style="border: none;">
+          <nb-card class="table-container">
+            <nb-card-header>
+              <span>Alert Details</span>
+              <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" (click)="cancel()">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </nb-card-header>
+            <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium"
+              class="smart-table-card-body">
+              <ng2-smart-table [settings]="settings" [source]="details"></ng2-smart-table>
+            </nb-card-body>
+          </nb-card>
+        </div>
+      </div>
+    </div>
+  </div>
+  

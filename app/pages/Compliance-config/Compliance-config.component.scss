@@ -1,0 +1,157 @@
+.security-table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse; /* Optional: cleaner table appearance */
+}
+
+.security-table th,
+.security-table td {
+  min-width: 100px; /* Adjust as needed */
+  padding: 8px;
+  vertical-align: middle;
+  text-align: left; /* Default alignment */
+}
+
+.alert-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-container a {
+  flex-shrink: 0;
+  min-width: 30px; /* Space for numbers like 100 */
+  text-align: right;
+  white-space: nowrap;
+  color: #ff3d71;
+  text-decoration: none;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  vertical-align: middle;
+}
+.container {
+    width: 100%;
+    padding: 20px;
+  }
+  
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  //  background-color: #f5f5f5;
+    padding: 10px 15px;
+    border-radius: 4px;
+  }
+  
+  .header-label {
+    font-size: 18px;
+    font-weight: bold;
+  }
+  
+  .dropdowns {
+    display: flex;
+    align-items: center;
+  }
+  
+  // .security-table {
+  //   width: 100%;
+  //   border-collapse: collapse;
+  //   margin-top: 10px;
+  // }
+  
+  // .checkbox {
+  //   width: 20px;
+  //   height: 20px;
+  //   // display: block;
+  //   // margin: 0 auto;
+  // }
+  
+  .security-table th,
+  .security-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .security-table th {
+   //// background-color: #f8f9fa;
+    font-weight: bold;
+  }
+  
+  .progress-bar {
+    height: 20px;
+    //color: white;
+    text-align: center;
+    border-radius: 4px;
+    min-width: 50px;
+  }
+  
+  /* Ensure dropdowns stay inline and don't stack */
+  .custom {
+    display: inline-block;
+  }
+  
+  .custom-checkbox {
+    width: 20px;    /* Makes checkbox bigger */
+    height: 20px;   /* Makes checkbox bigger */
+    display: flex; /* Allows centering */
+    margin: auto; /* Centers horizontally */
+    align-items: center;
+    justify-content: center;
+  }
+
+ 
+
+ 
+  
+/* Default styles for the alert count links */
+a.alert-link {
+  //display: inline-block;
+  //margin-right: 8px;
+  padding: 5px;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+/* Container for the links and checkbox */
+.alert-count-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+/* Adjusted styles for specific cases */
+.zero-count {
+  color: #808080; /* Gray color for 0 count */
+  font-weight: bold;
+}
+
+.max-count {
+  color: #FF0000; /* Red color for 1000 count */
+  font-weight: bold;
+}
+
+.table-container {
+  height: calc(100vh - 20px); /* Adjust the height based on your needs */
+  overflow-y: auto;  /* Enables vertical scrolling */
+  //border: 1px solid #ddd; /* Optional: Adds a border around the scrollable area */
+}
+
+/* Optional: Styling for the checkbox */
+// .checkbox-container {
+//   margin-left: 10px;
+// }
+
+/* Ensure that the entire content is aligned correctly */
+// td {
+//   padding: 10px;
+//   text-align: center;
+//   vertical-align: middle;
+//   //display: flex;
+  
+// }

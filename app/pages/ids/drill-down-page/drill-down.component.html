@@ -1,0 +1,23 @@
+<div class="row">
+    <div class="col-md-12">
+      <nb-card class="table-container">
+          <nb-card-header>
+              <span>{{header}} <span class="type" *ngIf="data.name != 'No Data'"> / {{data.name}}</span></span>
+              <div class="right-header">
+                <div>
+                  <nb-icon class="pull-right" (click)="printTable()"icon="printer-outline" size="small"></nb-icon>
+                  <img class="pdf-img" (click)="pdfTable()" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+                  <img class="csv-img" (click)="cvsDownload()"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+                </div>
+                <button class="close"  aria-label="Close" (click)="cancel()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+             
+          </nb-card-header>
+          <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="smart-table-card-body" >
+              <ng2-smart-table [settings]="settings" [source]="source"></ng2-smart-table>
+          </nb-card-body>
+      </nb-card>
+    </div>
+  </div>

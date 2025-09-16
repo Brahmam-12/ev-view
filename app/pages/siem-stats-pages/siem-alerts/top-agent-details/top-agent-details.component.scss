@@ -1,0 +1,72 @@
+
+.table-card-body {
+    padding: 0px 10px;
+  }
+  
+  .smart-table-card-body {
+    padding: 2px 5px;
+  }
+  
+  
+  .dark-table {
+    color: #fff;
+  }
+  
+  
+  
+  :host ::ng-deep ng2-smart-table {
+  .page-link { //smart-table-paging
+    padding: 0.5rem 0.75rem !important;
+    font-size: 12px !important;
+  }
+  
+  
+   
+  table tr th, table tr td { //smart-table-separator
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+    line-height: -1px;
+    border: none;
+    border-right:1px solid #ddd;
+  }
+  table tbody tr th, table tbody tr td{
+    border:1px solid #ddd;
+  }
+    table th{
+    
+    font-size: 0.85rem;
+    //background :#ffff;
+    position: sticky;
+    top: 0;
+    z-index: 1; /* Ensure the header is above the scrollable body */
+    }
+   
+    table thead{
+   position: sticky;
+   top: 0;
+   list-style: none;
+   border: none;
+   z-index: 1; /* Ensure the header is above the scrollable body */
+    }
+  
+  table tr.ng2-smart-titles thead{
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+  }
+  table tr.ng2-smart-titles th {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+  }
+  input {
+    color: #1a2138;
+  }
+  }
+  
+  .table-container {
+  height: 600px; /* Set the desired height */
+  overflow-y: auto; /* Enable vertical scrolling */
+  
+  }
+  ::ng-deep .modal-content {
+    background-color: #fff0;    
+  }

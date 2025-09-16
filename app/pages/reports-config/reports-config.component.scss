@@ -1,0 +1,61 @@
+@import '../../@theme/styles/themes';
+
+@include nb-install-component() {
+  nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .table-card-body {
+    padding: 0.5rem 1rem;
+  }
+
+  .alert {
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 0rem;
+    font-size: 0.8rem;
+  }
+}
+
+:host ::ng-deep ng2-smart-table {
+  .page-link { //smart-table-paging
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+  }
+    
+  table tr th, table tr td { //smart-table-separator
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+  }
+    
+  table tr.ng2-smart-titles th {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+  }
+    
+  input {
+    color: #1a2138;
+  }
+  
+  tr td custom-view-component a img{
+    width: 30px;
+    filter: invert(13%) sepia(94%) saturate(7466%) hue-rotate(165deg) brightness(170%) contrast(115%);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+}
+
+:host ::ng-deep .danger {
+  color: #ff3d71;
+}
+  
+:host ::ng-deep .warning {
+  color: #ffaa00;
+}
+  
+:host ::ng-deep .success {
+  color: #00d68f;
+}

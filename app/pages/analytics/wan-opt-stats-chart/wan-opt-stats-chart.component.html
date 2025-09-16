@@ -1,0 +1,17 @@
+<nb-card size="medium">
+  <nb-card-header>
+    <span>WAN OPT Stats</span>
+
+    <nb-select placeholder="No IPs Available" [(ngModel)]="selectedIP" size="tiny" (selectedChange)="updateSelectedIP(selectedIP)">
+      <nb-option *ngFor="let IP of ipAddresses" [value]="IP">{{ IP }}</nb-option>
+    </nb-select>
+
+    <nb-select [(ngModel)]="selectedTime" size="tiny" (selectedChange)="updateSelectedTime(selectedTime)">
+      <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+    </nb-select>
+
+  </nb-card-header>
+  <nb-card-body>
+    <div echarts [options]="options" [merge]="mergeOption" (chartInit)="onChartInit($event)" [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+  </nb-card-body>
+</nb-card>

@@ -1,0 +1,90 @@
+<div class="row">
+    <div class="col-xl-12">
+      <nb-card class="table-container">
+        <nb-card-header>
+          <span class="w-50">Event Monitoring</span>
+          <ng-select class="customs" style="width:200px" [items]="devices" bindLabel="name" bindValue="id"
+            [(ngModel)]="selectedDevice" (change)="onDeviceChange()" [clearable]="false"
+            placeholder="Select a Device...">
+          </ng-select>
+          <nb-select [(ngModel)]="selectedItem" style="max-width: 12rem"
+            (selectedChange)="updateSelectedTime(selectedItem)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+        </nb-card-header>
+        <nb-card-header *ngIf="selectedItem=='custom'?true:false">
+          <span class="align-items:pull-right">
+            <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="siemDateTimePickerFrom"
+              [(ngModel)]="user_start_time">
+            <nb-date-timepicker #siemDateTimePickerFrom singleColumn [step]="10"></nb-date-timepicker>
+            &nbsp;
+            <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="siemDateTimePickerTo"
+              [(ngModel)]="user_end_time">
+            <nb-date-timepicker #siemDateTimePickerTo singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+            <button class="view-btn" nbButton size="tiny" status="primary" (click)="customTimeView()">View</button>
+          </span>
+        </nb-card-header>
+      </nb-card>
+    </div>
+  
+    <div class="col-xl-6">
+      <nb-card size="small" style="height: 12rem;" class="table-container">
+        <nb-card-header>
+          <span>File Events By Level</span>
+        </nb-card-header>
+        <nb-card-body style="padding: 5px;">
+          <div echarts (chartInit)="onFIMCountChartInit($event)" [options]="options" [merge]="fimAlertsOptions" class="echart" [loading]="loading3" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  
+    <div class="col-xl-6">
+      <nb-card size="small" style="height: 12rem;" class="table-container">
+        <nb-card-header>
+          <span>Policy Events By Level</span>
+        </nb-card-header>
+        <nb-card-body style="padding: 5px;">
+          <div echarts (chartInit)="onPoloicyCountChartInit($event)" [options]="options" [merge]="policyAlertsOptions" class="echart" [loading]="loading2" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>
+  <div class="row"> 
+    <div class="col-xl-6">
+      <nb-card class="table-container">
+        <nb-card-header>
+          <span>File Modification Events (Click on the table header for sorting)</span>
+          <div class="export">
+            <nb-icon class="pull-right" (click)="printTable('file-events')" icon="printer-outline" size="small"></nb-icon>
+            <img class="pdf-img" (click)="pdfTable('file-events')"
+              [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+              alt="">
+            <img class="csv-img" (click)="cvsDownload('file-events')"
+              [src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'">
+          </div>
+        </nb-card-header>
+        <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+          <ng2-smart-table [settings]="settings" [source]="fimsource"></ng2-smart-table>
+        </nb-card-body>
+      </nb-card>
+    </div>
+    <div class="col-xl-6">
+      <nb-card class="table-container">
+        <nb-card-header>
+          <span>Policy Monitoring Events (Click on the table header for sorting)</span>
+          <div class="export">
+            <nb-icon class="pull-right" (click)="printTable('policy-events')" icon="printer-outline" size="small"></nb-icon>
+            <img class="pdf-img" (click)="pdfTable('policy-events')"
+              [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+              alt="">
+            <img class="csv-img" (click)="cvsDownload('policy-events')"
+              [src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'">
+          </div>
+        </nb-card-header>
+        <nb-card-body [nbSpinner]="loading1" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+          <ng2-smart-table [settings]="policysettings" [source]="policysource"></ng2-smart-table>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>
+  

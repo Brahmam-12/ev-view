@@ -1,0 +1,32 @@
+<div class="row">
+
+  <div class="col-md-12">
+    <nb-card>
+      <nb-card-header>
+        <span>WAN Optimization Statistics</span>
+        <div>
+          <!--<input nbInput fieldSize="small" placeholder="Select Date Range" [nbDatepicker]="rangepicker" *ngIf="selectedTime == 'custom'">
+          <nb-rangepicker #rangepicker (rangeChange)="onRangeChange($event)"></nb-rangepicker>-->
+          <nb-select [(ngModel)]="selectedTime" size="small" (selectedChange)="updateSelectedTime(selectedTime)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+        </div>
+      </nb-card-header>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="large">
+      <nb-card-header>
+        <span>WAN OPT Stats</span>
+        <nb-select placeholder="No IPs Available" [(ngModel)]="selectedIP" size="tiny" (selectedChange)="updateSelectedIP(selectedIP)">
+          <nb-option *ngFor="let IP of ipAddresses" [value]="IP">{{ IP }}</nb-option>
+        </nb-select>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts [options]="options" [merge]="mergeOption" (chartInit)="onChartInit($event)" [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+</div>

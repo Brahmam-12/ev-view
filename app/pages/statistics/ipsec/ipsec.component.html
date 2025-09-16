@@ -1,0 +1,54 @@
+<div class="row">
+  <div class="col-md-4">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>IPSec Tunnel Status</span>
+        <button nbButton size="small" status="primary" (click)="refreshIPSecStatus()"><nb-icon icon="refresh-outline"></nb-icon></button>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="table-card-body">
+        <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+          <thead>
+            <tr>
+              <th class="w-50" scope="col">Name</th>
+              <th class="w-50" scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let ipsec of ipsecInfo">
+              <td>{{ipsec.tunnel_name}}</td>
+              <td>
+                <nb-icon *ngIf="ipsec.status; else statusElse" class="icon-up" icon="arrow-up"></nb-icon>
+                <ng-template #statusElse><nb-icon class="icon-down" icon="arrow-down"></nb-icon></ng-template>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-md-8">
+    <nb-card size="medium">
+      <nb-card-header>
+        <!-- <nb-select [(ngModel)]="selectedTunnel" size="small" (selectedChange)="getData(selectedTunnel)" placeholder="No Tunnels Available">
+          <nb-option *ngFor="let tunnel of tunnels" [value]="tunnel.name">{{ tunnel.name }}</nb-option>
+        </nb-select> -->
+
+        <ng-select [items]="tunnels" bindLabel="name" bindValue="name" [clearable]="false" name="tunnelSelect" [(ngModel)]="selectedTunnel" (change)="getData(selectedTunnel)" placeholder="No Tunnels Available"></ng-select>
+         <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedTime" size="small" (selectedChange)="updateSelectedTime(selectedTime)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('IPSEC',selectedTime,'IPSEC Tunnel Status')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('IPSEC',selectedTime,'IPSEC Tunnel Status')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="IPSEC" [options]="options" [merge]="mergeOption" (chartInit)="onChartInit($event)" [loading]="loading2" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

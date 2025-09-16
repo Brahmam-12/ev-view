@@ -1,0 +1,48 @@
+<div class="row" >  
+    <div class="col-sm-6">        
+      <nb-radio-group [(ngModel)]="certFiles" name="ng-model-group" >        
+        <nb-radio value='false'>Uploading Details</nb-radio>
+        <nb-radio value='true'>Uploading Files</nb-radio>
+     </nb-radio-group>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12 col-lg-4">        
+            <div class="form-group">      
+                <textarea [disabled]="certFiles" nbInput fullWidth  id="inputCert" name="inputCert" rows="8" [(ngModel)]="inputCert" placeholder="Paste the certificate details here.."></textarea>
+                <button [disabled]="certFiles"  nbButton size="small" status="primary" (click)="uploadCert(inputCert)">Upload Certificate Details</button>
+                <div *ngIf="isEmptyValue && submitClicked" class="alert alert-danger">Private key can not be empty</div>
+            </div>
+    </div>
+    <div class="col-md-12 col-lg-4">        
+            <div class="form-group">      
+                <textarea [disabled]="certFiles"  nbInput fullWidth  id="inputKey" name="inputKey" rows="8" [(ngModel)]="inputKey" placeholder="Paste the private key description here..."></textarea>
+                <button [disabled]="certFiles"  nbButton size="small" status="primary" (click)="uploadkey(inputKey)" >Upload Key Details</button>
+                <div *ngIf="isEmptyValue && submitClicked" class="alert alert-danger">Private key can not be empty</div>
+            </div>
+    </div>
+</div>
+<div class="row">    
+    <div class="col-md-12 col-lg-6" style="padding-left: 0px;">                     
+    <form #applyform="ngForm" class="modal-body" enctype="multipart/form-data">
+        <div class="form-group"  >          
+                <label class="label">
+                <input [disabled]="!certFiles"  type="file" required #fileUpload (change)="upload($event, 'cert')"  />
+                <span>UPLOAD CERTIFICATE FILE</span>
+                </label>              
+                <label class="label">
+                <input [disabled]="!certFiles" type="file" required #fileUpload (change)="upload($event, 'key')"  />
+                <span>UPLOAD KEY FILE</span>
+                </label>              
+        </div>
+    </form>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 col-lg-6">        
+            <div class="form-group">      
+                <button nbButton size="small" status="primary" (click)="applyCert()">APPLY</button>
+            </div>
+    </div>
+</div>

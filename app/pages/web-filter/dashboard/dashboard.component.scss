@@ -1,0 +1,89 @@
+@import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+  nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    nb-select {
+      flex-basis: 30%;
+      min-width: 125px;
+    }
+
+    input {
+      min-width: 225px;
+    }
+
+    button {
+      padding: 0.25rem 0.5rem;
+      font-size: 1.25rem;
+    }
+  }
+
+  .summary-div {
+    text-align: center;
+    border-left: 1px solid #edf1f7;
+    border-right: 1px solid #edf1f7;
+  }
+
+  .type-text {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: darkcyan;
+    margin-bottom: 5px;
+  }
+
+  .count-text {
+    font-size: 1.25rem;
+    font-weight: bolder;
+    margin-bottom: 5px;
+  }
+
+  .clickable {
+    cursor: pointer;
+    color: #3366ff;
+  }
+
+  .clickable:hover {
+    text-decoration: underline; 
+  }
+  
+  .percent-text {
+    font-size: 0.8rem;
+    margin-bottom: 0rem;
+  }
+
+  .table-card-body {
+    padding: 0px 10px;
+  }
+
+  table {
+    th {
+      font-size: 13px;
+    }
+    td {
+      font-size: 12px;
+    }
+  }
+
+  .dark-table {
+    color: #fff;
+  }
+}
+img.csv-img {
+  width: 28px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+img.pdf-img {
+  width: 28px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+nb-icon.pull-right {
+  height: 28px;
+  width: 28px;
+}

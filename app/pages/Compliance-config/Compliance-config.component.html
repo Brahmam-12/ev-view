@@ -1,0 +1,182 @@
+<div class="row">
+  <div class="col-xl-12">
+    <div class="table-container">
+      <nb-card>
+        <nb-card-header>
+          <!-- Header Section -->
+          <div class="header-row">
+            <div class="header-label">
+              <span>SIEM Configuration</span>
+              <!-- <button nbButton ghost status="danger"><nb-icon icon="square-filled"
+                  style="background-color:#ff3d71"></nb-icon></button>
+              <span style="padding-top:10px"><b>- Level 10 & above</b></span> -->
+            </div>
+            <div class="dropdowns">
+              <input [(ngModel)]="searchTerm" placeholder="Search..." (ngModelChange)="filteredConfigData()"
+              class="custom search-box"
+              style="margin-left: 10px; width: 200px; height: 37px; border-radius: 4px; border: 1px solid #ccc;" />
+  
+              <ng-select class="custom" style="width: 200px; margin-left: 10px;" [items]="devices" bindLabel="name"
+                bindValue="id" groupBy="zone_name" [clearable]="false" name="inputSelectDevices"
+                [(ngModel)]="selectedDevice" (change)="updateDevice(selectedDevice )" placeholder="Select Device...">
+                <ng-template ng-optgroup-tmp let-item="item" let-item$="item$">
+                  {{item.name | uppercase}}
+                </ng-template>
+              </ng-select>
+                <!-- <nb-select class="application-statics-tablesd" style="width: 200px; margin-left: 10px;" [(ngModel)]="selectedItem" size="medium"  (change)="updatetime(selectedItem )">
+                  <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+                </nb-select> -->
+            </div>
+          </div>
+        </nb-card-header>
+        <nb-card-body>
+          <!-- Table Section -->
+          <table class="security-table">
+            <thead>
+              <tr>
+                <th></th> <!-- Row-based selection -->
+                <th>Group</th>
+                <th>Username</th>
+                <th>IP Address</th>
+                <th>
+                  <!-- NIST
+                <input type="checkbox" (change)="toggleColumnSelection('nistalert')" class="checkbox"> -->
+                  <div class="alert-container">
+                    NIST
+                    <input type="checkbox" (change)="toggleColumnSelection('nistalert')" class="checkbox">
+                  </div>
+                </th>
+                <th>
+                  <div class="alert-container">
+                    HIPAA
+                    <input type="checkbox" (change)="toggleColumnSelection('hipaaalert')" class="checkbox">
+                  </div>
+                </th>
+                <th>
+                  <div class="alert-container">
+                    GDPR
+                    <input type="checkbox" (change)="toggleColumnSelection('gdpralert')" class="checkbox">
+                  </div>
+                </th>
+                <th>
+                  <div class="alert-container">
+                    <span style="margin-left: 12px;">PCI</span>
+  
+                    <input type="checkbox" (change)="toggleColumnSelection('pcialert')" class="checkbox">
+                  </div>
+                </th>
+                <th>
+                  <div class="alert-container">
+                    <span style="margin-left: 10px;">TSC</span>
+                    <input type="checkbox" (change)="toggleColumnSelection('tscalert')" class="checkbox">
+                  </div>
+                </th>
+                <th>
+                  <div class="alert-container">
+                    <span style="margin-left: 8px;">GPG</span>
+  
+                    <input type="checkbox" (change)="toggleColumnSelection('gpgalert')" class="checkbox">
+                  </div>
+                </th>
+                <th>
+                  <div class="alert-container">
+                    MITRE
+                    <input type="checkbox" (change)="toggleColumnSelection('mitrealert')" class="checkbox">
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let config of filteredConfigDataArray">
+                <td>
+                  <input type="checkbox" [ngModel]="isRowSelected(config)" (ngModelChange)="toggleRowSelection(config)"
+                    class="checkbox">
+                </td>
+                <td>{{ config.group }}</td>
+                <td>{{ config.username }}</td>
+                <td>{{ config.ipAddress }}</td>
+                <td>
+                  <div class="alert-container">
+                    <!-- <a href="javascript:void(0);"
+                      (click)="onLinkClick1(config.group, config.username, config.ipAddress, config.alertCounts.nist, 'nist')"
+                      style="margin-right: 8px; color: #ff3d71; text-decoration: none;">
+                      {{ config.alertCounts.nist }}
+                    </a> -->
+                    <input type="checkbox" [ngModel]="config.nistalert"
+                      (ngModelChange)="updateStatus(config, 'nistalert')" class="checkbox">
+                  </div>
+                </td>
+                <td>
+                  <div class="alert-container">
+                    <!-- <a href="javascript:void(0);"
+                      (click)="onLinkClick1(config.group, config.username, config.ipAddress, config.alertCounts.hipaa, 'hipaa')"
+                      style="margin-right: 8px; color: #ff3d71; font-weight: 700; text-decoration: none;">
+                      {{ config.alertCounts.hipaa }}
+                    </a> -->
+                    <input type="checkbox" [ngModel]="config.hipaaalert"
+                      (ngModelChange)="updateStatus(config, 'hipaaalert')" class="checkbox">
+                  </div>
+                </td>
+                <td>
+                  <div class="alert-container">
+                    <!-- <a href="javascript:void(0);"
+                      (click)="onLinkClick1(config.group, config.username, config.ipAddress, config.alertCounts.gdpr, 'gdpr')"
+                      style="margin-right: 8px; color: #ff3d71; text-decoration: none;">
+                      {{ config.alertCounts.gdpr }}
+                    </a> -->
+                    <input type="checkbox" [ngModel]="config.gdpralert"
+                      (ngModelChange)="updateStatus(config, 'gdpralert')" class="checkbox">
+                  </div>
+                </td>
+                <td>
+                  <div class="alert-container">
+                    <!-- <a href="javascript:void(0);"
+                      (click)="onLinkClick1(config.group, config.username, config.ipAddress, config.alertCounts.pci, 'pci')"
+                      style="margin-right: 8px; color: #ff3d71; text-decoration: none;">
+                      {{ config.alertCounts.pci }}
+                    </a> -->
+                    <input type="checkbox" [ngModel]="config.pcialert" (ngModelChange)="updateStatus(config, 'pcialert')"
+                      class="checkbox">
+                  </div>
+                </td>
+                <td>
+                  <div class="alert-container">
+                    <!-- <a href="javascript:void(0);"
+                      (click)="onLinkClick1(config.group, config.username, config.ipAddress, config.alertCounts.tsc, 'tsc')"
+                      style="margin-right: 8px; color: #ff3d71; text-decoration: none;">
+                      {{ config.alertCounts.tsc }}
+                    </a> -->
+                    <input type="checkbox" [ngModel]="config.tscalert" (ngModelChange)="updateStatus(config, 'tscalert')"
+                      class="checkbox">
+                  </div>
+                </td>
+                <td>
+                  <div class="alert-container">
+                    <!-- <a href="javascript:void(0);"
+                      (click)="onLinkClick1(config.group, config.username, config.ipAddress, config.alertCounts.gpg, 'gpg')"
+                      style="margin-right: 8px; color: #ff3d71; text-decoration: none;">
+                      {{ config.alertCounts.gpg }}
+                    </a> -->
+                    <input type="checkbox" [ngModel]="config.gpgalert" (ngModelChange)="updateStatus(config, 'gpgalert')"
+                      class="checkbox">
+                  </div>
+                </td>
+                <td>
+                  <div class="alert-container">
+                    <!-- <a href="javascript:void(0);"
+                      (click)="onLinkClick1(config.group, config.username, config.ipAddress, config.alertCounts.mitre, 'mitre')"
+                      style="margin-right: 8px; color: #ff3d71; text-decoration: none;">
+                      {{ config.alertCounts.mitre }}
+                    </a> -->
+                    <input type="checkbox" [ngModel]="config.mitrealert"
+                      (ngModelChange)="updateStatus(config, 'mitrealert')" class="checkbox">
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>
+</div>

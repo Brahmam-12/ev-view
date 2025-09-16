@@ -1,0 +1,24 @@
+export class FileIntegrityData{
+    fim_event_id:string;
+    fim_event_count:string;
+    count:number; 
+    timestamp:string;
+    time:string;
+    name:string;
+    ip:string;
+    description:string;
+    path:string;
+    event:string;
+    level:string;
+    id:string;
+    title:string;
+    file:string;
+    alert_count_12_to_0_fim:number;
+    alert_count_0_to_3_fim:number;
+    alert_count_4_to_7_fim:number;
+    alert_count_8_to_11_fim:number;     
+    alert_count_12_to_0_pol:number;
+    alert_count_0_to_3_pol:number;
+    alert_count_4_to_7_pol:number;
+    alert_count_8_to_11_pol:number;
+}

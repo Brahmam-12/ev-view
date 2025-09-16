@@ -1,0 +1,110 @@
+@import "../../@theme/styles/themes";
+
+@include nb-install-component() {
+  nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    nb-select {
+      flex-basis: 30%;
+      min-width: 125px;
+    }
+
+    input {
+      min-width: 225px;
+    }
+  }
+}
+.col-xl-6, .col-xl-12 {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+:host ::ng-deep ng2-smart-table {
+  .page-link { //smart-table-paging
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+  }
+  table tr th, table tr td { //smart-table-separator
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+  }
+  table tr.ng2-smart-titles th {
+    padding: 0.5rem;
+    padding-right: 0.7rem !important;
+    font-size: 0.85rem;
+  }
+  input {
+    color: #1a2138;
+  }
+}
+
+::ng-deep .table-container {
+  margin-bottom: 16px !important;
+  padding: 0px;
+}
+
+
+.modal {
+  display: block;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgb(0,0,0);
+  background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 15% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 50%;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+nb-icon {
+  cursor: pointer;
+}
+
+nb-icon.pull-right {
+  height: 28px;
+  width: 28px;
+}
+
+img.csv-img {
+  width: 28px;
+  cursor: pointer;
+}
+
+img.pdf-img {
+  width: 28px;
+  cursor: pointer;
+}
+
+.drill-down {
+  display: flex;
+  gap: 15px;
+}
+
+.export {
+  gap: 15px;
+  display: flex;
+}

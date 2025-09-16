@@ -1,0 +1,21 @@
+<div class="row">
+  <div class="col-md-12">
+    <nb-card size="small">
+      <nb-card-header>
+        <span>Recent Alerts Summary</span>
+        <button nbButton size="small" status="primary" (click)="getTextAlerts()"><nb-icon icon="refresh-outline"></nb-icon></button>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+        <div class="row">
+          <div class="col-md-12">
+            <nb-alert *ngFor="let alert of criticalAlerts" outline="danger">{{alert.time}} - {{alert.stats_name}} | {{alert.data}}</nb-alert>
+            <nb-alert *ngFor="let alert of majorAlerts" outline="warning">{{alert.time}} - {{alert.stats_name}} | {{alert.data}}</nb-alert>
+            <nb-alert *ngFor="let alert of warningAlerts" outline="primary">{{alert.time}} - {{alert.stats_name}} | {{alert.data}}</nb-alert>
+            <nb-alert *ngFor="let alert of infoAlerts" outline="basic">{{alert.time}} - {{alert.stats_name}} | {{alert.data}}</nb-alert>
+            <nb-alert *ngIf="(criticalAlerts?.length == 0) && (majorAlerts?.length == 0) && (warningAlerts?.length == 0) && (infoAlerts?.length == 0)" outline="control">No Alerts</nb-alert>
+          </div>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

@@ -1,0 +1,193 @@
+<div class="row">
+  <div class="col-md-12">
+    <nb-card>
+      <nb-card-header>Usage Summary from Last Hour</nb-card-header>
+      <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+        <div class="row">
+          <div class="col-6 col-md-3 summary-div">
+            <p class="type-text">Requests Allowed</p>
+            <p (click)="getAllowedRequests()" class="count-text clickable">{{requestsAllowedLive}}</p>
+            <p class="percent-text">{{requestsAllowedPercentLive}}% of Total Requests</p>
+          </div>
+
+          <div class="col-6 col-md-3 summary-div">
+            <p class="type-text">Requests Blocked</p>
+            <p (click)="getBlockedRequests()" class="count-text clickable">{{requestsBlockedLive}}</p>
+            <p class="percent-text">{{requestsBlockedPercentLive}}% of Total Requests</p>
+          </div>
+
+          <div class="col-6 col-md-3 summary-div">
+            <p class="type-text">Download Usage</p>
+            <p class="count-text">{{usageDownloadLive}}MB</p>
+            <p class="percent-text">{{usageDownloadPercentLive}}% of Total Usage</p>
+          </div>
+
+          <div class="col-6 col-md-3 summary-div">
+            <p class="type-text">Upload Usage</p>
+            <p class="count-text">{{usageUploadLive}}MB</p>
+            <p class="percent-text">{{usageUploadPercentLive}}% of Total Usage</p>
+          </div>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-md-12">
+    <nb-card size="small">
+      <nb-card-header>
+        <span>Web Filter Requests</span>
+        <div>
+            <div class="pdf-chart">
+          <!--<input nbInput fieldSize="small" placeholder="Select Date Range" [nbDatepicker]="rangepicker" *ngIf="selectedItem == 'custom'">
+                  <nb-rangepicker #rangepicker (rangeChange)="onRangeChange($event)"></nb-rangepicker>-->
+          <nb-select [(ngModel)]="selectedItem" size="small" (selectedChange)="getTrafficRequests(selectedItem)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('webfilter',selectedItem,'Web Filter Request')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('webfilter',selectedItem,'Web Filter Request')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+        </div>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="webfilter" echarts [options]="options" [merge]="trafficOption" (chartInit)="onTrafficChartInit($event)" [loading]="loading1" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Top Categories by Data Usage</span>
+            <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem2" size="tiny" (selectedChange)="getCategories(selectedItem2)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+        <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('datausage',selectedItem2,'Top Categories By Data Usage')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('datausage',selectedItem2,'Top Categories By Data Usage')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="datausage" [options]="options3" [merge]="categoriesOption" (chartInit)="onCategoriesChartInit($event)" [loading]="loading2" [loadingOpts]="loadingOpts" class="echart" (chartClick)="drillDownCategories($event.data)" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Top Data Usage by Users</span>
+            <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem3" size="tiny" (selectedChange)="getUserUsage(selectedItem3)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('users',selectedItem3,'Top Data Usage by Users')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('users',selectedItem3,'Top Data Usage by Users')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div id='users'echarts [options]="options2" [merge]="userUsageOption" (chartInit)="onUserUsageChartInit($event)" [loading]="loading3" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-8">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Top Websites by Data Usage</span>
+          <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem4" size="tiny" (selectedChange)="getTopWebsites(selectedItem4)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+          <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('websiteusage',selectedItem4,'Top Websites by Data Usage')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('websiteusage',selectedItem4,'Top Websites by Data Usage')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="websiteusage" [options]="options3" [merge]="websiteOption" (chartInit)="onWebsiteChartInit($event)" [loading]="loading4" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-4">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Top Hosts by Data Usage</span>
+        <nb-select [(ngModel)]="selectedItem5" size="tiny" (selectedChange)="getTopLocalSource(selectedItem5)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading5" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="table-card-body">
+        <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+          <thead>
+            <tr>
+              <th scope="col">Username</th>
+              <th scope="col">Local IP</th>
+              <th scope="col">Data Usage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let source of sources">
+              <td>{{source.username}}</td>
+              <td>{{source.local_ip}}</td>
+              <td>{{source.usage}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Top Allowed Requests by Users</span>
+         <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem6" size="tiny" (selectedChange)="getAllowedUsers(selectedItem6)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('allowedrequest',selectedItem6,'Top Allowed Requests by Users')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('allowedrequest',selectedItem6,'Top Allowed Requests by Users')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="allowedrequest" echarts [options]="options4" [merge]="allowedOption" (chartInit)="onAllowedChartInit($event)" [loading]="loading6" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Top Blocked Requests by Users</span>
+         <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem7" size="tiny" (selectedChange)="getBlockedUsers(selectedItem7)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+          <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('blockedusers',selectedItem7,'Top Blocked Requests by Users')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('blockedusers',selectedItem7,'Top Blocked Requests by Users')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="blockedusers" echarts [options]="options4" [merge]="blockedOption" (chartInit)="onBlockedChartInit($event)" [loading]="loading7" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

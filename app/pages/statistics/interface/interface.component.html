@@ -1,0 +1,386 @@
+<div class="row">
+
+  <div class="col-md-12 col-lg-8">
+    <nb-card size="small">
+      <nb-card-header>
+        <span>Interface Status</span>
+        <button nbButton size="small" status="primary" (click)="getInterfaceStatus()"><nb-icon icon="refresh-outline"></nb-icon></button>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading6" nbSpinnerStatus="primary" nbSpinnerSize="small" class="table-card-body">
+        <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+          <thead>
+            <tr>
+              <th scope="col">ISP Name</th>
+              <th scope="col">Interface</th>
+              <th scope="col">Internet</th>
+              <th scope="col">Router</th>
+              <th scope="col">ISP</th>
+              <th scope="col">Download BW %</th>
+              <th scope="col">Upload BW %</th>
+              <th scope="col">TCP Count</th>
+              <th scope="col">UDP Count</th>
+              <th scope="col">ESP Count</th>
+              <th scope="col">GRE Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let interface of interfaces">
+              <td>{{interface.ispName}}</td>
+              <td>{{interface.wan}}</td>
+              <td>
+                <nb-icon *ngIf="interface.internet; else internetElse" class="icon-up" icon="arrow-up"></nb-icon>
+                <ng-template #internetElse><nb-icon class="icon-down" icon="arrow-down"></nb-icon></ng-template>
+              </td>
+              <td>
+                <nb-icon *ngIf="interface.router; else routerElse" class="icon-up" icon="arrow-up"></nb-icon>
+                <ng-template #routerElse><nb-icon class="icon-down" icon="arrow-down"></nb-icon></ng-template>
+              </td>
+              <td>
+                <nb-icon *ngIf="interface.isp; else ispElse" class="icon-up" icon="arrow-up"></nb-icon>
+                <ng-template #ispElse><nb-icon class="icon-down" icon="arrow-down"></nb-icon></ng-template>
+              </td>
+              <td>{{interface.in}}</td>
+              <td>{{interface.out}}</td>
+              <td>{{interface.tcp}}</td>
+              <td>{{interface.udp}}</td>
+              <td>{{interface.esp}}</td>
+              <td>{{interface.gre}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-md-12 col-lg-4">
+    <nb-card size="small">
+      <nb-card-header>
+        <span>ISP Uptime</span>
+        <div>
+          <!--<input nbInput fieldSize="small" placeholder="Select Date Range" [nbDatepicker]="rangepicker" *ngIf="selectedItem == 'custom'">
+          <nb-rangepicker #rangepicker (rangeChange)="onRangeChange($event)"></nb-rangepicker>-->
+          <nb-select [(ngModel)]="selectedItem7" size="tiny" (selectedChange)="getISPUptime(selectedItem7)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+        </div>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading7" nbSpinnerStatus="primary" nbSpinnerSize="small" class="table-card-body">
+        <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+          <thead>
+            <tr>
+              <th class="w-50" scope="col">ISP Name</th>
+              <th class="w-50" scope="col">Uptime</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let ISP of ispEntries">
+              <td>{{ISP.name}}</td>
+              <td>
+                <nb-progress-bar [nbTooltip]="ISP.uptime / 100 | percent: '1.0-2'" [value]="ISP.uptime | number: '1.0-2'" [status]="ISP.status" [displayValue]="true" size="small"></nb-progress-bar>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-md-12">
+    <nb-card size="small">
+      <nb-card-header>
+        <span>Interface Diagnostics</span>
+        <button nbButton size="small" status="primary" (click)="getDiagnostics()"><nb-icon icon="refresh-outline"></nb-icon></button>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading8" nbSpinnerStatus="primary" nbSpinnerSize="small" class="table-card-body">
+        <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+          <thead>
+            <tr>
+              <th scope="col">Interface</th>
+              <th scope="col">Uptime</th>
+              <th scope="col">Uptime</th>
+              <th scope="col">Downtime</th>
+              <th scope="col">RX Packet</th>
+              <th scope="col">RX Error</th>
+              <th scope="col">RX Drop</th>
+              <th scope="col">TX Packet</th>
+              <th scope="col">TX Error</th>
+              <th scope="col">TX Drop</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let iface of ifaceDiagData">
+              <td>{{iface.name}}</td>
+              <td style="min-width: 10rem;">
+                <nb-progress-bar [nbTooltip]="iface.up_percent / 100 | percent: '1.0-2'" [value]="iface.up_percent | number: '1.0-2'" [status]="iface.status" [displayValue]="true" size="small"></nb-progress-bar>
+              </td>
+              <td>{{iface.uptime}}</td>
+              <td>{{iface.downtime}}</td>
+              <td>{{iface.rx_packet_count}}</td>
+              <td>{{iface.rx_err_count}}</td>
+              <td>{{iface.rx_drop_count}}</td>
+              <td>{{iface.tx_packet_count}}</td>
+              <td>{{iface.tx_err_count}}</td>
+              <td>{{iface.tx_drop_count}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+</div>
+
+<div class="row">
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Interface</span>
+        <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem16" size="tiny" (selectedChange)="getIface(selectedItem16)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+        <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('Interface',selectedItem,'Interface Status')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('Interface',selectedItem,'Interface Status')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+      </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="Interface" [options]="options4" [merge]="ifaceOption" (chartInit)="onIfaceChartInit($event)" [loading]="loading16" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Packet Loss</span>
+         <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem3" size="tiny" (selectedChange)="getPktLoss(selectedItem3)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('Packetloss',selectedItem,'Packet Loss')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('Packetloss',selectedItem,'Packet Loss')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+      </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="Packetloss" [options]="options" [merge]="pktLossOption" (chartInit)="onPktLossChartInit($event)" [loading]="loading3" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Jitter</span>
+         <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem4" size="tiny" (selectedChange)="getJitter(selectedItem4)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('Jitter',selectedItem,'Jitter')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('Jitter',selectedItem,'Jitter')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+      </div>
+    </nb-card-header>
+      <nb-card-body>
+        <div echarts  id="Jitter" [options]="options2" [merge]="jitterOption" (chartInit)="onJitterChartInit($event)" [loading]="loading4" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Latency</span>
+           <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem5" size="tiny" (selectedChange)="getLatency(selectedItem5)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+        <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('Latency',selectedItem,'Latency')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('Latency',selectedItem,'Latency')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+      </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="Latency" [options]="options2" [merge]="latencyOption" (chartInit)="onLatencyChartInit($event)" [loading]="loading5" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Bandwidth Utilization - Download</span>
+          <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem" size="tiny" (selectedChange)="getInbound(selectedItem)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('BandwidthDownload',selectedItem,'Bandwidth Utilization - Download')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('BandwidthDownload',selectedItem,'Bandwidth Utilization - Download')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+      </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id = "BandwidthDownload" [options]="options" [merge]="lineDownOption" (chartInit)="onLineDownChartInit($event)" [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Bandwidth Utilization - Upload</span>
+        <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem2" size="tiny" (selectedChange)="getOutbound(selectedItem2)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('BandwidthUpload',selectedItem,'Bandwidth Utilization - Upload')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('BandwidthUpload',selectedItem,'Bandwidth Utilization - Upload')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+      </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts  id="BandwidthUpload" [options]="options" [merge]="lineUpOption" (chartInit)="onLineUpChartInit($event)" [loading]="loading2" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>New TCP Sessions</span>
+          <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem10" size="tiny" (selectedChange)="getTCP(selectedItem10)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('TCP',selectedItem,'New TCP Sessions')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('TCP',selectedItem,'New TCP Sessions')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+      </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="TCP" [options]="options3" [merge]="tcpOption" (chartInit)="onTCPChartInit($event)" [loading]="loading10" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>New UDP Sessions</span>
+         <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem11" size="tiny" (selectedChange)="getUDP(selectedItem11)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+        <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('UDP',selectedItem,'New UDP Sessions')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('UDP',selectedItem,'New UDP Sessions')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+      </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="UDP" [options]="options3" [merge]="udpOption" (chartInit)="onUDPChartInit($event)" [loading]="loading11" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>New ESP Sessions</span>
+           <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem12" size="tiny" (selectedChange)="getESP(selectedItem12)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('ESP',selectedItem,'New ESP Sessions')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('ESP',selectedItem,'New ESP Sessions')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+      </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="ESP" [options]="options3" [merge]="espOption" (chartInit)="onESPChartInit($event)" [loading]="loading12" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>New GRE Sessions</span>
+         <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem13" size="tiny" (selectedChange)="getGRE(selectedItem13)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+          <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('GRE',selectedItem,'New GRE Sessions')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('GRE',selectedItem,'New GRE Sessions')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+      </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="GRE" [options]="options3" [merge]="greOption" (chartInit)="onGREChartInit($event)" [loading]="loading13" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>New ICMP Sessions</span>
+         <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem14" size="tiny" (selectedChange)="getICMP(selectedItem14)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+        <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('ICMP',selectedItem,'New ICMP Sessions')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('ICMP',selectedItem,'New ICMP Sessions')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+      </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="'ICMP" [options]="options3" [merge]="icmpOption" (chartInit)="onICMPChartInit($event)" [loading]="loading14" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>New AH Sessions</span>
+          <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem15" size="tiny" (selectedChange)="getAH(selectedItem15)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('AH',selectedItem,'New AH Sessions')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('AH',selectedItem,'New AH Sessions')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+      </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="AH" [options]="options3" [merge]="ahOption" (chartInit)="onAHChartInit($event)" [loading]="loading15" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

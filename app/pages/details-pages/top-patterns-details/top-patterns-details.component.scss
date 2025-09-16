@@ -1,0 +1,118 @@
+@import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+  nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    nb-select {
+      flex-basis: 30%;
+      min-width: 140px;
+    }
+
+    input {
+      min-width: 225px;
+    }
+
+    nb-select {
+      flex-basis: 20%;
+    }
+  }
+
+  .table-card-body {
+    padding: 1rem 1.5rem;
+  }
+
+  .smart-table-card-body {
+    padding: 5px 10px;
+  }
+
+  table {
+    th {
+      font-size: 13px;
+    }
+
+    td {
+      font-size: 12px;
+    }
+  }
+
+  .center {
+    margin: auto;
+    width: 50%;
+    padding: 10px;
+  }
+
+  .nb-theme-dark .font {
+    background-color: #151a30;
+    border-color: #151a30;
+  }
+
+  .center-dropdown {
+    padding-left: 10px
+  }
+
+  .spacing {
+    padding-bottom: 13px;
+  }
+
+  .dark-table {
+    color: #fff;
+  }
+}
+
+:host ::ng-deep ng2-smart-table {
+
+  .page-link {
+    //smart-table-paging
+    padding: 0.5rem 0.75rem !important;
+    font-size: 12px !important;
+  }
+
+  .dark-table {
+    color: #fff;
+  }
+
+  table tr th,
+  table tr td {
+    //smart-table-separator
+    padding: 0.5rem 0.5rem;
+    font-size: 12px;
+  }
+
+  table tr.ng2-smart-titles th {
+    padding: 0.5rem 0.75rem;
+    font-size: 13px;
+  }
+
+  table tr.ng2-smart-titles th a {
+    padding-right: 0.5rem !important;
+    font-size: 14px;
+  }
+
+  input {
+    color: #1a2138;
+  }
+}
+.pdf-img {
+  width: 28px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+nb-icon {
+  cursor: pointer;
+}
+nb-icon.pull-right {
+  height: 28px;
+  width: 28px;
+  margin-left: 15px;
+}
+img.csv-img {
+  width: 28px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+.search{
+  height: 34px;
+}

@@ -1,0 +1,159 @@
+@import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+  nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    nb-select {
+      flex-basis: 30%;
+      min-width: 125px;
+    }
+
+    input {
+      min-width: 225px;
+    }
+
+    // button {
+    //   padding: 0.25rem 0.5rem;
+    //   font-size: 1.25rem;
+    // }
+  }
+
+ .dropdowns{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .close-dark {
+    color: #fff;
+ }
+  .table-card-body {
+    padding: 0px 10px;
+  }
+
+  .smart-table-card-body {
+    padding: 2px 5px;    
+  }
+
+  table {
+    th {
+      font-size: 13px;
+      color: #000
+    }
+    td {
+      font-size: 12px;
+    }
+  }
+
+  .dark-table {
+    color: #fff;
+  }
+}
+
+:host ::ng-deep ng2-smart-table {
+
+  .page-link { //smart-table-paging
+    padding: 0.5rem 0.75rem !important;
+    font-size: 12px !important;
+  }
+
+  table tr th, table tr td { //smart-table-separator
+    padding: 0.2rem 0.5rem;
+    font-size: 12px;
+  }
+
+  table tr.ng2-smart-titles th {
+    padding: 0.5rem 0.75rem;
+    font-size: 13px;
+  }
+
+  table tr.ng2-smart-titles th a {
+    padding-right: 0.5rem !important;
+    font-size: 12px;
+  }
+
+  input {
+    color: #1a2138;
+  }
+}
+.print-csv-pdf {
+  width: 366px;
+}
+.print-csv-pdf-table {
+  width: 290px;
+}
+
+nb-icon {
+  cursor: pointer;
+}
+nb-icon.pull-right {
+  height: 28px;
+  width: 28px;
+}
+img.csv-img {
+  width: 28px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+img.pdf-img {
+  width: 28px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+.btn-details{
+  margin-left: 15px;
+  margin-right: 15px;
+}
+
+
+a:link { 
+  text-decoration: none; 
+} 
+a:visited { 
+  text-decoration: none; 
+} 
+a:hover { 
+  text-decoration: none; 
+} 
+a:active { 
+  text-decoration: none; 
+}
+.zoom {
+  transition: transform .2s; /* Animation */
+  margin: 0 auto;
+}
+
+.zoom:hover {
+  transform: scale(1.5); /* (150% zoom - Note: if the zoom is too large, it will go outside of the viewport) */
+  opacity: 1.8;
+  z-index:10;
+  }
+
+::ng-deep .my-class .modal-dialog { 
+    max-width: 80%;
+    width: 80%;
+    height: 80%;
+    max-height: 80%;
+    overflow: auto;
+}
+
+
+
+::ng-deep .nb-theme-default nb-card {
+  margin-bottom: 0.875rem;
+}
+
+
+.smart-table-card-body {
+  overflow: auto;
+}
+
+  .alert-levels {
+    display: flex
+;
+    gap: 15px;
+}

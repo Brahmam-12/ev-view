@@ -1,0 +1,34 @@
+<nb-card size="medium">
+  <nb-card-header>
+    <span>Top Conversations</span>
+    <nb-select [(ngModel)]="selectedItem" size="tiny" (selectedChange)="getData(selectedItem)">
+      <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+    </nb-select>
+  </nb-card-header>
+  <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="small">
+    <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+      <thead>
+        <tr>
+          <th scope="col">Username</th>
+          <th scope="col">Local IP</th>
+          <th scope="col">Local Port</th>
+          <th scope="col">Remote IP</th>
+          <th scope="col">Remote Port</th>
+          <th scope="col">Application</th>
+          <th scope="col">Usage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let conversation of conversations">
+          <td>{{conversation.username}}</td>
+          <td>{{conversation.local_ip}}</td>
+          <td>{{conversation.local_port}}</td>
+          <td>{{conversation.remote_ip}}</td>
+          <td>{{conversation.remote_port}}</td>
+          <td>{{conversation.application}}</td>
+          <td>{{conversation.usage}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </nb-card-body>
+</nb-card>

@@ -1,0 +1,28 @@
+        <nb-card>
+          <nb-card-header>                                              
+        <span class="float-right">
+                <nb-select [(ngModel)]="selectedItem" size="small" (selectedChange)="callAllFunction()">
+                  <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>                  
+                </nb-select>     
+              </span>                    
+            </nb-card-header>  
+            <nb-card-body>
+              <agm-map #gm [latitude]="lat" [longitude]="lng" [zoom]="mapZoom" [class]="router.url.includes('/pages/dashboard') ? 'dashboard' : 'map'"
+              [styles]="isDark ? darkStyle : lightStyle" [zoomControl]="false" [streetViewControl]="false" [fullscreenControl]="true">
+              <ng-container *ngFor="let mark of markers;">
+              <agm-marker [latitude]="mark.lat" [longitude]="mark.long"  [iconUrl]="greenMarker"  (markerClick)="gm.lastOpen?.close(); gm.lastOpen = infoWindow;">
+              <agm-info-window [disableAutoPan]="false" #infoWindow>
+              <div  id="doubledotdiv">                   
+             <h7> <a [routerLink]="['/pages/ddos/ddos-ip-hits']" [queryParams]="{debug: true,country_name:mark.country_name.toString(),device_id:mark.device_id,selectedItemInterval:selectedItem}" fragment="country_block"  >{{mark.country_name.toString()}}</a></h7>                                      
+             <br/>
+             <span id="hit_count_id">
+               {{ mark.hit_count}}
+              </span>
+            </div>              
+              </agm-info-window>
+              </agm-marker>
+              </ng-container>                            
+              </agm-map>          
+            </nb-card-body>
+          </nb-card>
+                                      

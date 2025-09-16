@@ -1,0 +1,67 @@
+<div class="modal-header" [ngClass]="{'dark-modal-header': isDark}">
+  <span>Add Email</span>
+  <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" (click)="cancel()">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+<div [ngClass]="{'dark-modal-header': isDark}" [nbSpinner]="loading" nbSpinnerStatus="success" nbSpinnerSize="large">
+  <form #userForm="ngForm" class="modal-body">
+    <div class="row">
+      <!-- <div class="form-group col-md-12">
+        <input  type="checkbox" id="status" name="status" value="true"[(ngModel)]="user.status">&nbsp;
+          <label><b>Use as Default</b></label>
+      </div> -->
+      <div class="form-group col-md-12">
+        <label class="label">Host<span class="mandatory">*</span></label>
+        <input type="text" [(ngModel)]="user.host" nbInput fullWidth name="inputhost" id="inputhost" fieldSize="medium" placeholder="Host Address" required host #hostAddr="ngModel"  ngbAutofocus />
+        <div class="alert alert-danger" *ngIf="hostAddr.errors && submitClicked && !validForm">
+          <div *ngIf="hostAddr.errors.required">Host is required</div>
+        </div>
+      </div>
+      <div class="form-group col-md-12">
+        <label class="label">Port<span class="mandatory">*</span></label>
+        <input type="number" [(ngModel)]="user.port" nbInput fullWidth name="inputport" id="inputport" fieldSize="medium" placeholder="Port" required port #portAddr="ngModel"  />
+        <div class="alert alert-danger" *ngIf="portAddr.errors && submitClicked && !validForm">
+          <div *ngIf="portAddr.errors.required">Port is required</div>
+        </div>
+      </div>
+      <div class="form-group col-md-12">
+        <label class="label">Email<span class="mandatory">*</span></label>
+        <input type="email" [(ngModel)]="user.email" nbInput fullWidth name="inputemail" id="inputemail" fieldSize="medium" placeholder="Email Address" required email #emailAddr="ngModel" [pattern]="emailPattern" ngbAutofocus />
+        <div class="alert alert-danger" *ngIf="emailAddr.errors && submitClicked && !validForm">
+          <div *ngIf="emailAddr.errors.required">Email is required</div>
+          <div *ngIf="emailAddr.errors.pattern">Email invalid</div>
+        </div>
+      </div>
+      <div class="form-group col-md-12">
+        <label class="label">Password<span class="mandatory">*</span></label>
+        <input type="password" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');"  [(ngModel)]="user.password" nbInput fullWidth fieldSize="medium" placeholder="Password" id="inputpassword" name="inputpassword" #maskPwd maxlength="32" />
+        <div *ngIf="(!user.password && submitClicked)" class="alert alert-danger">Password is required</div>
+        <div *ngIf="(user.password && submitClicked && user.password.length < 4)" class="alert alert-danger">Password should be 4 to 32 characters</div>
+      </div>
+
+      
+      
+      <!-- <div class="form-group col-md-12">
+        <label class="label">Confirm Password<span class="mandatory">*</span></label>
+        <input type="password" [(ngModel)]="confirmpassword" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" nbInput fullWidth fieldSize="medium" id="inputconfirmpassword" name="inputconfirmpassword" placeholder="Confirm Password" maxlength="32" />
+        <div *ngIf="(!confirmpassword && submitClicked)" class="alert alert-danger">Confirm Password field required</div>
+        <div *ngIf="(confirmpassword && submitClicked && confirmpassword.length < 4)" class="alert alert-danger">Password should be 4 to 32 characters</div>
+      </div> -->
+      <div class="form-group col-md-12">
+        <input  type="checkbox" id="secure" name="secure" value="true"[(ngModel)]="user.secure">&nbsp;
+        <label class="label">Secure<span class="mandatory">*</span></label>
+      </div>
+      
+    </div>
+    
+    <div class="row">
+      <div class="col-md-12">
+        <div class="modal-footer" [ngClass]="{'dark-modal-footer': isDark}">
+          <button nbButton size="small" type="submit" status="success" (click)="submit(userForm)">Submit</button>
+          <button nbButton size="small" status="danger" (click)="cancel()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

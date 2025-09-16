@@ -1,0 +1,113 @@
+<div class="row">
+  <div class="col-md-12">
+    <nb-card size="large">
+      <nb-card-header>
+        <span>Top Categories by Data Usage</span>
+        <div>
+          <!--<input nbInput fieldSize="small" placeholder="Select Date Range" [nbDatepicker]="rangepicker" *ngIf="selectedItem == 'custom'">
+            <nb-rangepicker #rangepicker (rangeChange)="onRangeChange($event)"></nb-rangepicker>-->
+          
+            <div class="pdf-chart">
+              <nb-select [(ngModel)]="selectedItem" size="small" (selectedChange)="getCategories(selectedItem)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('datausage',selectedItem,'Categories Data Usage')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('datausage',selectedItem,'Categories Data Usage')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div id='datausage' echarts [options]="options" [merge]="categoriesOption" (chartInit)="onCategoriesChartInit($event)" [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Top Allowed Categories by Requests</span>
+          <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem2" size="tiny" (selectedChange)="getAllowedCategories(selectedItem2)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('requests',selectedItem2,'Allowed Categories')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('requests',selectedItem2,'Allowed Categories')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div  id='requests' echarts [options]="options2" [merge]="allowedOption" (chartInit)="onAllowedChartInit($event)" [loading]="loading2" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Top Blocked Categories by Requests</span>
+          <div class="pdf-chart">
+         <nb-select [(ngModel)]="selectedItem3" size="tiny" (selectedChange)="getBlockedCategories(selectedItem3)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('blocked',selectedItem3,'Blocked Request')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('blocked',selectedItem3,'Blocked Request')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="blocked" echarts [options]="options2" [merge]="blockedOption" (chartInit)="onBlockedChartInit($event)" [loading]="loading3" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-8">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Top URLs by Category</span>
+         <ng-select [items]="categoriesList | async" bindLabel="category" bindValue="id" name="selCategory" [(ngModel)]="selectedCategory" (change)="getCategoryHits()" placeholder="Select A Category...">
+          <ng-template ng-optgroup-tmp let-item="item" let-item$="item$">{{item.category}}</ng-template>
+        </ng-select>
+          <div class="pdf-chart">
+        <nb-select [(ngModel)]="selectedItem4" size="small" (selectedChange)="getCategoryHits()">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('urlcategory',selectedItem4,'URL Category')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('urlcategory',selectedItem4,'URL Category')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="urlcategory" echarts [options]="options3" [merge]="hitsOption" (chartInit)="onHitsChartInit($event)" [loading]="loading4" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12">
+    <nb-card>
+      <nb-card-header>
+        <span></span>
+        
+            <div class="print-csv-pdf-table">
+               <nb-select [(ngModel)]="selectedItem5" size="small" (selectedChange)="getTable(selectedItem5)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+          <nb-icon class="pull-right" (click)="printTable('table',selectedItem5,'Table Details')"icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfTable('table',selectedItem5,'Table Details')" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+          <img class="csv-img" (click)="cvsDownload('table')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+        </div>   
+      </nb-card-header>
+      <nb-card-body>
+        <ng2-smart-table [settings]="settings" [source]="source" class="smart-table-card-body"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

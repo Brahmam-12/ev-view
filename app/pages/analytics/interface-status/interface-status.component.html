@@ -1,0 +1,38 @@
+<nb-card size="small">
+  <nb-card-header>
+    <span>Interface Status</span>
+    <button nbButton size="small" status="primary" (click)="getData()"><nb-icon icon="refresh-outline"></nb-icon></button>
+  </nb-card-header>
+  <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="small">
+    <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+      <thead>
+        <tr>
+          <th scope="col">ISP Name</th>
+          <th scope="col">Interface</th>
+          <th scope="col">Internet</th>
+          <th scope="col">Router</th>
+          <th scope="col">ISP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let interface of interfaces">
+          <td>{{interface.ispName}}</td>
+          <td>{{interface.wan}}</td>
+          <td>
+            <nb-icon *ngIf="interface.internet; else internetElse" class="icon-up" icon="arrow-up"></nb-icon>
+            <ng-template #internetElse><nb-icon class="icon-down" icon="arrow-down"></nb-icon></ng-template>
+          </td>
+          <td>
+            <nb-icon *ngIf="interface.router; else routerElse" class="icon-up" icon="arrow-up"></nb-icon>
+            <ng-template #routerElse><nb-icon class="icon-down" icon="arrow-down"></nb-icon></ng-template>
+          </td>
+          <td>
+            <nb-icon *ngIf="interface.isp; else ispElse" class="icon-up" icon="arrow-up"></nb-icon>
+            <ng-template #ispElse><nb-icon class="icon-down" icon="arrow-down"></nb-icon></ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </nb-card-body>
+</nb-card>

@@ -1,0 +1,423 @@
+<div class="row">
+  <div class="col-md-12">
+    <nb-card>
+      <nb-card-header>
+        <span>Statistics</span>
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem" size="small" (selectedChange)="updateSelectedTime(selectedItem)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+        </div>
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem=='custom'?true:false">
+        <span class="align-items:pull-right">
+          <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="applicationsDateTimePickerFrom"
+            [(ngModel)]="user_start_time">
+          <nb-date-timepicker #applicationsDateTimePickerFrom singleColumn [step]="10"></nb-date-timepicker>
+          &nbsp;
+          <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="applicationsDateTimePickerTo"
+            [(ngModel)]="user_end_time">
+          <nb-date-timepicker #applicationsDateTimePickerTo singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+          <button class="view-btn" nbButton size="tiny" status="primary" (click)="customizeUserApp()">View</button>
+        </span>
+      </nb-card-header>
+    </nb-card>
+  </div>
+
+  <div class="col-xl-5" *ngIf="license === 'all_license' || license === 'cybersecurity'">
+    <nb-card size="small" style="height: 12rem;">
+      <nb-card-header>
+        <span>IDS Alerts</span>
+      </nb-card-header>
+      <nb-card-body style="padding: 5px;">
+        <div echarts (chartInit)="onIDSAlertsCountChartInit($event)" [options]="idsAlertsOption" [merge]="idsAlertsOptions" class="echart" [loading]="loading9" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;">
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-xl-4" *ngIf="license === 'all_license' || license === 'cybersecurity'">
+    <nb-card size="small" style="height: 12rem;">
+      <nb-card-header>
+        <span>SSL VPN Traffic</span>
+      </nb-card-header>
+      <div class="ssl">
+        <nb-card-body style="padding: 0.5rem;">
+          <div echarts (chartInit)="onSSLVPNUsageChartInit($event)" [options]="sslvpnoption" [merge]="sslVPNUsageOptions" class="echart" style="height: 100%;"
+          loading="loading13" [loadingOpts]="loadingOpts" (chartClick)="onChartClick($event, 'VPN-Traffic')" >
+          </div>
+        </nb-card-body>
+      </div>
+    </nb-card>
+  </div>
+  <div class="col-xl-3" *ngIf="license === 'all_license' || license === 'cybersecurity'">
+    <nb-card size="small" style="height: 12rem;">
+      <nb-card-header>
+        <span>Login Hours</span>
+      </nb-card-header>
+      <div class="ssl">
+        <nb-card-body style="padding: 0.5rem;">
+          <div echarts (chartInit)="onSSLLoginChartInit($event)" [options]="sslvpnloginoption" [merge]="sslVPNLoginOptions" class="echart" style="height: 100%;"
+          loading="loading13" [loadingOpts]="loadingOpts" (chartClick)="onChartClick($event, 'Login-Hours')" >
+          </div>
+        </nb-card-body>
+      </div>
+    </nb-card>
+  </div>
+
+  <div class="col-xl-4" *ngIf="license === 'all_license' || license === 'cybersecurity'">
+    <nb-card size="small">
+      <nb-card-header>
+        <span>User - Monitoring</span>
+        <div class="pdf-chart">
+          <nb-icon class="pull-right" (click)="printChart('UserAppStats',selectedItem,'User Application Stats')"
+            icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('UserAppStats',selectedItem,'User Application Stats')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            <nb-icon icon="expand-outline" (click)="maximizeChart('userMonitoring')"></nb-icon>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="UserAppStats" echarts [options]="overAlloption" [merge]="userOverallOption"
+          (chartInit)="onAppUsageChartInit($event)" (chartClick)="onStackClick($event, selectedItem)"
+          [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-xl-4" *ngIf="license === 'all_license' || license === 'cybersecurity'">
+    <nb-card size="small" >
+      <nb-card-header>
+        <span>DLP Threat Categories</span>
+        <nb-icon icon="expand-outline" (click)="maximizeChart('DLP-threat-categories')"></nb-icon>
+      </nb-card-header>
+      <nb-card-body style="padding: 5px;">
+        <div echarts (chartInit)="onDLPThreatsChartInit($event)" [options]="dlpthreatsOption" [merge]="DLPThreatsOptions" class="echart"
+          style="height: 100%;" [loading]="loading12" [loadingOpts]="loadingOpts" (chartClick)="onChartClick($event, 'DLP-threat-categories')" ></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <!-- <div class="col-xl-5">
+    <nb-card size="small" style="height:20rem;">
+      <nb-card-header>
+        <span>DDOS Attacks (Filtered by Device)</span>
+        <nb-icon icon="expand-outline" (click)="maximizeChart('DDOSAttacks')"></nb-icon>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts (chartInit)="onDDOSChartInit($event)" [options]="baseOptions4" [merge]="mapOptions" class="echart" style="height: 100%;">
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div> -->
+
+  <div class="col-xl-4" *ngIf="license === 'all_license' || license === 'cybersecurity' || license === 'network'">
+    <nb-card size="small">
+      <nb-card-header>
+        <span>Application Usage</span>
+        <nb-icon icon="expand-outline" (click)="maximizeChart('application-usage')"></nb-icon>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts (chartInit)="onApplicationUsageChartInit($event)" [options]="appUsageOption"  [merge]="appUsageOptions" class="echart" style="height: 100%;"
+        (chartClick)="onChartClick($event, 'Application-Usage')"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-xl-6" *ngIf="license === 'all_license' || license === 'cybersecurity' || license === 'network'">
+    <nb-card size="small" >
+      <nb-card-header>
+        <span>User - Web Access</span>
+        <div class="pdf-chart">
+          <!-- <ng-select [(ngModel)]="webFilterSelectedIP" [items]="sourceIPs" bindLabel="name" bindValue="name"
+            [clearable]="false" name="tunnelSelect" placeholder="No Users" (change)="getWebFilterData()"></ng-select> -->
+          <nb-icon class="pull-right" (click)="printChart('UserOverallUsageStats',selectedItem,'User WEB Usage Stats')"
+            icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('UserOverallUsageStats',selectedItem,'User WEB Usage Stats')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            <nb-icon icon="expand-outline" (click)="maximizeChart('userwebaccess')"></nb-icon>
+        </div>
+      </nb-card-header>
+      <!-- <nb-card size="small"> -->
+      <nb-card-body>
+        <div id="UserOverallUsageStats" echarts [options]="webfilterOption" [merge]="webfilterOptions"
+          (chartInit)="onWebUsageChartInit($event)"
+          (chartClick)="onChartClick($event, 'Web-Access')" [loading]="loading1"
+          [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+      <!-- </nb-card> -->
+    </nb-card>
+  </div>
+
+  <div class="col-xl-6" *ngIf="license === 'all_license' || license === 'cybersecurity' || license === 'network'">
+    <nb-card size="small" >
+      <nb-card-header>
+        <span>User - Application</span>
+        <div class="pdf-chart">
+          <!-- <ng-select [(ngModel)]="sessionSelectedIP" [items]="sourceIPs" bindLabel="name" bindValue="name"
+            [clearable]="false" name="tunnelSelect" placeholder="No Users" (change)="getSessionsData()"></ng-select> -->
+          <nb-icon class="pull-right" (click)="printChart('UserApplicationStats',selectedItem,'User Application Stats')"
+            icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('UserApplicationStats',selectedItem,'User Application Stats')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            <nb-icon icon="expand-outline" (click)="maximizeChart('User-Applications')"></nb-icon>
+        </div>
+      </nb-card-header>
+      <!-- <nb-card size="small"> -->
+      <nb-card-body>
+        <div id="UserApplicationStats" echarts [options]="sessionsOption" [merge]="sessionsOptions"
+          (chartInit)="onSessionsChartInit($event)"
+          (chartClick)="onChartClick($event, 'Application')" [loading]="loading6"
+          [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+      <!-- </nb-card> -->
+    </nb-card>
+  </div>
+
+  <div class="col-xl-4" *ngIf="license === 'all_license' || license === 'cybersecurity'">
+    <nb-card size="small" style="height: 15rem">
+      <nb-card-header>
+        <span>User - DNS Filtering</span>
+        <div class="pdf-chart">
+          <!-- <ng-select [(ngModel)]="dnsFilterSelectedIP" [items]="sourceIPs" bindLabel="name" bindValue="name"
+            [clearable]="false" name="tunnelSelect" placeholder="No Users" (change)="getDNSFilterData()"></ng-select> -->
+          <nb-icon class="pull-right" (click)="printChart('UserDNSStats',selectedItem,'User DNS Stats')"
+            icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('UserDNSStats',selectedItem,'User DNS Stats')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            <nb-icon icon="expand-outline" (click)="maximizeChart('DNS-Filter')"></nb-icon>
+        </div>
+      </nb-card-header>
+      <!-- <nb-card size="small"> -->
+      <nb-card-body>
+        <div id="UserDNSStats" echarts [options]="dnsfilterOption" [merge]="dnsfilterOptions"
+          (chartInit)="onDNSUsageChartInit($event)"
+          (chartClick)="onChartClick($event, 'DNS-Filtering')" [loading]="loading2"
+          [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+      <!-- </nb-card> -->
+    </nb-card>
+  </div>
+
+  <div class="col-xl-4" *ngIf="license === 'all_license' || license === 'cybersecurity'">
+    <nb-card size="small" style="height: 15rem">
+      <nb-card-header>
+        <span>User - Threats</span>
+        <div class="pdf-chart">
+          <!-- <ng-select [(ngModel)]="threatSelectedIP" [items]="sourceIPs" bindLabel="name" bindValue="name"
+            [clearable]="false" name="tunnelSelect" placeholder="No Users" (change)="getThreatData()"></ng-select> -->
+          <nb-icon class="pull-right" (click)="printChart('UserThreatStats',selectedItem,'User Threat Stats')"
+            icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('UserThreatStats',selectedItem,'User Threat Stats')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            <nb-icon icon="expand-outline" (click)="maximizeChart('User-Threats')"></nb-icon>
+        </div>
+      </nb-card-header>
+      <!-- <nb-card size="small"> -->
+      <nb-card-body>
+        <div id="UserThreatStats" echarts [options]="threatOption" [merge]="threatOptions"
+          (chartInit)="onThreatUsageChartInit($event)"
+          (chartClick)="onChartClick($event, 'Threats')" [loading]="loading3"
+          [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+      <!-- </nb-card> -->
+    </nb-card>
+  </div>
+
+  <!-- <div class="col-xl-4">
+    <nb-card size="small" style="height: 15rem">
+      <nb-card-header>
+        <span>URL Access</span>
+        <nb-icon icon="expand-outline" (click)="maximizeChart($event, 'urlChart')"></nb-icon>
+      </nb-card-header>      
+      <nb-card-body id="urlChart">
+        <div id="url-echart" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div> -->
+  
+  <div class="col-xl-4" *ngIf="license === 'all_license' || license === 'cybersecurity'">
+    <nb-card size="small" style="height: 15rem">
+      <nb-card-header>
+        <span>User - Intrusion Detections by Category</span>
+        <div class="pdf-chart">
+          <!-- <ng-select [(ngModel)]="idsSelectedIP" [items]="sourceIPs" bindLabel="name" bindValue="name"
+            [clearable]="false" name="tunnelSelect" placeholder="No Users" (change)="getIDSData()"></ng-select> -->
+          <nb-icon class="pull-right" (click)="printChart('UserIDSStats',selectedItem,'User IDS Stats')"
+            icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('UserIDSStats',selectedItem,'User IDS Stats')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            <nb-icon icon="expand-outline" (click)="maximizeChart('User-Intrusion')"></nb-icon>
+        </div>
+      </nb-card-header>
+      <!-- <nb-card size="small"> -->
+      <nb-card-body>
+        <div id="UserIDSStats" echarts [options]="idsOption" [merge]="idsOptions"
+          (chartInit)="onIDSUsageChartInit($event)"
+          (chartClick)="onChartClick($event, 'Intrusion-Type')" [loading]="loading4"
+          [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+      <!-- </nb-card> -->
+    </nb-card>
+  </div>
+  <div class="col-xl-4" *ngIf="license === 'all_license' || license === 'cybersecurity'">
+    <nb-card size="small" style="height:15rem;">
+        <nb-card-header>
+            <span>Blacklisted IPs</span>
+            <!-- <div class="pdf-chart">
+                <nb-select [(ngModel)]="selectedItem4" size="tiny" (selectedChange)="updateSelectedTimeIp(selectedItem4)">
+                    <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+                </nb-select>
+                <nb-icon class="pull-right" (click)="printChart('TopIP',selectedItem4,'Top Blacklisted IPs',ip_start_time,ip_end_time)"icon="printer-outline" size="small"></nb-icon>
+                <img class="pdf-img" (click)="pdfChart('TopIP',selectedItem4,'Top Blacklisted IPs',ip_start_time,ip_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+            </div> -->
+            <nb-icon icon="expand-outline" (click)="maximizeChart('DNS-Blacklist-IPs')"></nb-icon>
+        </nb-card-header>
+        <nb-card-body>
+            <div id="TopIP" echarts [options]="blackListOptions" [merge]="DNSBlacklistIPOptions" (chartInit)="onDNSBlacklistIpChartInit($event)" 
+            [loading]="loading8" [loadingOpts]="loadingOpts" (chartClick)="onChartClick($event, 'Blacklisted-IPs')"
+                class="echart" style="height: 93%;"></div>
+        </nb-card-body>
+    </nb-card>
+</div>
+  <div class="col-xl-4" *ngIf="license === 'all_license' || license === 'cybersecurity'">
+    <nb-card size="small" style="height:15rem;">
+        <nb-card-header>
+            <span>Threat Malware</span>
+            <!-- <div class="pdf-chart">
+                <nb-select [(ngModel)]="selectedItem4" size="tiny" (selectedChange)="updateSelectedTimeIp(selectedItem4)">
+                    <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+                </nb-select>
+                <nb-icon class="pull-right" (click)="printChart('TopIP',selectedItem4,'Top Blacklisted IPs',ip_start_time,ip_end_time)"icon="printer-outline" size="small"></nb-icon>
+                <img class="pdf-img" (click)="pdfChart('TopIP',selectedItem4,'Top Blacklisted IPs',ip_start_time,ip_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+            </div> -->
+            <nb-icon icon="expand-outline" (click)="maximizeChart('Treat-Malware')"></nb-icon>
+        </nb-card-header>
+        <nb-card-body>
+            <div id="ThreatTypes" echarts [options]="baseOptions1" [merge]="threatNameOptions" (chartInit)="onThreatNameChartInit($event)" 
+            [loading]="loading13" [loadingOpts]="loadingOpts" (chartClick)="onChartClick($event, 'Threat-Malware')"
+                class="echart" style="height: 93%;"></div>
+        </nb-card-body>
+    </nb-card>
+</div>
+  <div class="col-xl-4" *ngIf="license === 'all_license'">
+    <nb-card size="small" style="height: 15rem">
+      <nb-card-header>
+        <span>SIEM Alerts</span>
+        <div class="pdf-chart">
+          <!-- <ng-select [(ngModel)]="alertsLevelSelectedIP" [items]="sourceIPs" bindLabel="name" bindValue="name"
+            [clearable]="false" name="tunnelSelect" placeholder="No Users" (change)="getAlertData()"></ng-select> -->
+          <nb-icon class="pull-right" (click)="printChart('UserIDSStats',selectedItem,'User IDS Stats')"
+            icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('UserIDSStats',selectedItem,'User IDS Stats')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            <nb-icon icon="expand-outline" (click)="maximizeChart('Siem-Alerts')"></nb-icon>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="AlertEvolChart" echarts [options]="alertsleveloptions" [merge]="alertLevelOptions"
+          (chartInit)="onAlertEvolChartInit($event)"
+          (chartClick)="onChartClick($event,'Siem-Alerts')"
+          [loading]="loading5" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+
+  <!-- SIEM COMPLIANCE REPORTS -->
+   
+  <div class="col-xl-4" *ngIf="license === 'all_license'">
+    <nb-card size="small" > 
+      <nb-card-header>
+        <span>NIST Alerts Chart</span>
+        <nb-icon icon="expand-outline" (click)="maximizeChart('NIST-Alerts')"></nb-icon>      
+      </nb-card-header>        
+      <nb-card-body>
+        <div id="nistcountchart" echarts [options]="nistoptions" [merge]="nistalertNumbers"
+          (chartInit)="onNISTComplianceChartInit($event)" (chartClick)="getNISTAlertCountDetails($event)" [loading]="loading7" [loadingOpts]="loadingOpts" class="echart"
+          style="height: 100%;"></div>    
+      </nb-card-body>
+      <span>National Institute of Standards and Technology Special Publications 800-53 sets guidelines for federal information systems.</span>      
+    </nb-card>
+  </div>  
+  <div class="col-xl-4" *ngIf="license === 'all_license'">
+    <nb-card size="small" >  
+      <nb-card-header>
+        <span>HIPAA Alerts Chart</span>
+        <nb-icon icon="expand-outline" (click)="maximizeChart('HIPA-Alerts')"></nb-icon>
+      </nb-card-header>    
+      <nb-card-body>
+        <div id="hipacountchart" echarts [options]="hipaoptions" [merge]="hipaalertNumbers"
+          (chartInit)="onHIPAComplianceChartInit($event)" (chartClick)="getHIPAAlertCountDetails($event)" [loading]="loading7" [loadingOpts]="loadingOpts" class="echart"
+          style="height: 100%;"></div>
+      </nb-card-body>
+      <span>Health Insurance Portability and Accountability Act of 1996 (HIPAA) provides data privacy and security provisions for safeguarding
+        medical information</span>
+    </nb-card>
+  </div>
+  <div class="col-xl-4" *ngIf="license === 'all_license'">
+    <nb-card size="small" > 
+      <nb-card-header>
+        <span>GDPR Alerts Chart</span>
+        <nb-icon icon="expand-outline" (click)="maximizeChart('GDPR-Alerts')"></nb-icon>
+      </nb-card-header>      
+      <nb-card-body>
+        <div id="gdprcountchart" echarts [options]="gdproptions" [merge]="gdpralertNumbers"
+          (chartInit)="onGDPRComplianceChartInit($event)" (chartClick)="getGDPRAlertCountDetails($event)"[loading]="loading7" [loadingOpts]="loadingOpts" class="echart"
+          style="height: 100%;"></div>
+      </nb-card-body>
+      <span>General Data Protection Regulation - National Institute of Standards and Technology Special Publications 800-53 sets guidelines for federal information systems.</span>
+    </nb-card>
+  </div>  
+  <div class="col-xl-4" *ngIf="license === 'all_license'">
+    <nb-card size="small" >
+      <nb-card-header>
+        <span>PCI Alerts Chart</span>
+        <nb-icon icon="expand-outline" (click)="maximizeChart('PCI-Alerts')"></nb-icon>
+      </nb-card-header> 
+      <nb-card-body>
+        <div id="pcicountchart" echarts [options]="pcioptions" [merge]="pcialertNumbers"
+          (chartInit)="onPCIComplianceChartInit($event)" (chartClick)="getPCIAlertCountDetails($event)" [loading]="loading7" [loadingOpts]="loadingOpts" class="echart"
+          style="height: 100%;"></div>
+      </nb-card-body>
+      <span> Global security standard for entities that   process,   store or transmit payment cardholder data.             <br></span>
+    </nb-card>
+  </div>      
+ <div class="col-xl-4" *ngIf="license === 'all_license'">
+    <nb-card size="small" > 
+      <nb-card-header>
+        <span>TSC Alerts Chart</span>
+        <nb-icon icon="expand-outline" (click)="maximizeChart('TSC-Alerts')"></nb-icon>
+      </nb-card-header>            
+      <nb-card-body>
+        <div id="tsccountchart" echarts [options]="tscoptions" [merge]="tscalertNumbers"
+          (chartInit)="onTSCComplianceChartInit($event)" (chartClick)="getTSCAlertCountDetails($event)" [loading]="loading7" [loadingOpts]="loadingOpts" class="echart"
+          style="height: 100%;"></div>
+      </nb-card-body>      
+      <span>
+        Trust Services Criteria for Security, Availability, Processing integrity, Confidentiality, and Privacy</span>
+    </nb-card>    
+  </div>
+   <div class="col-xl-4" *ngIf="license === 'all_license'">
+    <nb-card size="small" >            
+      <nb-card-header>
+        <span>GPG Alerts Chart</span>
+        <nb-icon icon="expand-outline" (click)="maximizeChart('GPG-Alerts')"></nb-icon>
+      </nb-card-header> 
+      <nb-card-body>
+        <div id="gpgcountchart" echarts [options]="gpgoptions" [merge]="gpgalertNumbers"
+          (chartInit)="onGPGComplianceChartInit($event)" (chartClick)="getGPGAlertCountDetails($event)" [loading]="loading7" [loadingOpts]="loadingOpts" class="echart"
+          style="height: 100%;"></div>
+      </nb-card-body>      
+      <span>
+        Good Practice Guide 13 (GPG 13), indeed provides guidelines and best practices for organizations to safeguard their IT systems and sensitive information from various cyber threats.</span>
+    </nb-card>    
+  </div>
+
+</div>

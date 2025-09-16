@@ -1,0 +1,28 @@
+@import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+  .modal-footer {
+    padding: 0.75rem;
+  }
+
+  .dark-modal-header {
+    background-color: #222b45;
+    border-bottom: 1px solid #151a30;
+    color: #ffffff
+  }
+
+  .dark-modal-body {
+    background-color: #222b45;
+    color: #ffffff
+  }
+
+  .dark-modal-footer {
+    background-color: #222b45;
+    border-top: 1px solid #151a30;
+    color: #ffffff
+  }
+
+  .close-dark {
+    color: #fff;
+  }
+}

@@ -1,0 +1,19 @@
+export class IDSTableStats {
+   device_id:string;  
+   time:string;
+   sid:number;
+   cid:number;
+   sig_sid:string;
+   src_ip:string;
+   dst_ip:string;
+   sig_name:string;
+   tcp_sport:number;
+   tcp_dport:number;
+   customer_id:string;
+   rule:string;
+   category:string;
+   classtype:string;
+   protocol:string;
+   severity:string;
+   attack_time:string;
+}

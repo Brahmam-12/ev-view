@@ -1,0 +1,53 @@
+<nb-card size="small">
+  <nb-card-header>
+    <span>MPSec Status</span>
+    <button nbButton size="small" status="primary" (click)="getData()"><nb-icon icon="refresh-outline"></nb-icon></button>
+  </nb-card-header>
+  <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="small">
+    <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">ISP Name</th>
+          <th scope="col">Local IP</th>
+          <th scope="col">Remote IP</th>
+          <th scope="col">WAN</th>
+          <th scope="col">Status</th>
+          <th scope="col">Weight</th>
+          <th scope="col">State</th>
+          <th scope="col">Latency(ms)</th>
+          <th scope="col">Latency Calib.</th>
+          <th scope="col">Jitter(ms)</th>
+          <th scope="col">Jitter Calib.</th>
+          <th scope="col">Pkt Loss In %</th>
+          <th scope="col">Pkt Loss Out %</th>
+          <th scope="col">Pkt Loss In Calib. (%)</th>
+          <th scope="col">Pkt Loss Out Calib. (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tunnel of tunnels">
+          <td>{{tunnel.name}}</td>
+          <td>{{tunnel.isp_name}}</td>
+          <td>{{tunnel.local_ip}}</td>
+          <td>{{tunnel.remote_ip}}</td>
+          <td>{{tunnel.wan}}</td>
+          <td>
+            <nb-icon *ngIf="tunnel.status; else statusElse" class="icon-up" icon="arrow-up"></nb-icon>
+            <ng-template #statusElse><nb-icon class="icon-down" icon="arrow-down"></nb-icon></ng-template>
+          </td>
+          <td>{{tunnel.weight}}</td>
+          <td>{{tunnel.state}}</td>
+          <td>{{tunnel.latency}}</td>
+          <td>{{tunnel.avgLatency}}</td>
+          <td>{{tunnel.jitter}}</td>
+          <td>{{tunnel.avgJitter}}</td>
+          <td>{{tunnel.pktLossIn}}</td>
+          <td>{{tunnel.pktLossOut}}</td>
+          <td>{{tunnel.avgPktLossIn}}</td>
+          <td>{{tunnel.avgPktLossOut}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </nb-card-body>
+</nb-card>

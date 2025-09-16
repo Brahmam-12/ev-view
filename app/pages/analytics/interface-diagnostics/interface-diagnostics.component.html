@@ -1,0 +1,40 @@
+<nb-card size="small">
+  <nb-card-header>
+    <span>Interface Diagnostics</span>
+    <button nbButton size="small" status="primary" (click)="getData()"><nb-icon icon="refresh-outline"></nb-icon></button>
+  </nb-card-header>
+  <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="small">
+    <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+      <thead>
+        <tr>
+          <th scope="col">Interface</th>
+          <th scope="col">Uptime</th>
+          <th scope="col">Uptime</th>
+          <th scope="col">Downtime</th>
+          <th scope="col">RX Packet</th>
+          <th scope="col">RX Error</th>
+          <th scope="col">RX Drop</th>
+          <th scope="col">TX Packet</th>
+          <th scope="col">TX Error</th>
+          <th scope="col">TX Drop</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let iface of ifaceDiagData">
+          <td>{{iface.name}}</td>
+          <td style="min-width: 10rem;">
+            <nb-progress-bar [nbTooltip]="iface.up_percent / 100 | percent: '1.0-2'" [value]="iface.up_percent | number: '1.0-2'" [status]="iface.status" [displayValue]="true" size="small"></nb-progress-bar>
+          </td>
+          <td>{{iface.uptime}}</td>
+          <td>{{iface.downtime}}</td>
+          <td>{{iface.rx_packet_count}}</td>
+          <td>{{iface.rx_err_count}}</td>
+          <td>{{iface.rx_drop_count}}</td>
+          <td>{{iface.tx_packet_count}}</td>
+          <td>{{iface.tx_err_count}}</td>
+          <td>{{iface.tx_drop_count}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </nb-card-body>
+</nb-card>

@@ -1,0 +1,15 @@
+<div class="row">
+    <div class="col-xl-12">
+      <nb-card style="margin: 0px;">
+        <nb-card-header>
+          <span>{{header}}</span>
+         <button class="close" aria-label="Close" (click)="cancel()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        </nb-card-header>
+        <nb-card-body>
+          <div echarts [options]="options" [merge]="chartMergeOptions" (chartInit)="onChartInit($event)" [loadingOpts]="loadingOpts" class="echart"></div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+</div>

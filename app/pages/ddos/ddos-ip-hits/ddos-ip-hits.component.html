@@ -1,0 +1,60 @@
+<div class="row">
+  <div class="col-lg-6 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Hits by Source IP</span>           
+        <nb-select [(ngModel)]="selectedItem4" size="small" (selectedChange)="getCategoryHits()">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading4" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+        <div echarts [options]="options3" [merge]="hitsOption" (chartInit)="onHitsChartInit($event)" [loading]="loading4" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-lg-6 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Hits by Country</span>           
+        <nb-select [(ngModel)]="selectedItem3" size="small" (selectedChange)="getCategoryHitsByCountry()">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading3" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+        <div echarts [options]="options2" [merge]="hitsCountryOption" (chartInit)="onHitsCountryChartInit($event)" [loading]="loading3" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>
+  
+  <div class="row" >
+    <div class="col-lg-12">
+      <nb-card>                   
+        <nb-card-header>
+          <span>Top 10 Hits</span>
+          <nb-select [(ngModel)]="selectedItem6" size="small" (selectedChange)="getTable1()">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>       
+        </nb-card-header>
+        <nb-card-body [nbSpinner]="loading6" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+          <ng2-smart-table [settings]="settings1" [source]="source1"></ng2-smart-table>
+        </nb-card-body>
+      </nb-card>
+    </div>
+    </div>
+  
+  <div class="row" id="country_block">
+  <div class="col-lg-12">
+    <nb-card>
+      <nb-card-header>        
+        <span>All Hits</span>       
+        <nb-select [(ngModel)]="selectedItem5" size="small" (selectedChange)="getTable(selectedItem5)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading5" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+        <ng2-smart-table [settings]="settings" [source]="source"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>  
+</div>

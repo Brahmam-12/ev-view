@@ -1,0 +1,18 @@
+ <div style="padding:5px" [ngClass]="{'dark-modal-header': isDark}">
+    <nb-card >
+      <nb-card-header>
+        <span>Agent Details</span>
+        <!-- <div style="margin-left: 10px; width: 300px;"> -->
+          <ng-select class="custom" size="small" [items]="devices" bindLabel="name" bindValue="id"
+          groupBy="zone_name" [clearable]="false" name="inputSelectDevices" [(ngModel)]="selectedDevice"
+          (change)="onDeviceChange(selectedCustomer,selectedDevice)" placeholder="Select Device...">
+          <ng-template ng-optgroup-tmp let-item="item" let-item$="item$">{{item.name | uppercase}}</ng-template>
+        </ng-select>
+      <!-- </div> -->
+      </nb-card-header>
+      <nb-card-body class="table-card-body" [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+        <ng2-smart-table [ngClass]="{'dark-theme': isDark}" [settings]="settings" [source]="source" (editConfirm)="openEditAgentDetails($event)"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+

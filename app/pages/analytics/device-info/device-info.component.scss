@@ -1,0 +1,33 @@
+@import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+  nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  nb-card-body {
+    padding: 0px 10px;
+  }
+
+  .icon-up {
+    color: #00d68f;
+    font-size: 1.25rem;
+  }
+
+  .icon-down {
+    color: #ff3d71;
+    font-size: 1.25rem;
+  }
+
+  table {
+    td {
+      font-size: 13px;
+    }
+  }
+
+  .dark-table {
+    color: #fff;
+  }
+}

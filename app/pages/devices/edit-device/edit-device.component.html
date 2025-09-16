@@ -1,0 +1,187 @@
+<div class="modal-header" [ngClass]="{ 'dark-modal-header': isDark }">
+  <span class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }">Edit Device</span>
+  <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" (click)="cancel()">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+<form class="modal-body" [ngClass]="{ 'dark-modal-body': isDark }" [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+  <div class="row">
+    <div class="col-sm-4">
+        <nb-checkbox ngbAutofocus [checked]="enabledDevice" (checkedChange)="toggleAlertRule($event)">Enable Device</nb-checkbox>
+        <div >
+          <nb-checkbox ngbAutofocus [checked]="hasenable" (checkedChange)="toggleAlertRule1($event)"  class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" >
+            Device HA Pair</nb-checkbox>
+        </div>
+      </div>
+      <div class="col-sm-4">
+        <div class="form-group">
+          <label *ngIf="enabledDevice; else ReasonElse" class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputDisableReason">Disable Reason</label>
+          <ng-template #ReasonElse><label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputDisableReason">Disable Reason<span class="mandatory">*</span></label></ng-template>
+          <textarea nbInput fullWidth fieldSize="small" rows="2" [(ngModel)]="devInfo.disabled_reason" id="inputDisableReason" name="inputDisableReason"></textarea>
+          <div *ngIf="(this.devInfo.device_enabled == false && submitted && this.devInfo.disabled_reason == '')" class="alert alert-danger">Disable Reason is required</div>
+        </div>
+      </div>
+      <div class="col-sm-4">
+        <div class="form-group">
+          <label  class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputdevice_serial">Device Serial</label>
+          <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.device_serial" id="inputdevice_serial"
+            name="inputdevice_serial" required ngbAutofocus>
+          <!-- <div *ngIf="(!devInfo.device_serial && submitted)" class="alert alert-danger">Device Serial is required</div> -->
+        </div>
+      </div>
+  </div>
+ 
+  <div class="row">
+    <div class="col-sm-4">
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputDeviceName">Device Name<span class="mandatory">*</span></label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.device_name" id="inputDeviceName" name="inputDeviceName" required ngbAutofocus>
+        <div *ngIf="(!devInfo.device_name && submitted)" class="alert alert-danger">Device Name is required</div>
+      </div>
+    </div>
+
+ <div class="col-sm-4">
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputDeviceDescription">Device Description</label>
+        <textarea nbInput fullWidth fieldSize="small" rows="2" [(ngModel)]="devInfo.device_description" id="inputDeviceDescription" name="inputDeviceDescription"></textarea>
+      </div>
+    </div>
+
+    <div class="col-sm-4">
+      <div class="form-group">
+        <label  class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputdevice_haserial">Device Haserial</label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.device_haserial" id="inputdevice_haserial"
+          name="inputdevice_haserial" required ngbAutofocus>
+        <!-- <div *ngIf="(!devInfo.device_haserial && submitted)" class="alert alert-danger">Device Haserial is required</div> -->
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-4">
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="api_key" style="margin-right: 10px;">API Key</label>
+        <div style="white-space: nowrap;">
+          <input nbInput fieldSize="medium" type="text" [(ngModel)]="devInfo.api_key" id="api_key" name="api_key" size="35" class="disabled-input" disabled>
+          <button nbButton size="small" status="primary" class="copy-btn" (click)="copyKey()" nbTooltip="Copy API Key"><nb-icon style="font-size: 1rem" icon="copy-outline"></nb-icon></button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-lg-4">
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="device_id" style="margin-right: 10px;">Instance ID</label>
+        <div style="white-space: nowrap;">
+          <input nbInput fieldSize="medium" type="text" [(ngModel)]="devInfo.device_id" id="device_id" name="device_id" size="35" class="disabled-input" disabled>
+          <button nbButton size="small" status="primary" class="copy-btn" (click)="copyDeviceID()" nbTooltip="Copy Device ID"><nb-icon style="font-size: 1rem" icon="copy-outline"></nb-icon></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<div class="row">
+    <div class="col-lg-12">
+      <div class="col-lg-12 col-xl-12">
+        <nb-card>
+          <nb-card-header>
+            <span class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" >Router Information</span>
+          </nb-card-header>
+          <nb-card-body class="table-card-body" [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+            <ng2-smart-table [settings]="settings2" [source]="source" (create)="addRouterIp()"(edit)="EditRouter($event.data)" (delete)="DeleteRouter($event.data)" ></ng2-smart-table>
+          </nb-card-body>
+        </nb-card>
+      </div>
+    </div>
+  </div>
+   
+  <div class="row">
+    <div class="col-sm-4">
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputLicenseInfo">License Info<span class="mandatory">*</span></label>
+        <textarea nbInput fullWidth fieldSize="small" rows="2" [(ngModel)]="devInfo.license_info" id="inputLicenseInfo" name="inputLicenseInfo" (keydown.space)="$event.preventDefault();" required></textarea>
+        <div *ngIf="(!devInfo.license_info && submitted)" class="alert alert-danger">License is required</div>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="license_expiry_date">
+          License Expiry Date</label>
+          <div class="input-with-icon">
+            <input class="vertical-rectangle" nbInput fullWidth fieldSize="medium" [(ngModel)]="displayValue"
+              (ngModelChange)="onDateChange($event)" (click)="toggleCalendar()" id="license_expiry_date"
+              name="license_expiry_date" required ngbAutofocus readonly>
+            <nb-icon nbPrefix icon="calendar-outline"></nb-icon>
+          </div>
+        <nb-calendar *ngIf="showCalendar" [(date)]="date" (dateChange)="onDateChange($event)"></nb-calendar>
+        <!-- <div *ngIf="(!displayValue && submitted)" class="alert alert-danger">License Expiry Date is required.</div> -->
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputZoneName">Zone Name</label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.zone_name" id="inputZoneName" name="inputZoneName">
+      </div>
+    </div>
+  </div>
+  <div class="row">
+ <div class="col-sm-4">
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputZoneDescription">Zone Description</label>
+        <textarea nbInput fullWidth fieldSize="small" rows="2" [(ngModel)]="devInfo.zone_description" id="inputZoneDescription" name="inputZoneDescription"></textarea>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputAddress">Address</label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.address" id="inputAddress" name="inputAddress">
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputCity">City<span class="mandatory">*</span></label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.city" id="inputCity" name="inputCity" required>
+        <div *ngIf="(!devInfo.city && submitted)" class="alert alert-danger">City is required</div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-6 col-md-4">
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputState">State<span class="mandatory">*</span></label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.state" id="inputState" name="inputState" required>
+        <div *ngIf="(!devInfo.state && submitted)" class="alert alert-danger">State is required</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4">
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputCountry">Country<span class="mandatory">*</span></label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.country" id="inputCountry" name="inputCountry" required>
+        <div *ngIf="(!devInfo.country && submitted)" class="alert alert-danger">Country is required</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4">
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputZipCode">Zip Code</label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.zip_code" id="inputZipCode" name="inputZipCode">
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="form-group">
+        <label class="label">Email ID<span class="mandatory">*</span></label>
+        <input nbInput fullWidth type="email" id="inputREmail" name="inputREmail" [(ngModel)]="receiverEmail" required multiple placeholder="Email" (keydown)="onEmailInput()" (blur)="onEmailInput()"/>
+          <div *ngIf="!receiverEmail && submitted" class="alert alert-danger">Receiver Email is required</div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="form-group">
+        <label class="label">Phone Number</label>
+        <input nbInput fullWidth type="text" id="inputPhoneNum" name="inputPhoneNum" [(ngModel)]="phone" (keydown)="onPhoneNumInput($event)"  placeholder="Phone" />
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer" [ngClass]="{ 'dark-modal-footer': isDark }">
+    <button nbButton size="small" type="submit" status="success" (click)="submit()">Submit</button>
+    <button nbButton size="small" status="danger" (click)="cancel()">Cancel</button>
+  </div>
+</form>

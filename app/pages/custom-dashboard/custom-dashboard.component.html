@@ -1,0 +1,13 @@
+
+<div class="row">
+    <div class="col-md-12 col-lg-8">
+      <nb-card>
+        <nb-card-header>
+          <span>Customizable Dashboard</span>
+        </nb-card-header>
+        <nb-card-body class="table-card-body" [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+          <ng2-smart-table [settings]="settings" [source]="source" (edit)="editDashboardSettings($event.data)"></ng2-smart-table>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>

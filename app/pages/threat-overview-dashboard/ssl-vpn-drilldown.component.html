@@ -1,0 +1,15 @@
+<div class="row">
+    <div class="col-xl-12">
+        <nb-card class="table-container">
+            <nb-card-header>
+                <span>{{ data.name }}'s Login Session Details</span>
+                <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" aria-label="Close" (click)="cancel()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </nb-card-header>
+            <nb-card-body>
+                <ng2-smart-table [settings]="settings" [source]="source"></ng2-smart-table>
+            </nb-card-body>
+        </nb-card>
+    </div>
+</div>

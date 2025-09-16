@@ -1,0 +1,285 @@
+<div class="row">
+  <div class="col-md-12">
+    <nb-card>
+      <nb-card-header>
+        <span>Application Statistics</span>
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem" size="tiny" (selectedChange)="updateSelectedTime(selectedItem)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <button class="btn-details" nbButton size="tiny" status="info" (click)="detailsApplicationPage(selectedItem)">Details</button>
+          <nb-icon class="pull-right"(click)="printChart('ApplicationStatistics',selectedItem,'Application Statistics',applications_start_time,applications_end_time)"icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('ApplicationStatistics',selectedItem,'Application Statistics',applications_start_time,applications_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+        </div>
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem=='custom'?true:false">
+          <span class="align-items:pull-right">
+            <input    size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="applicationsDateTimePickerFrom" [(ngModel)]="applications_start_time">
+            <nb-date-timepicker #applicationsDateTimePickerFrom singleColumn [step]="10" ></nb-date-timepicker>
+            &nbsp;
+            <input  size="tiny"  nbInput placeholder="To Date Time" [nbDatepicker]="applicationsDateTimePickerTo" [(ngModel)]="applications_end_time">
+            <nb-date-timepicker #applicationsDateTimePickerTo singleColumn [step]="10" ></nb-date-timepicker> &nbsp;
+            <button class="view-btn"  nbButton size="tiny" status="primary" (click)="customizeApplication()">View</button>   
+        </span>
+      </nb-card-header>      
+    </nb-card>
+  </div>
+  <div class="col-md-12">
+    <nb-card size="medium">
+      <nb-card-body>
+        <div id="ApplicationStatistics"  echarts [options]="options" [merge]="appUsageOption" (chartInit)="onAppUsageChartInit($event)" (chartClick)="onPieSliceSelect4($event,selectedItem)" [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <!-- <div class="col-lg-12 col-xl-6">
+    <nb-card size="large">
+      <nb-card-header>
+        <span>Upload Bandwidth</span>
+        <nb-select [(ngModel)]="selectedItem7" size="tiny" (selectedChange)="getUpload(selectedItem7)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts [options]="options2" [merge]="uploadOption" (chartInit)="onUploadChartInit($event)" [loading]="loading5" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="large">
+      <nb-card-header>
+        <span>Download Bandwidth</span>
+        <nb-select [(ngModel)]="selectedItem8" size="tiny" (selectedChange)="getDownload(selectedItem8)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts [options]="options2" [merge]="downloadsOption" (chartInit)="onDownloadChartInit($event)" [loading]="loading6" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div> -->
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium" style="height:30rem;">
+      <nb-card-header>
+        <span>Top Hosts</span>   
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem2" size="tiny" (selectedChange)="getHosts(selectedItem2)" (change)="detailsPage(selectedItem2)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <button class="btn-details" nbButton size="tiny" status="info" (click)="detailsPage(selectedItem2)">Details</button>
+          <nb-icon class="pull-right" (click)="printChart('TopHosts',selectedItem2,'Top Hosts',hosts_start_time,hosts_end_time)"icon="printer-outline" size="small"></nb-icon>
+        <img class="pdf-img" (click)="pdfChart('TopHosts',selectedItem2,'Top Hosts',hosts_start_time,hosts_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+        </div>
+      </nb-card-header>
+      <nb-card-header  *ngIf="selectedItem2=='custom'?true:false">                          
+        <input   size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="hostsDateTimePickerFrom" [(ngModel)]="hosts_start_time">
+        <nb-date-timepicker #hostsDateTimePickerFrom singleColumn [step]="10" ></nb-date-timepicker>      
+          <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="hostsDateTimePickerTo" [(ngModel)]="hosts_end_time">
+          <nb-date-timepicker #hostsDateTimePickerTo singleColumn  [step]="10" ></nb-date-timepicker> &nbsp;
+          <button class="view-btn" nbButton size="tiny" status="primary" (click)="customizeHosts()">View</button>                         
+      </nb-card-header>
+      <nb-card-body>       
+        <div id="TopHosts" echarts [options]="options2" [merge]="hostsOption" (chartInit)="onHostsChartInit($event)"  (chartClick)="onPieSliceSelect1($event,selectedItem2)" [loading]="loading2" [loadingOpts]="loadingOpts" class="echart" style="height: 93%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium" style="height:30rem;">
+      <nb-card-header>
+        <span>Top Patterns</span>
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem3" size="tiny" (selectedChange)="getPatterns(selectedItem3)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <button class="btn-details" nbButton size="tiny" status="info" (click)="detailsPatternsPage(selectedItem3)">Details</button>
+          <nb-icon class="pull-right"(click)="printChart('TopPatterns',selectedItem3,'Top Patterns',patterns_start_time,patterns_end_time)"icon="printer-outline" size="small"></nb-icon>
+        <img class="pdf-img" (click)="pdfChart('TopPatterns',selectedItem3,'Top Patterns',patterns_start_time,patterns_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+        </div>
+      </nb-card-header>
+      <nb-card-header  *ngIf="selectedItem3=='custom'?true:false">                          
+        <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="patternsDateTimePickerFrom" [(ngModel)]="patterns_start_time">
+          <nb-date-timepicker #patternsDateTimePickerFrom singleColumn  [step]="10" ></nb-date-timepicker>        
+          <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="patternsDateTimePickerTo" [(ngModel)]="patterns_end_time">
+          <nb-date-timepicker  #patternsDateTimePickerTo  singleColumn  [step]="10" ></nb-date-timepicker> &nbsp;
+          <button class="view-btn" nbButton size="tiny" status="primary" (click)="customizePatterns()">View</button>                         
+        </nb-card-header>
+      <nb-card-body>
+        
+        <div id="TopPatterns" echarts [options]="options2" [merge]="patternOption" (chartInit)="onPatternChartInit($event)" (chartClick)="onPieSliceSelect($event,selectedItem3)" [loading]="loading3" [loadingOpts]="loadingOpts" class="echart" style="height: 93%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium" style="height:30rem;">
+      <nb-card-header>
+        <span>Top Users</span>
+        
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem9" size="tiny" (selectedChange)="getUserData(selectedItem9)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <button class="btn-details"  nbButton size="tiny" status="info" (click)="detailsUserPage(selectedItem9)">Details</button>
+          <nb-icon class="pull-right"(click)="printChart('TopUsers',selectedItem9,'Top Users',users_start_time,users_end_time)"icon="printer-outline" size="small"></nb-icon>
+        <img class="pdf-img" (click)="pdfChart('TopUsers',selectedItem9,'Top Users',users_start_time,users_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+        </div>
+      </nb-card-header>
+      <nb-card-header  *ngIf="selectedItem9=='custom'?true:false">                          
+        <input   size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="usersDateTimePickerFrom" [(ngModel)]="users_start_time">
+        <nb-date-timepicker #usersDateTimePickerFrom singleColumn [step]="10" ></nb-date-timepicker>        
+        <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="usersDateTimePickerTo" [(ngModel)]="users_end_time">
+        <nb-date-timepicker  #usersDateTimePickerTo  singleColumn [step]="10" ></nb-date-timepicker> &nbsp;
+        <button class="view-btn" nbButton size="tiny" status="primary" (click)="customizeUsers()">View</button>                         
+      </nb-card-header>
+      <nb-card-body>
+       
+        <div id="TopUsers" echarts [options]="options2" [merge]="userOption" (chartInit)="onUserChartInit($event)" (chartClick)="onPieSliceSelect2($event,selectedItem9)" [loading]="loading9" [loadingOpts]="loadingOpts" class="echart" style="height: 93%"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium" style="height:30rem;">
+      <nb-card-header>
+        <span>Top Protocols</span>
+        
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem4" size="tiny" (selectedChange)="getProtocols(selectedItem4)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <button class="btn-details"  nbButton size="tiny" status="info" (click)="detailsProtocolPage(selectedItem4)">Details</button>
+          <nb-icon class="pull-right"(click)="printChart('TopProtocols',selectedItem4,'Top Protocols',protocols_start_time,protocols_end_time)"icon="printer-outline" size="small"></nb-icon>
+        <img class="pdf-img" (click)="pdfChart('TopProtocols',selectedItem4,'Top Protocols',protocols_start_time,protocols_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+        </div>
+      </nb-card-header>
+      <nb-card-header  *ngIf="selectedItem4=='custom'?true:false">                          
+        <input   size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="protocolsDateTimePickerFrom" [(ngModel)]="protocols_start_time">
+        <nb-date-timepicker #protocolsDateTimePickerFrom  singleColumn  [step]="10" ></nb-date-timepicker>        
+        <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="protocolsDateTimePickerTo" [(ngModel)]="protocols_end_time">
+        <nb-date-timepicker #protocolsDateTimePickerTo singleColumn  [step]="10" ></nb-date-timepicker> &nbsp;
+        <button class="view-btn" nbButton size="tiny" status="primary" (click)="customizeProtocols()">View</button>                         
+      </nb-card-header>
+      <nb-card-body>
+        
+        <div id="TopProtocols" echarts [options]="options2" [merge]="protocolOption" (chartInit)="onProtocolChartInit($event)"  (chartClick)="onPieSliceSelect3($event,selectedItem4)" [loading]="loading4" [loadingOpts]="loadingOpts" class="echart" style="height: 93%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-md-12">
+    <nb-card>
+      <nb-card-header>
+        <span>Top Conversations</span> 
+        <div class="print-csv-pdf">
+          <nb-select [(ngModel)]="selectedItem6" size="tiny" (selectedChange)="getConversations(selectedItem6)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <button class="btn-details" nbButton size="tiny" status="info" (click)="detailsConversationPage(selectedItem6)">Details</button>
+          <nb-icon class="pull-right"(click)="printTable('Top-Conversations',selectedItem6,'Top Conversations',conversations_start_time,conversations_end_time)"icon="printer-outline" size="small"></nb-icon>
+        <img (click)="pdfTable('Top-Conversations',selectedItem6,'Top Conversations',conversations_start_time,conversations_end_time)" class="pdf-img" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+        <img class="csv-img"(click)="cvsDownload('Top-Conversations')"   [src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+        </div>
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem6=='custom'?true:false">
+        <span class="align-items:pull-right">
+          <input    size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="conversationsDateTimePickerFrom" [(ngModel)]="conversations_start_time">
+          <nb-date-timepicker  #conversationsDateTimePickerFrom  singleColumn [step]="10" ></nb-date-timepicker>   &nbsp;
+          <input  size="tiny"  nbInput placeholder="To Date Time" [nbDatepicker]="conversationsDateTimePickerTo" [(ngModel)]="conversations_end_time">
+          <nb-date-timepicker #conversationsDateTimePickerTo  singleColumn [step]="10" ></nb-date-timepicker> &nbsp;
+          <button class="view-btn"  nbButton size="tiny" status="primary" (click)="customizeConversations()">View</button>   
+        </span>
+      </nb-card-header>     
+      <nb-card-body [nbSpinner]="loading5" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="smart-table-card-body">
+        <ng2-smart-table [settings]="settings1" [source]="source1"></ng2-smart-table>
+      </nb-card-body>
+      <!-- <nb-card-body [nbSpinner]="loading6" nbSpinnerStatus="primary" nbSpinnerSize="small" class="table-card-body">
+        <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+          <thead>
+            <tr>
+              <th scope="col">Username</th>
+              <th scope="col">Local IP</th>
+              <th scope="col">Local Port</th>
+              <th scope="col">Remote IP</th>
+              <th scope="col">Remote Port</th>
+              <th scope="col">Application</th>
+              <th scope="col">Pattern Name</th>
+              <th scope="col">Usage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let conversation of conversations">
+              <td>{{conversation.ads_user}}</td>
+              <td>{{conversation.local_ip}}</td>
+              <td>{{conversation.local_port}}</td>
+              <td>{{conversation.remote_ip}}</td>
+              <td>{{conversation.remote_port}}</td>
+              <td>{{conversation.application}}</td>
+              <td>{{conversation.pattern_name}}</td>
+              <td>{{conversation.usage}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </nb-card-body> -->
+    </nb-card>
+  </div>
+  <div class="col-md-12">
+    <nb-card>
+      <nb-card-header>
+        <nb-select [(ngModel)]="selectedRows" size="small" (selectedChange)="getTable()">
+          <nb-option *ngFor="let row of rows" [value]="row.value">{{ row.name }}</nb-option>
+        </nb-select>   
+        <div class="print-csv-pdf-table">
+          <nb-select class="application-statics-table" [(ngModel)]="selectedItem5" size="small" (selectedChange)="getTable()">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <nb-icon class="pull-right" (click)="printTable('Application-Statistics',selectedItem5,'Application Statistics',sessions_start_time,sessions_end_time)"icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfTable('Application-Statistics',selectedItem5,'Application Statistics',sessions_start_time,sessions_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+          <img class="csv-img" (click)="cvsDownload('Application-Statistics')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+        </div>
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem5=='custom'?true:false">
+        <span class="align-items:pull-right">
+          <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="sessionsDateTimePickerFrom" [(ngModel)]="sessions_start_time">
+          <nb-date-timepicker #sessionsDateTimePickerFrom   singleColumn  [step]="10" ></nb-date-timepicker> &nbsp;
+          <input  size="tiny"  nbInput placeholder="To Date Time" [nbDatepicker]="sessionsDateTimePickerTo" [(ngModel)]="sessions_end_time">
+          <nb-date-timepicker #sessionsDateTimePickerTo singleColumn [step]="10" ></nb-date-timepicker> &nbsp;
+          <button class="view-btn"  nbButton size="tiny" status="primary" (click)="customizeTable()">View</button>   
+        </span>
+      </nb-card-header>     
+      <nb-card-body [nbSpinner]="loading5" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="smart-table-card-body">
+        <ng2-smart-table [settings]="settings" [source]="source"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-md-12">
+    <nb-card>
+      <nb-card-header>
+        <span>Bandwidth Report</span> 
+        <!-- <nb-select [(ngModel)]="selectedRows" size="small" (selectedChange)="getTable1()">
+          <nb-option *ngFor="let row of rows" [value]="row.value">{{ row.name }}</nb-option>
+        </nb-select>    -->
+        <div class="print-csv-pdf-table">
+          <nb-select class="application-statics-table" [(ngModel)]="selectedItem10" size="small" (selectedChange)="getTable1()">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <nb-icon class="pull-right" (click)="printTable('SpeedChart',selectedItem10,'Speed Chart',speed_start_time,speed_end_time)"icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfTable('SpeedChart',selectedItem10,'Speed Chart',speed_start_time,speed_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+          <img class="csv-img" (click)="cvsDownload('SpeedChart')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+        </div>
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem10=='custom'?true:false">
+        <span class="align-items:pull-right">
+          <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="speedDateTimePickerFrom" [(ngModel)]="speed_start_time">
+          <nb-date-timepicker #speedDateTimePickerFrom   singleColumn  [step]="10" ></nb-date-timepicker> &nbsp;
+          <input  size="tiny"  nbInput placeholder="To Date Time" [nbDatepicker]="speedDateTimePickerTo" [(ngModel)]="speed_end_time">
+          <nb-date-timepicker #speedDateTimePickerTo singleColumn [step]="10" ></nb-date-timepicker> &nbsp;
+          <button class="view-btn"  nbButton size="tiny" status="primary" (click)="customizeTable1()">View</button>   
+        </span>
+      </nb-card-header>     
+      <nb-card-body [nbSpinner]="loading10" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="smart-table-card-body">
+        <ng2-smart-table [settings]="settings2" [source]="source2"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>
+
+
+
+
+

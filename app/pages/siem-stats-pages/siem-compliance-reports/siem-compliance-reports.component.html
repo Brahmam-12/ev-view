@@ -1,0 +1,146 @@
+<div class="row">
+  <div class="col-xl-12">
+    <nb-card>
+      <nb-card-header>
+        <span class="w-25">Statistics - Compliance</span>
+
+        <div class="alert-levels w-25">
+          <nb-checkbox [status]="'danger'" [(ngModel)]="selectedLevels.critical"
+            (ngModelChange)="filterAlerts()">Critical</nb-checkbox>
+          <nb-checkbox [status]="'warning'" [(ngModel)]="selectedLevels.high"
+            (ngModelChange)="filterAlerts()">High</nb-checkbox>
+          <nb-checkbox [status]="'info'" [(ngModel)]="selectedLevels.medium"
+            (ngModelChange)="filterAlerts()">Medium</nb-checkbox>
+          <nb-checkbox [status]="'success'" [(ngModel)]="selectedLevels.low"
+            (ngModelChange)="filterAlerts()">Low</nb-checkbox>
+        </div>
+
+          <ng-select class="custom" style="width:200px" [items]="devices" bindLabel="name"
+            bindValue="id" groupBy="zone_name" [clearable]="false" name="inputSelectDevices"
+            [(ngModel)]="selectedDevice" (change)="onDeviceChange($event)"
+            placeholder="Select Device...">
+            <ng-template ng-optgroup-tmp let-item="item" let-item$="item$">{{item.name | uppercase}}</ng-template>
+          </ng-select>
+
+          <nb-select [(ngModel)]="selectedItem" size="small" style="max-width: 12rem" (selectedChange)="updateSelectedTime(selectedItem)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+        <!-- </div> -->
+
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem=='custom'?true:false">
+        <span class="align-items:pull-right">
+          <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="siemDateTimePickerFrom"
+            [(ngModel)]="siem_start_time">
+          <nb-date-timepicker #siemDateTimePickerFrom singleColumn [step]="10"></nb-date-timepicker>
+          &nbsp;
+          <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="siemDateTimePickerTo"
+            [(ngModel)]="siem_end_time">
+          <nb-date-timepicker #siemDateTimePickerTo singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+          <button class="view-btn" nbButton size="tiny" status="primary" (click)="siemCustomData()">View</button>
+        </span>
+      </nb-card-header>
+    </nb-card>
+  </div>
+  <div class="col-xl-4">
+    <nb-card size="small">
+      <nb-card-header>
+        <span>NIST Alerts Chart</span>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="nistcountchart" echarts [options]="nistoptions" [merge]="nistalertNumbers"
+          (chartInit)="onNISTComplianceChartInit($event)" (chartClick)="getNISTAlertCountDetails($event)"
+          [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+      <span>National Institute of Standards and Technology Special Publications 800-53 sets guidelines for federal
+        information systems.</span>
+    </nb-card>
+  </div>
+  <div class="col-xl-4">
+    <nb-card size="small">
+      <nb-card-header>
+        <span>HIPAA Alerts Chart</span>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="hipacountchart" echarts [options]="hipaoptions" [merge]="hipaalertNumbers"
+          (chartInit)="onHIPAComplianceChartInit($event)" (chartClick)="getHIPAAlertCountDetails($event)"
+          [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+      <span>Health Insurance Portability and Accountability Act of 1996 (HIPAA) provides data privacy and security
+        provisions for safeguarding
+        medical information</span>
+    </nb-card>
+  </div>
+  <div class="col-xl-4">
+    <nb-card size="small">
+      <nb-card-header>
+        <span>GDPR Alerts Chart</span>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="gdprcountchart" echarts [options]="gdproptions" [merge]="gdpralertNumbers"
+          (chartInit)="onGDPRComplianceChartInit($event)" (chartClick)="getGDPRAlertCountDetails($event)"
+          [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+      <span>General Data Protection Regulation - National Institute of Standards and Technology Special Publications
+        800-53 sets guidelines for federal information systems.</span>
+    </nb-card>
+  </div>
+  <div class="col-xl-7">
+    <nb-card size="small">
+      <nb-card-header>
+        <span>PCI Alerts Chart</span>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="pcicountchart" echarts [options]="pcioptions" [merge]="pcialertNumbers"
+          (chartInit)="onPCIComplianceChartInit($event)" (chartClick)="getPCIAlertCountDetails($event)"
+          [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+      <span> Global security standard for entities that process, store or transmit payment cardholder data. <br></span>
+    </nb-card>
+  </div>
+  <div class="col-xl-5">
+    <nb-card size="small">
+      <nb-card-header>
+        <span>Mitre Tactics</span>
+      </nb-card-header>
+      <nb-card-body style="padding: 0px;">
+        <div id="AlertTopMitreChart" echarts [options]="mitreoptions" [merge]="topMitreOption"
+          (chartClick)="onPieSliceSelect2($event)" (chartInit)=" onTopMitreChartInit($event)" [loading]="loading3"
+          [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+      <span style="font-size: small;">Model for cyber adversary behavior, reflecting the various phases of an
+        adversary's attack lifecycle and the platforms they are known to target</span>
+    </nb-card>
+  </div>
+  <div class="col-xl-6">
+    <nb-card size="small">
+      <nb-card-header>
+        <span>TSC Alerts Chart</span>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="tsccountchart" echarts [options]="tscoptions" [merge]="tscalertNumbers"
+          (chartInit)="onTSCComplianceChartInit($event)" (chartClick)="getTSCAlertCountDetails($event)"
+          [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+      <span>
+        Trust Services Criteria for Security, Availability, Processing integrity, Confidentiality, and Privacy</span>
+    </nb-card>
+  </div>
+  <div class="col-xl-6">
+    <nb-card size="small">
+      <nb-card-header>
+        <span>GPG Alerts Chart</span>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="gpgcountchart" echarts [options]="gpgoptions" [merge]="gpgalertNumbers"
+          (chartInit)="onGPGComplianceChartInit($event)" (chartClick)="getGPGAlertCountDetails($event)"
+          [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+      <span>
+        Good Practice Guide 13 (GPG 13), indeed provides guidelines and best practices for organizations to safeguard
+        their IT systems and sensitive information from various cyber threats.</span>
+    </nb-card>
+  </div>
+
+
+</div>

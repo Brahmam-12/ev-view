@@ -1,0 +1,12 @@
+<div class="row">
+    <div class="col-xl-8">
+        <nb-card class="table-container">
+            <nb-card-header>
+                <span>User Configuration</span>
+            </nb-card-header>
+            <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+                <ng2-smart-table [settings]="settings" [source]="source" (editConfirm)="saveUserEditData($event)"></ng2-smart-table>
+            </nb-card-body>
+        </nb-card>
+    </div>
+</div>

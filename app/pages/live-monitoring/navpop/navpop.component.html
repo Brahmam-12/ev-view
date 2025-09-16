@@ -1,0 +1,12 @@
+<div class="modal-header" [ngClass]="{ 'dark-modal-header': isDark }">
+  <span>Select a view</span>
+  <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" (click)="cancel()">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+<div [ngClass]="{ 'dark-modal-footer': isDark }" style="padding-left: 110px;padding-bottom: 10px;">
+    <div class="vertical-center btn-toolbar">
+        <button nbButton size="small"  style="background-color: #00d68f;" (click) = "getDeviceInfo(deviceID)">Network  Analytics</button>
+        <button nbButton size="small"  (click) = "gotosec(deviceID,customerID)" style =" background-color:#00d68f;">Security Alerts</button>
+    </div>
+</div>

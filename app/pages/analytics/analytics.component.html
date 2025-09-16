@@ -1,0 +1,73 @@
+<div class="row">
+  <div *ngIf="customise_page('Device Info')" class="col-md-12 col-lg-3">
+        <device-info></device-info>
+      </div>
+  <div *ngIf="customise_page('Interface Status')" class="col-md-12 col-lg-3">
+        <interface-status></interface-status>
+      </div>
+      <div *ngIf="customise_page('ISP Uptime')" class="col-md-12 col-lg-3">
+        <isp-uptime></isp-uptime>
+      </div>
+  <div  *ngIf="customise_page('Recent Alert Summary')" class="col-md-12 col-lg-3">
+        <device-alerts></device-alerts>
+      </div>
+      <div  *ngIf="customise_page('Bandwidth Utilization - Upload')" class="col-md-12 col-lg-6">
+    <device-bwutil-outbound-chart></device-bwutil-outbound-chart>
+      </div>
+  
+  <div  *ngIf="customise_page('Bandwidth Utilization - Download')" class="col-md-12 col-lg-6">
+    <device-bwutil-inbound-chart></device-bwutil-inbound-chart>
+  </div>
+  <div  *ngIf="customise_page('Interface Diagnostics')" class="col-md-12">
+    <interface-diagnostics></interface-diagnostics>
+  </div>
+  <div *ngIf="customise_page('WAN Data Rate - Outbound(Upload)')" class="col-md-12 col-lg-6">
+    <device-wan-data-rate-outbound-chart></device-wan-data-rate-outbound-chart>
+  </div>
+  
+  <div *ngIf="customise_page('WAN Data Rate - Inbound(Download)')" class="col-md-12 col-lg-6">
+    <device-wan-data-rate-inbound-chart></device-wan-data-rate-inbound-chart>
+  </div>
+  <div *ngIf="customise_page('MPSEC Status')" class="col-md-12">
+    <mpsec-status></mpsec-status>
+  </div>
+  <div  *ngIf="customise_page('Top Application Usage')" class="col-md-12 col-lg-6">
+    <application-visibility-chart></application-visibility-chart>
+  </div>
+  <div  *ngIf="customise_page('Top Application Usage by Pattern')"  class="col-md-12 col-lg-6">
+    <application-usage-pattern></application-usage-pattern>
+  </div>
+  <div  *ngIf="customise_page('Top Conversations')" class="col-md-12 col-lg-6">
+    <top-conversations></top-conversations>
+  </div>
+  
+  <div  *ngIf="customise_page('Latency')"  class="col-md-12 col-lg-6">
+    <device-latency-chart></device-latency-chart>
+  </div>
+  <div  *ngIf="customise_page('Jitter')" class="col-md-12 col-lg-6">
+    <device-jitter-chart></device-jitter-chart>
+  </div>
+  <div  *ngIf="customise_page('Packet Loss')"  class="col-md-12 col-lg-6">
+    <device-packet-loss-chart></device-packet-loss-chart>
+  </div>
+  <div  *ngIf="customise_page('CPU & Memory Utilization')" class="col-md-12 col-lg-6">
+    <cpu-mem-chart></cpu-mem-chart>
+  </div>
+  <!--<div class="col-md-12 col-lg-6">
+    <wan-opt-stats-chart></wan-opt-stats-chart>
+  </div>-->
+  <!--<div class="col-md-12 col-lg-6">
+    <nb-card [size]="'medium'">
+      <nb-card-header>QoS</nb-card-header>
+      <nb-card-body>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-md-12 col-lg-6">
+    <nb-card [size]="'medium'">
+      <nb-card-header>MPSec QoS</nb-card-header>
+      <nb-card-body>
+      </nb-card-body>
+    </nb-card>
+  </div>-->
+</div>

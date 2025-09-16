@@ -1,0 +1,24 @@
+@import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+  nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    // button {
+    //   padding: 0.25rem 0.5rem;
+    //   font-size: 1.25rem;
+    // }
+  }
+
+  nb-card-body {
+    padding: 0.75rem 1rem;
+  }
+
+  nb-alert {
+    font-size: 0.75rem;
+    margin-bottom: 0.25rem;
+    padding: 0.25rem 0.75rem;
+  }
+}

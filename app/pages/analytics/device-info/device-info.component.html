@@ -1,0 +1,69 @@
+<nb-card size="small">
+  <nb-card-header>
+    <img [src]="deviceIdIcon" height="35" width="35" />
+    <span><strong>{{device.device_name | uppercase}}</strong></span>
+  </nb-card-header>
+  <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+    <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+      <thead></thead>
+      <tbody>
+        <tr>
+          <td><strong>Status</strong></td>
+          <td>
+            <nb-icon *ngIf="up" class="icon-up" icon="arrow-up"></nb-icon>
+            <nb-icon *ngIf="down" class="icon-down" icon="arrow-down"></nb-icon>
+            <div *ngIf="disabled"> -- </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="white-space: nowrap"><strong>Last Report Time</strong></td>
+          <td style="white-space: nowrap"><strong>{{lastRepTime}}</strong></td>
+        </tr>
+        <tr>
+          <td style="white-space: nowrap"><strong>Uptime</strong></td>
+          <td style="white-space: nowrap"><strong>{{sysUptime}}</strong></td>
+        </tr>
+        <tr>
+          <td style="white-space: nowrap">Unit Failover</td>
+          <td style="white-space: nowrap">{{failover}}</td>
+        </tr>
+        <tr *ngIf="failover == 'Yes'">
+          <td><strong>Standby Status</strong></td>
+          <td>
+            <nb-icon *ngIf="standby_status; else statusElse" class="icon-up" icon="arrow-up"></nb-icon>
+            <ng-template #statusElse>
+              <nb-icon class="icon-down" icon="arrow-down"></nb-icon>
+            </ng-template>
+          </td>
+        </tr>
+        <tr>
+          <td style="white-space: nowrap">Instance ID</td>
+          <td>{{device.device_id}}</td>
+        </tr>
+        <tr>
+          <td style="white-space: nowrap">Primary SN</td>
+          <td>{{primary_device_id}}</td>
+        </tr>
+        <tr *ngIf="failover == 'Yes'">
+          <td style="white-space: nowrap">Standby SN</td>
+          <td>{{standby_device_id}}</td>
+        </tr>
+        <tr>
+          <td style="white-space: nowrap">Description</td>
+          <td>{{device.device_description}}</td>
+        </tr>
+        <tr>
+          <td style="vertical-align: top; white-space: nowrap">Location</td>
+          <td>
+            {{device.city}}<span *ngIf="(device.city) && (device.state)">, </span>{{device.state}} <br />
+            {{device.country}}<span *ngIf="(device.country) && (device.zip_code)">, </span>{{device.zip_code}}
+          </td>
+        </tr>
+        <tr>
+          <td style="vertical-align: top; white-space: nowrap">License</td>
+          <td>{{device.license_info}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </nb-card-body>
+</nb-card>

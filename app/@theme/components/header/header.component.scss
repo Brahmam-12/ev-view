@@ -1,0 +1,89 @@
+@import '~bootstrap/scss/mixins/breakpoints';
+@import '~@nebular/theme/styles/global/breakpoints';
+@import '../../styles/themes';
+
+@include nb-install-component() {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+
+  .logo-container {
+   // display: flex;
+    align-items: center;
+    width: calc(#{nb-theme(sidebar-width)} - #{nb-theme(header-padding)});
+  }
+
+  nb-action {
+    height: auto;
+    display: flex;
+    align-content: center;
+  }
+
+  nb-user {
+    cursor: pointer;
+  }
+
+  .header-container {
+    display: flex;
+    align-items: center;
+    width: auto;
+
+    .sidebar-toggle {
+      @include nb-ltr(padding-right, 1.25rem);
+      @include nb-rtl(padding-left, 1.25rem);
+      text-decoration: none;
+      color: nb-theme(text-hint-color);
+
+      nb-icon {
+        font-size: 1.75rem;
+      }
+    }
+
+    .logo {
+      padding: 0 1.25rem;
+      font-size: 1.25rem;
+      @include nb-ltr(border-left, 1px solid nb-theme(divider-color));
+      @include nb-rtl(border-right, 1px solid nb-theme(divider-color));
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .ng-select.custom {
+      min-width: 15rem;
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    .logo {
+      display: none;
+    }
+
+    .control-item {
+      display: none;
+    }
+
+    .user-action {
+      border: none;
+      padding: 0;
+    }
+  }
+
+  @include media-breakpoint-down(is) {
+    nb-select {
+      display: none;
+    }
+  }
+  .version{
+    margin-left: 70px;
+    font-size: 10px;
+  }
+}
+::ng-deep .blocked-btn {
+  background-color: rgb(235, 60, 60) !important;   /* Red background for "Block" state */
+  color: white !important;            /* White text color for "Block" state */
+}
+
+::ng-deep .unblocked-btn {
+  background-color: rgb(20, 78, 20) !important; /* Green background for "Unblock" state */
+  color: white !important;            /* White text color for "Unblock" state */
+}

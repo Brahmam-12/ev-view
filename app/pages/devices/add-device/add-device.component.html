@@ -1,0 +1,119 @@
+<div class="modal-header" [ngClass]="{ 'dark-modal-header': isDark }">
+  <span>Add Device</span>
+  <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" (click)="cancel()">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+
+<form class="modal-body" [ngClass]="{ 'dark-modal-body': isDark }" [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+  <div class="row">
+    <div class="col-6">
+      <div class="form-group">
+        <label class="label" for="inputDeviceName">Device Name<span class="mandatory">*</span></label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.device_name" id="inputDeviceName" name="inputDeviceName" required ngbAutofocus>
+        <div *ngIf="(!devInfo.device_name && submitted)" class="alert alert-danger">Device Name is required</div>
+      </div>
+    </div>
+
+    <div class="col-6"></div>
+
+    <div class="col-lg-6">
+      <div class="form-group">
+        <label class="label" for="api_key" style="margin-right: 10px;">API Key<span class="mandatory">*</span></label>
+        <div style="white-space: nowrap;">
+          <input nbInput fieldSize="medium" type="text" [(ngModel)]="devInfo.api_key" id="api_key" name="api_key" size="25" class="disabled-input" disabled>
+          <button nbButton size="small" status="primary" class="copy-btn" (click)="copyKey()" nbTooltip="Copy API Key"><nb-icon style="font-size: 1rem" icon="copy-outline"></nb-icon></button>
+        </div>
+        <div *ngIf="(!devInfo.api_key && submitted)" class="alert alert-danger">API Key is required</div>
+      </div>
+    </div>
+    
+    <div class="col-lg-6">
+      <div class="form-group">
+        <label class="label" for="device_id" style="margin-right: 10px;">Instance ID<span class="mandatory">*</span></label>
+        <div style="white-space: nowrap;">
+          <input nbInput fieldSize="medium" type="text" [(ngModel)]="devInfo.device_id" id="device_id" name="device_id" size="25" class="disabled-input" disabled>
+          <button nbButton size="small" status="primary" class="copy-btn" (click)="copyDeviceID()" nbTooltip="Copy Device ID"><nb-icon style="font-size: 1rem" icon="copy-outline"></nb-icon></button>
+          <button nbButton size="small" status="primary" type="button" (click)="generateKeyID()" nbTooltip="Generate API Key & Instance ID"><nb-icon style="font-size: 1rem" icon="code-outline"></nb-icon></button>
+        </div>
+        <div *ngIf="(!devInfo.device_id && submitted)" class="alert alert-danger">Instance ID is required</div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="form-group">
+        <label class="label" for="inputDeviceDescription">Device Description</label>
+        <textarea nbInput fullWidth fieldSize="medium" rows="2" [(ngModel)]="devInfo.device_description" id="inputDeviceDescription" name="inputDeviceDescription"></textarea>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="form-group">
+        <label class="label" for="inputLicenseInfo">License Info<span class="mandatory">*</span></label>
+        <textarea nbInput fullWidth fieldSize="medium" rows="2" [(ngModel)]="devInfo.license_info" id="inputLicenseInfo" name="inputLicenseInfo" (keydown.space)="$event.preventDefault();" required></textarea>
+        <div *ngIf="(!devInfo.license_info && submitted)" class="alert alert-danger">License is required</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-5">
+      <div class="form-group">
+        <label class="label" for="inputZoneName">Zone Name</label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.zone_name" id="inputZoneName" name="inputZoneName">
+      </div>
+    </div>
+
+    <div class="col-md-7">
+      <div class="form-group">
+        <label class="label" for="inputZoneDescription">Zone Description</label>
+        <textarea nbInput fullWidth fieldSize="medium" rows="2" [(ngModel)]="devInfo.zone_description" id="inputZoneDescription" name="inputZoneDescription"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-sm-12 col-md-8">
+      <div class="form-group">
+        <label class="label" for="inputAddress">Address</label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.address" id="inputAddress" name="inputAddress">
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4">
+      <div class="form-group">
+        <label class="label" for="inputCity">City<span class="mandatory">*</span></label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.city" id="inputCity" name="inputCity" required>
+        <div *ngIf="(!devInfo.city && submitted)" class="alert alert-danger">City is required</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4">
+      <div class="form-group">
+        <label class="label" for="inputState">State<span class="mandatory">*</span></label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.state" id="inputState" name="inputState" required>
+        <div *ngIf="(!devInfo.state && submitted)" class="alert alert-danger">State is required</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4">
+      <div class="form-group">
+        <label class="label" for="inputCountry">Country<span class="mandatory">*</span></label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.country" id="inputCountry" name="inputCountry" required>
+        <div *ngIf="(!devInfo.country && submitted)" class="alert alert-danger">Country is required</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-4">
+      <div class="form-group">
+        <label class="label" for="inputZipCode">Zip Code</label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="devInfo.zip_code" id="inputZipCode" name="inputZipCode">
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer" [ngClass]="{ 'dark-modal-footer': isDark }">
+    <button nbButton size="small" type="submit" status="success" (click)="submit()">Submit</button>
+    <button nbButton size="small" status="danger" (click)="cancel()">Cancel</button>
+  </div>
+</form>

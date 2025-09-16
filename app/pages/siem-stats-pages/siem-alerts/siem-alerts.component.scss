@@ -1,0 +1,196 @@
+@import "../../../@theme/styles/themes";
+@include nb-install-component() {
+  nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    nb-card-body {
+      padding: 0px;
+    }
+    ng-select, nb-select {
+      font-size: 0.75rem;
+      flex-basis: 30%;
+      min-width: 100px;
+    }
+
+    input {
+      min-width: 225px;
+    }
+
+    button {
+      padding: 0.25rem 0.5rem;
+      font-size: 1.25rem;
+    }
+  }
+
+  .col-md-12.col-lg-6.ng-star-inserted,
+  .col-md-12.col-lg-3.ng-star-inserted,
+  .col-md-12.ng-star-inserted {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .table-card-body {
+    padding: 0px 10px;
+  }
+
+  .smart-table-card-body {
+    padding: 0px 5px;
+  }
+
+  .dark-table {
+    color: #fff;
+  }
+}
+:host ::ng-deep ng2-smart-table {
+  .page-link {
+    //smart-table-paging
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  table tr th, table tr td {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+    line-height: -1px;
+    border-top: none;
+    border-bottom: none;
+  }
+
+  table th {
+    font-size: 0.85rem;
+    position: sticky;
+    top: 0;
+    z-index: 1; 
+  }
+
+  table thead {
+    position: sticky;
+    top: 0;
+    list-style: none;
+    border: none;
+    z-index: 1; 
+  }
+
+  table tr.ng2-smart-titles thead {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .nb-theme-default ng2-smart-table table tr.ng2-smart-titles th {
+    padding-right: 0rem;
+  }
+  table tr.ng2-smart-titles th {
+    //padding: 0.75rem 1rem;
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+  input {
+    color: #1a2138;
+  }
+}
+
+.table-container {
+  height: 300px; /* Set the desired height */
+  overflow-y: auto; /* Enable vertical scrolling */
+}
+
+.chart {
+  overflow: hidden;
+  padding: 0rem 0rem;
+}
+.print-csv-pdf {
+  width: 366px;
+}
+.print-csv-pdf-table {
+  width: 290px;
+}
+
+nb-icon {
+  cursor: pointer;
+}
+nb-icon.pull-right {
+  height: 28px;
+  width: 28px;
+}
+img.csv-img {
+  width: 28px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+img.pdf-img {
+  width: 28px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+.btn-details {
+  margin-left: 15px;
+  margin-right: 15px;
+}
+
+a:link {
+  text-decoration: none;
+}
+a:visited {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: none;
+}
+a:active {
+  text-decoration: none;
+}
+.zoom {
+  transition: transform 0.2s; /* Animation */
+}
+
+.zoom:hover {
+  transform: scale(
+    1.2
+  ); /* (150% zoom - Note: if the zoom is too large, it will go outside of the viewport) */
+  opacity: 1.8;
+  margin-left: -80px;
+  z-index: 10;
+}
+
+.zoom1 {
+  transition: transform 0.2s; /* Animation */
+}
+
+.zoom1:hover {
+  transform: scale(
+    1.2
+  ); /* (150% zoom - Note: if the zoom is too large, it will go outside of the viewport) */
+  opacity: 1.8;
+  z-index: 10;
+}
+
+::ng-deep .my-class .modal-dialog {
+  max-width: 80%;
+  width: 80%;
+  height: 80%;
+  max-height: 80%;
+  overflow: auto;
+}
+
+::ng-deep .nb-theme-default nb-card {
+  margin-bottom: 0.875rem;
+}
+
+.smart-table-card-body {
+  overflow: auto;
+  padding-top: 0px !important;
+}
+
+.table-container {
+  height: 1000px; /* Set the desired height */
+  overflow-y: auto; /* Enable vertical scrolling */
+}
+.customs{
+  margin-left: 700px;
+}
+
+nb-card-body{
+  padding: 0.5rem 1rem !important;
+}

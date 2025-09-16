@@ -1,0 +1,135 @@
+@import '../../@theme/styles/themes';
+
+@include nb-install-component() {
+  nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    nb-select {
+      flex-basis: 30%;
+      // min-width: 125px;
+    }
+
+    ng-select {
+      font-size: 0.75rem;
+      flex-basis: 30%;
+    }
+
+    input {
+      min-width: 225px;
+    }
+
+    button {
+      padding: 0.25rem 0.5rem;
+      font-size: 1.25rem;
+    }
+  }
+
+  .summary-div {
+    text-align: center;
+    border-left: 1px solid #edf1f7;
+    border-right: 1px solid #edf1f7;
+  }
+
+  .details-div {
+    border-left: 1px solid #edf1f7;
+    border-right: 1px solid #edf1f7;
+  }
+
+  .type-text {
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+
+  .count-text {
+    font-size: 1.25rem;
+    font-weight: bolder;
+    margin-bottom: 5px;
+  }
+
+  .details-title {
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+  }
+
+  .details-text {
+    margin-bottom: 5px;
+  }
+
+  .table-card-body {
+    padding: 0px 10px;
+  }
+
+  table {
+    th {
+      font-size: 13px;
+    }
+    td {
+      font-size: 12px;
+    }
+  }
+
+  .dark-table {
+    color: #ffffff;
+  }
+
+  .ng-select.custom {
+    min-width: 15rem;
+  }
+
+  .pre-text {
+    white-space: pre;
+  }
+
+  .ok-text {
+    white-space: pre;
+    color: #00d68f;
+  }
+
+  .alarm-text {
+    white-space: pre;
+    color: #ff3d71;
+  }
+}
+
+:host ::ng-deep ng2-smart-table {
+
+  .page-link { //smart-table-paging
+    padding: 0.5rem 0.75rem !important;
+    font-size: 12px !important;
+  }
+
+  table tr th, table tr td { //smart-table-separator
+    padding: 0.2rem 0.5rem;
+    font-size: 12px;
+  }
+
+  table tr.ng2-smart-titles th {
+    padding: 0.5rem 0.75rem;
+    font-size: 13px;
+  }
+
+  table tr.ng2-smart-titles th a {
+    padding-right: 0.5rem !important;
+    font-size: 12px;
+  }
+
+  input {
+    color: #1a2138;
+  }
+}
+
+:host ::ng-deep .critical {
+  color: #ff3d71;
+}
+
+:host ::ng-deep .major {
+  color: #ffaa00;
+}
+
+:host ::ng-deep .warning {
+  color: #0095ff;
+}

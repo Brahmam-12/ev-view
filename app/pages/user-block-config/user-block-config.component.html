@@ -1,0 +1,187 @@
+
+<div class="row">
+  <div class="col-md-12">
+    <nb-card>
+<div class="container">
+  <div class="header-row">
+    <div class="header-label">
+      <span>User Configuration</span>
+    </div>
+    <div class="dropdowns">
+      <!-- <ng-select 
+        class="custom" 
+        style="width: 200px; margin-right: 10px;" 
+        [items]="customers" 
+        bindLabel="name" 
+        bindValue="id" 
+        [(ngModel)]="selectedCustomer" 
+        (change)="updateDisplayedCustomer(selectedCustomer)" 
+        [clearable]="false" 
+        placeholder="Select a Customer..."> -->
+      <!-- </ng-select> -->
+      <ng-select 
+        class="custom" 
+        style="width: 200px; margin-right: 10px;" 
+        [items]="devices" 
+        bindLabel="name" 
+        bindValue="id" 
+        groupBy="zone_name" 
+        [clearable]="false" 
+        name="inputSelectDevices" 
+        [(ngModel)]="selectedDevice" 
+        (change)="getConfigData()" 
+        placeholder="Select Device...">
+        <ng-template ng-optgroup-tmp let-item="item" let-item$="item$">
+          {{item.name | uppercase}}
+        </ng-template>
+      </ng-select>
+      <!-- <ng-select 
+        class="custom" 
+        style="width: 200px;" 
+        [items]="timeIntervals" 
+        bindLabel="name" 
+        bindValue="value" 
+        [(ngModel)]="selectedItem" 
+        (change)="getConfigData()" 
+        [clearable]="false" 
+        placeholder="Select Interval...">
+      </ng-select> -->
+      <input  
+      [(ngModel)]="searchTerm" 
+      placeholder="Search" 
+      (ngModelChange)="filteredConfigData()"
+      class="custom search-box" 
+      style="margin-left: 10px;width:200px;border-radius:4px;border:1px solid #ccc;">
+    </div>
+  </div>
+ 
+  <!-- Table Section -->
+  <table class="security-table">
+    <thead>
+      <tr>
+        <th>Group</th>
+        <th>Username</th>
+        <th>IP Address</th>
+        <th>Antivirus</th>
+        <th>AntiSpam</th>
+        <th>IDS</th>
+        <th>DLP</th>
+        <th>URL Filter</th>
+        <th>DNS Filter</th>
+        <th>DDoS<br>Block</th>
+        <th>Email</th>
+        <!-- <th>Browsing<br>Time</th>
+        <th>Bandwidth<br>Usage</th> -->
+      </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let config of filteredConfigDataArray">
+          <td>{{ config.group }}</td>
+          <td>{{ config.username }}</td>
+          <td>{{ config.ipAddress }}</td>
+          
+          <!-- Antivirus Checkbox -->
+          <td>
+            <input 
+              type="checkbox" 
+              [ngModel]="config.antivirus"
+              (ngModelChange)="updateStatus(config, 'antivirus')"
+              class="custom-checkbox">
+          </td>
+          
+          <!-- AntiSpam Checkbox -->
+          <td>
+            <input 
+              type="checkbox" 
+              [ngModel]="config.antiSpam"
+              (ngModelChange)="updateStatus(config, 'antiSpam')"
+              class="custom-checkbox">
+          </td>
+          
+          <!-- IDS Checkbox -->
+          <td>
+            <input 
+              type="checkbox" 
+              [ngModel]="config.ids"
+              (ngModelChange)="updateStatus(config, 'ids')"
+              class="custom-checkbox">
+          </td>
+          
+          <!-- DLP Checkbox -->
+          <td>
+            <input 
+              type="checkbox" 
+              [ngModel]="config.dlp"
+              (ngModelChange)="updateStatus(config, 'dlp')"
+              class="custom-checkbox">
+          </td>
+          
+          <!-- URL Filter Checkbox -->
+          <td>
+            <input 
+              type="checkbox" 
+              [ngModel]="config.urlFilter"
+              (ngModelChange)="updateStatus(config, 'urlFilter')"
+              class="custom-checkbox">
+          </td>
+          
+          <!-- DNS Filter Checkbox -->
+          <td>
+            <input 
+              type="checkbox" 
+              [ngModel]="config.dnsFilter"
+              (ngModelChange)="updateStatus(config, 'dnsFilter')"
+              class="custom-checkbox">
+          </td>
+          
+          <!-- DDoS Block Checkbox -->
+          <td>
+            <input 
+              type="checkbox" 
+              [ngModel]="config.ddosBlock"
+              (ngModelChange)="updateStatus(config, 'ddosBlock')"
+              class="custom-checkbox">
+          </td>
+
+          <!-- <td>
+            <input 
+              type="checkbox" 
+              [ngModel]="config.email" 
+              (ngModelChange)="sendEmail(config)"  
+              class="custom-checkbox">
+          </td> -->
+          <td>
+            <input 
+              type="checkbox" 
+              [ngModel]="config.email" 
+              (ngModelChange)="updateStatus(config, 'email')"  
+              class="custom-checkbox">
+          </td>
+          
+          <!-- Browsing Time Progress -->
+          <!-- <td>
+            <div class="progress-bar" 
+                 [style.width.%]="config.browsingTime / 1000 * 100" 
+                 [style.background-color]="getProgressColor(config.browsingTime)"
+                 [style.color]="'white'">
+              {{ config.browsingTime }} 
+            </div>
+          </td> -->
+          
+          <!-- Bandwidth Usage Progress -->
+          <!-- <td>
+            <div class="progress-bar" 
+                 [style.width.%]="auto" 
+                 [style.background-color]="getProgressColor1(config.bandwidthUsage)"
+                 [style.color]="'white'">
+              {{ config.bandwidthUsage }}
+            </div>
+          </td> -->
+          
+        </tr>
+    </tbody>
+  </table>
+</div>
+</nb-card>
+</div>
+</div>

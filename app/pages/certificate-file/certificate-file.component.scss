@@ -1,0 +1,16 @@
+label.label input[type="file"] {
+    position: absolute;
+    top: -1000px;
+  }
+  .label {
+    cursor: pointer;
+    border: 1px solid #3366ff;
+    border-radius: 5px;
+    padding: 5px ;
+    margin: 5px;
+    background: #3366ff;
+    color: #ffffff;    
+  }
+  input:disabled {
+    background: #dddddd;
+  }

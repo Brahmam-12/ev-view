@@ -1,0 +1,52 @@
+<div class="row">
+  <div class="col-md-12">
+    <nb-card class="table-container">
+  <nb-card-header>
+    <span class="type" *ngIf="bandwidthData">Bandwidth Usage Details</span>
+    <span class="type" *ngIf="userUsageData">User Hours Details</span>
+    <div class="right-header">
+      <div>
+        <nb-icon class="pull-right" (click)="printTable()"icon="printer-outline" size="small"></nb-icon>
+        <img class="pdf-img" (click)="pdfTable()" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+        <img class="csv-img" (click)="cvsDownload()"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+      </div>
+      <button class="close"  aria-label="Close" (click)="cancel()">
+          <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+  </nb-card-header>
+  
+  <div class="modal-body">
+    <!-- Table for Bandwidth Data -->
+    <div *ngIf="bandwidthData">
+      <ng2-smart-table [settings]="bandwidthSettings" [source]="bandwidthSource"></ng2-smart-table>
+    </div>
+  
+    <!-- Table for User Usage Data -->
+    <div *ngIf="userUsageData">
+      <ng2-smart-table [settings]="userUsageSettings" [source]="userUsageSource"></ng2-smart-table>
+       <!-- <nb-card>
+  <nb-card-header>
+    Bandwidth Usage Bar Chart
+  </nb-card-header>
+  <nb-card-body>
+    <div *ngIf="barChartData.length > 0">
+      <nb-chart
+        [data]="barChartData"
+        [options]="barChartOptions">
+      </nb-chart>
+    </div>
+    <div *ngIf="barChartData.length === 0">
+      No data available to display.
+    </div>
+  </nb-card-body>
+</nb-card> -->
+
+    </div> 
+  </div>
+
+  </nb-card>
+  </div>
+</div>
+
+  

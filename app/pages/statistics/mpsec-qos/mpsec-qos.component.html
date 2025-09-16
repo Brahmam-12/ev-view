@@ -1,0 +1,130 @@
+<div class="row">
+  <div class="col-md-12">
+    <nb-card>
+      <nb-card-header>
+        <span>MPSec QoS Statistics</span>
+        <nb-select [(ngModel)]="selectedTime" size="small" (selectedChange)="getData()">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+        
+      </nb-card-header>
+      <nb-card-body>
+        <div class="row">
+          <div class="form-group col-md-3">
+            <label class="label" for="ruleSelect">Rules</label>
+            <!-- <nb-select id="ruleSelect" [(ngModel)]="selectedRule" placeholder="No Rules Available" fullWidth size="small" [nbSpinner]="loading5" nbSpinnerStatus="primary" nbSpinnerSize="tiny" (selectedChange)="updateIPs(selectedRule)">
+              <nb-option *ngFor="let rule of rules" [value]="rule">{{ rule }}</nb-option>
+            </nb-select> -->
+            <ng-select [items]="rules" bindLabel="rule" [(ngModel)]="selectedRule" bindValue="rule" [clearable]="false" name="ruleSelect"  (change)="getSite()" [nbSpinner]="loading5" nbSpinnerStatus="primary" nbSpinnerSize="tiny" placeholder="No Rules Available"></ng-select>
+          </div>
+
+          <div class="form-group col-md-3">
+            <label class="label" for="siteSelect">Sites</label>
+            <!-- <nb-select id="siteSelect" [(ngModel)]="selectedSite" placeholder="No Sites Available" fullWidth size="small" [nbSpinner]="loading6" nbSpinnerStatus="primary" nbSpinnerSize="tiny" (selectedChange)="getData()">
+              <nb-option *ngFor="let site of sites" [value]="site">{{ site }}</nb-option>
+            </nb-select> -->
+            <ng-select [items]="sites" bindLabel="site" bindValue="site" [(ngModel)]="selectedSite" [clearable]="false" name="siteSelect" (change)="getData()" [nbSpinner]="loading6" nbSpinnerStatus="primary" nbSpinnerSize="tiny" placeholder="No Sites Available"></ng-select>
+          </div>
+
+          <div class="form-group col-md-3">
+            <label class="label" for="localSelect">Local IPs</label>
+            <!-- <nb-select id="localSelect" [(ngModel)]="selectedLocalIP" placeholder="No Local IPs" fullWidth size="small" [nbSpinner]="loading7" nbSpinnerStatus="primary" nbSpinnerSize="tiny" (selectedChange)="getData()">
+              <nb-option *ngFor="let IP of localIPs" [value]="IP">{{ IP }}</nb-option>
+            </nb-select> -->
+            <ng-select [items]="localIPs" [(ngModel)]="selectedLocalIP" (change)="getremoteIp()" bindLabel="ip" bindValue="ip" [clearable]="false" name="localIPSelect" [(ngModel)]="selectedLocalIP"  [nbSpinner]="loading7"  nbSpinnerStatus="primary" nbSpinnerSize="tiny" placeholder="No Local IPs"></ng-select>
+          </div>
+
+          <div class="form-group col-md-3">
+            <label class="label" for="remoteSelect">Remote IPs</label>
+            <!-- <nb-select id="remoteSelect" [(ngModel)]="selectedRemoteIP" placeholder="No Remote IPs" fullWidth size="small" [nbSpinner]="loading7" nbSpinnerStatus="primary" nbSpinnerSize="tiny" (selectedChange)="getData()">
+              <nb-option *ngFor="let IP of remoteIPs" [value]="IP">{{ IP }}</nb-option>
+            </nb-select> -->
+            <div class="ip-select">
+              <ng-multiselect-dropdown
+                  placeholder="Select Remote IPs"
+                  [settings]="dropdownSettings"
+                  [data]="remoteIPs"
+                  [(ngModel)]="selectedItems"
+                  (onSelect)="onItemSelect($event)"
+                  (onSelectAll)="onSelectAll($event)">
+              </ng-multiselect-dropdown>
+          </div>
+            <!-- <ng-select [items]="remoteIPs" bindLabel="ip" bindValue="ip" [clearable]="false" name="remoteIPSelect" [(ngModel)]="selectedRemoteIP" (change)="getData()" [nbSpinner]="loading7" nbSpinnerStatus="primary" nbSpinnerSize="tiny" placeholder="No Remote IPs"></ng-select> -->
+          </div>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>MPSec QoS Inbound Traffic</span>
+        <div class="pdf-chart">
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('QOSInbound',selectedTime,'MPSec QoS Inbound Traffic')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('QOSInbound',selectedTime,'MPSec QoS Inbound Traffic')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="QOSInbound" [options]="options" [merge]="inTrafficOption" (chartInit)="onInTrafficChartInit($event)" [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>MPSec QoS Outbound Traffic</span>
+        <div class="pdf-chart">
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('QOSOutbound',selectedTime,'MPSec QoS Outbound Traffic')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('QOSOutbound',selectedTime,'MPSec QoS Outbound Traffic')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="QOSOutbound" [options]="options" [merge]="outTrafficOption" (chartInit)="onOutTrafficChartInit($event)" [loading]="loading2" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>MPSec QoS Inbound Packet Loss</span>
+        <div class="pdf-chart">
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('QOSPacketInbound',selectedTime,'MPSec QoS Inbound Packet Loss')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('QOSPacketInbound',selectedTime,'MPSec QoS Inbound Packet Loss')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="QOSPacketInbound" [options]="options2" [merge]="inPktLossOption" (chartInit)="onInPktLossChartInit($event)" [loading]="loading3" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>MPSec QoS Outbound Packet Loss</span>
+        <div class="pdf-chart">
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('QOSPacketOutbound',selectedTime,'MPSec QoS Outbound Packet Loss')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('QOSPacketOutbound',selectedTime,'MPSec QoS Outbound Packet Loss')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="QOSPacketOutbound" [options]="options2" [merge]="outPktLossOption" (chartInit)="onOutPktLossChartInit($event)" [loading]="loading4" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

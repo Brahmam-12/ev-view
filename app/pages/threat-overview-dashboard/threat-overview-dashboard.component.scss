@@ -1,0 +1,144 @@
+@import "../../@theme/styles/themes";
+
+@include nb-install-component() {
+  .rowlabel {
+    width: 140px;
+  }
+
+  .mandatory {
+    color: #ff0000;
+  }
+
+  .table-card-body {
+    padding: 0.5rem;
+  }
+  nb-card-body {
+    padding: 0.5rem;
+  }
+  .close-dark {
+    color: #fff;
+  }
+  nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.stats-header {
+  display: grid; 
+  grid-template-columns: 2fr repeat(6, 1fr);
+  width: 100%; 
+}
+.customer-data{
+  display: grid;
+  grid-template-columns: 2fr repeat(6, 1fr);
+  width: 100%;
+}
+
+.customer-data span {
+  padding: 8px 12px;
+  // text-align: center;
+  border-left: 1px solid #151a30;
+  border-bottom: 1px solid #151a30;
+}
+
+.stats-header span{
+  padding: 8px 12px; 
+  border: 1px solid #151a30; 
+  // text-align: center; 
+  border-right: 0px;
+}
+
+.stats {
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  margin-left: 5px;
+}
+
+.stats-header{
+  font-weight: bold;
+}
+.stats-header span:first-child {
+  text-align: left; /* Align name fields to left */
+  padding-left: 25px; /* Add padding for better spacing */
+}
+
+.customer-data > span:first-child {
+  padding-left: 35px; /* Customer level */
+}
+.stats-header span:last-child {
+  border-right: 1px solid #151a30; /* Add border to last element */
+}
+.customer-data > span:last-child {
+  border-right: 1px solid #151a30; /* Add border to last element */
+}
+
+nb-accordion-item-header {
+  padding: 0px;
+  font-weight: normal;
+  border-bottom-width: 0px;
+}
+
+::ng-deep nb-accordion-item-header .expansion-indicator {
+  /* right: 1rem; */
+  left: 8px;
+}
+
+::ng-deep nb-accordion-item-body .item-body {
+  padding: 0rem !important;
+}
+
+:host ::ng-deep ng2-smart-table {
+  .page-link { //smart-table-paging
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+  }
+  table tr th, table tr td { //smart-table-separator
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+  }
+  table tr.ng2-smart-titles th {
+    padding: 0.5rem;
+    padding-right: 0.7rem !important;
+    font-size: 0.85rem;
+  }
+  input {
+    color: #1a2138;
+  }
+}
+
+.table-container {
+  margin: 0px;
+  padding: 0px;
+}
+
+img.csv-img {
+  width: 28px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+img.pdf-img {
+  width: 28px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+.right-header {
+  display: flex;
+  gap: 35px;
+}
+nb-icon {
+  cursor: pointer;
+}
+
+nb-icon.pull-right {
+  height: 28px;
+  width: 28px;
+  margin-left: 15px;
+}
+
+::ng-deep .select-button{
+  height: 35px;
+}

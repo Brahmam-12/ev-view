@@ -1,0 +1,88 @@
+<div class="row">
+  <div class="col-md-12">
+    <nb-card size="large">
+      <nb-card-header>
+        <span>User Data Usage</span>
+        <div>
+          <!--<input nbInput fieldSize="small" placeholder="Select Date Range" [nbDatepicker]="rangepicker" *ngIf="selectedItem == 'custom'">
+            <nb-rangepicker #rangepicker (rangeChange)="onRangeChange($event)"></nb-rangepicker>-->
+          <nb-select [(ngModel)]="selectedItem" size="small" (selectedChange)="getUserUsage(selectedItem)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts [options]="options" [merge]="userUsageOption" (chartInit)="onUserUsageChartInit($event)" [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-8">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Top Visited Sites by Users</span>
+        <nb-select [(ngModel)]="selectedItem2" size="tiny" (selectedChange)="getVisitedSites(selectedItem2)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts [options]="options2" [merge]="siteOption" (chartInit)="onVisitedChartInit($event)" [loading]="loading2" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-4">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Top Hosts by Data Usage</span>
+        <nb-select [(ngModel)]="selectedItem3" size="tiny" (selectedChange)="getTopHosts(selectedItem3)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading3" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="table-card-body">
+        <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+          <thead>
+            <tr>
+              <th scope="col">Username</th>
+              <th scope="col">Local IP</th>
+              <th scope="col">Data Usage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let source of sources">
+              <td>{{source.username}}</td>
+              <td>{{source.local_ip}}</td>
+              <td>{{source.usage}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-md-12">
+    <nb-card>
+      <nb-card-header>
+        <span>Expired User Sessions</span>
+        <ng-select [items]="usernames" bindLabel="username" bindValue="username" name="selUser" [(ngModel)]="selectedUser" (change)="getTimeSpent()" placeholder="Select A User..."></ng-select>
+      </nb-card-header>
+    </nb-card>
+  </div>
+
+  <div class="col-md-12">
+    <nb-card>
+      <nb-card-header>
+        <nb-select [(ngModel)]="selectedRows" size="small" (selectedChange)="getTimeSpent()">
+          <nb-option *ngFor="let row of rows" [value]="row.value">{{ row.name }}</nb-option>
+        </nb-select>
+
+        <nb-select [(ngModel)]="selectedItem4" size="small" (selectedChange)="getTimeSpent()">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading4" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+        <ng2-smart-table [settings]="settings" [source]="source" class="smart-table-card-body"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<span *ngIf="value == 'No Data'">No Data</span>
+
+    <a *ngIf="rowData.name == 'TopInboundApplication'"  [routerLink]= "['/pages/details-pages/top-applications-details']" 
+    [queryParams]="{ip:value, timePeriod:rowData.selectedItem,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+    <a *ngIf="rowData.name == 'TopOutboundApplication'"  [routerLink]= "['/pages/details-pages/top-applications-details']" 
+    [queryParams]="{ip:value, timePeriod:rowData.selectedItem,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+
+    <a *ngIf="rowData.name == 'TopInboundHosts'"  [routerLink]= "['/pages/details-pages/top-host-details']" 
+    [queryParams]="{ip:value, timePeriod:rowData.selectedItem,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+    <a *ngIf="rowData.name == 'TopOutboundHosts'"  [routerLink]= "['/pages/details-pages/top-host-details']" 
+    [queryParams]="{ip:value, timePeriod:rowData.selectedItem,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+
+    <a *ngIf="rowData.name == 'TopInboundPatterns'"  [routerLink]= "['/pages/details-pages/top-patterns-details']" 
+    [queryParams]="{ip:value, timePeriod:rowData.selectedItem,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+    <a *ngIf="rowData.name == 'TopOutboundPatterns'"  [routerLink]= "['/pages/details-pages/top-patterns-details']" 
+    [queryParams]="{ip:value, timePeriod:rowData.selectedItem,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+    
+    <a *ngIf="rowData.name == 'TopInboundUsers'"  [routerLink]= "['/pages/details-pages/top-users-details']" 
+    [queryParams]="{ip:value, timePeriod:rowData.selectedItem,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+    <a *ngIf="rowData.name == 'TopOutboundUsers'"  [routerLink]= "['/pages/details-pages/top-users-details']" 
+    [queryParams]="{ip:value, timePeriod:rowData.selectedItem,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+    
+    <a *ngIf="rowData.name == 'TopInboundProtocols'"  [routerLink]= "['/pages/details-pages/top-protocols-details']" 
+    [queryParams]="{protocol:value, timePeriod:rowData.selectedItem,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+    <a *ngIf="rowData.name == 'TopOutboundProtocols'"  [routerLink]= "['/pages/details-pages/top-protocols-details']" 
+    [queryParams]="{protocol:value, timePeriod:rowData.selectedItem,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+
+    <a *ngIf="rowData.name == 'TopInboundApplicationDetails'"  [routerLink]= "['/pages/details-pages/application-session-details']"  [queryParams]="{application:rowData.application, ads_user:rowData.ads_user, protocol:rowData.protocol, src_port:rowData.src_port,dst_port:rowData.dst_port, timePeriod:rowData.selectedItem,type:rowData.name,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+    <a *ngIf="rowData.name == 'TopOutboundApplicationDetails'"  [routerLink]= "['/pages/details-pages/application-session-details']" [queryParams]="{application:rowData.application, ads_user:rowData.ads_user, protocol:rowData.protocol, src_port:rowData.src_port, dst_port:rowData.dst_port, timePeriod:rowData.selectedItem, type:rowData.name,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}" > {{value}} </a>
+
+
+    <a *ngIf="rowData.name == 'TopInboundHostsDetails'"  [routerLink]= "['/pages/details-pages/host-session-details']"  [queryParams]="{application:rowData.application, ads_user:rowData.ads_user, protocol:rowData.protocol, src_port:rowData.src_port, src_ip :rowData.external_host, dst_ip:rowData.internal_host,dst_port:rowData.dst_port, timePeriod:rowData.selectedItem,type:rowData.name,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+    <a *ngIf="rowData.name == 'TopOutboundHostsDetails'"  [routerLink]= "['/pages/details-pages/host-session-details']" [queryParams]="{application:rowData.application, ads_user:rowData.ads_user, protocol:rowData.protocol, src_port:rowData.src_port, dst_port:rowData.dst_port,src_ip :rowData.internal_host, dst_ip:rowData.external_host, timePeriod:rowData.selectedItem, type:rowData.name,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}" > {{value}} </a>
+
+
+    <a *ngIf="rowData.name == 'TopInboundPatternsDetails'"  [routerLink]= "['/pages/details-pages/pattern-session-details']"  [queryParams]="{application:rowData.application, ads_user:rowData.ads_user, protocol:rowData.protocol, src_port:rowData.src_port, src_ip :rowData.external_host, dst_ip:rowData.internal_host,dst_port:rowData.dst_port, timePeriod:rowData.selectedItem,type:rowData.name,pattern:rowData.pattern_name,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+    <a *ngIf="rowData.name == 'TopOutboundPatternsDetails'"  [routerLink]= "['/pages/details-pages/pattern-session-details']" [queryParams]="{application:rowData.application, ads_user:rowData.ads_user, protocol:rowData.protocol, src_port:rowData.src_port, dst_port:rowData.dst_port,src_ip :rowData.internal_host, dst_ip:rowData.external_host, timePeriod:rowData.selectedItem, type:rowData.name,pattern:rowData.pattern_name,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}" > {{value}} </a>
+
+    <a *ngIf="rowData.name == 'TopInboundUsersDetails'"  [routerLink]= "['/pages/details-pages/user-session-details']"  [queryParams]="{application:rowData.application, ads_user:rowData.ads_user, protocol:rowData.protocol, src_port:rowData.src_port, src_ip :rowData.external_host, dst_ip:rowData.internal_host,dst_port:rowData.dst_port, timePeriod:rowData.selectedItem,type:rowData.name,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+    <a *ngIf="rowData.name == 'TopOutboundUsersDetails'"  [routerLink]= "['/pages/details-pages/user-session-details']" [queryParams]="{application:rowData.application, ads_user:rowData.ads_user, protocol:rowData.protocol, src_port:rowData.src_port, dst_port:rowData.dst_port,src_ip :rowData.internal_host, dst_ip:rowData.external_host, timePeriod:rowData.selectedItem, type:rowData.name,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}" > {{value}} </a>
+
+    <a *ngIf="rowData.name == 'TopInboundProtocolsDetails'"  [routerLink]= "['/pages/details-pages/protocol-session-details']"  [queryParams]="{application:rowData.application, ads_user:rowData.ads_user, protocol:rowData.protocol, src_port:rowData.src_port, src_ip :rowData.external_host, dst_ip:rowData.internal_host,dst_port:rowData.dst_port, timePeriod:rowData.selectedItem,type:rowData.name,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+    <a *ngIf="rowData.name == 'TopOutboundProtocolsDetails'"  [routerLink]= "['/pages/details-pages/protocol-session-details']" [queryParams]="{application:rowData.application, ads_user:rowData.ads_user, protocol:rowData.protocol, src_port:rowData.src_port, dst_port:rowData.dst_port,src_ip :rowData.internal_host, dst_ip:rowData.external_host, timePeriod:rowData.selectedItem, type:rowData.name,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}" > {{value}} </a>
+
+    <a *ngIf="rowData.name == 'TopInboundConversations'"  [routerLink]= "['/pages/details-pages/conversation-session-details']"  [queryParams]="{ ads_user:rowData.ads_user,  src_ip :rowData.external_host, dst_ip:rowData.internal_host, timePeriod:rowData.selectedItem,type:rowData.name,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>
+    <a *ngIf="rowData.name == 'TopOutboundConversations'"  [routerLink]= "['/pages/details-pages/conversation-session-details']" [queryParams]="{ ads_user:rowData.ads_user, src_ip :rowData.internal_host, dst_ip:rowData.external_host, timePeriod:rowData.selectedItem, type:rowData.name,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}" > {{value}} </a>
+
+    <a *ngIf="rowData.name == 'SpeedChart'"  [routerLink]= "['/pages/details-pages/bandwidth-speed-report']"  [queryParams]="{ application:rowData.application,timePeriod:rowData.selectedItem,WAN:rowData.WAN,fromDateTime:rowData.fromDateTime,toDateTime:rowData.toDateTime}"> {{value}} </a>

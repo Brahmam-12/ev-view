@@ -1,0 +1,271 @@
+<div class="row">
+  <div class="col-md-12">
+    <nb-card>
+      <nb-card-header>
+        <span>Threat Types</span>
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem" size="small" (selectedChange)="updateSelectedTime(selectedItem)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <nb-icon class="pull-right"(click)="printChart('ThreatStatistics',selectedItem,'Threat Statistics',threat_start_time,threat_end_time)"icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('ThreatStatistics',selectedItem,'Threat Statistics',threat_start_time,threat_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+        </div>
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem=='custom'?true:false">
+        <span class="align-items:pull-right">
+          <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="threatDateTimePickerFrom"
+            [(ngModel)]="threat_start_time">
+          <nb-date-timepicker #threatDateTimePickerFrom singleColumn [step]="10"></nb-date-timepicker>
+          &nbsp;
+          <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="threatDateTimePickerTo"
+            [(ngModel)]="threat_end_time">
+          <nb-date-timepicker #threatDateTimePickerTo singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+          <button class="view-btn" nbButton size="tiny" status="primary" (click)="customizeThreat()">View</button>
+        </span>
+      </nb-card-header>
+    </nb-card>
+  </div>
+  <div class="col-md-12">
+    <nb-card size="small">
+      <nb-card-body>
+        <div id="ThreatStatistics"  echarts [options]="options" [merge]="appUsageOption"
+          (chartInit)="onAppUsageChartInit($event)"  (chartClick)="onPieSliceSelect($event)" [loading]="loading" [loadingOpts]="loadingOpts" class="echart"
+          style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-md-6 col-xl-6">
+    <nb-card size="small" style="height:20rem;">
+      <nb-card-header>
+        <span>Top Protocol</span>
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem2" size="tiny" (selectedChange)="getProtocol(selectedItem2)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <nb-icon class="pull-right"(click)="printChart('TopProtocols',selectedItem2,'Top Protocols',Threatprotocol_start_time,Threatprotocol_end_time)"icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('TopProtocols',selectedItem2,'Top Protocols',Threatprotocol_start_time,Threatprotocol_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+        </div>
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem2=='custom'?true:false">
+        <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="ProtocolDateTimePickerFrom"
+          [(ngModel)]="Threatprotocol_start_time">
+        <nb-date-timepicker #ProtocolDateTimePickerFrom singleColumn [step]="10"></nb-date-timepicker>
+        <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="ProtocolDateTimePickerTo"
+          [(ngModel)]="Threatprotocol_end_time">
+        <nb-date-timepicker #ProtocolDateTimePickerTo singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+        <button class="view-btn" nbButton size="tiny" status="primary" (click)="customizeProtocol()">View</button>
+      </nb-card-header>
+      <nb-card-body>
+        <div  echarts id="TopProtocols" [options]="options2" [merge]="protocolOption"
+          (chartInit)="onProtocolChartInit($event)" (chartClick)="onPieSliceSelect3($event)"  [loading]="loading2" [loadingOpts]="loadingOpts" class="echart"
+          style="height: 93%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-md-6 col-xl-6">
+    <nb-card  size="small" style="height:20rem;">
+      <nb-card-header>
+        <span>Top Malware</span>
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem3" size="tiny" (selectedChange)="getThreatMalware(selectedItem3)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <nb-icon class="pull-right" (click)="printChart('TopMalware',selectedItem3,'Top Malware',ThreatMalware_start_time,ThreatMalware_end_time)"icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('TopMalware',selectedItem3,'Top Malware',ThreatMalware_start_time,ThreatMalware_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+        </div>
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem3=='custom'?true:false">
+        <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="MalwareDateTimePickerFrom"
+          [(ngModel)]="ThreatMalware_start_time">
+        <nb-date-timepicker #MalwareDateTimePickerFrom singleColumn [step]="10"></nb-date-timepicker>
+        <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="MalwareDateTimePickerTo"
+          [(ngModel)]="ThreatMalware_end_time">
+        <nb-date-timepicker #MalwareDateTimePickerTo singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+        <button class="view-btn" nbButton size="tiny" status="primary" (click)="customizeMalware()">View</button>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="TopMalware" echarts [options]="options2" [merge]="Threat_hostsOption"
+          (chartInit)="onHostsChartInit($event)" (chartClick)="onPieSliceSelect2($event)" [loading]="loading3" [loadingOpts]="loadingOpts" class="echart"
+          style="height: 93%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-lg-12 col-xl-6">
+    <nb-card  size="small" style="height:20rem;">
+      <nb-card-header>
+        <span>Top Sources</span>
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem4" size="tiny" (selectedChange)="getThreatSrcport(selectedItem4)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <nb-icon class="pull-right"(click)="printChart('TopSources',selectedItem4,'Top Sources',sourcePort_start_time,sourcePort_end_time)"icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('TopSources',selectedItem4,'Top Sources',sourcePort_start_time,sourcePort_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+        </div>
+      </nb-card-header>
+      <nb-card-header  *ngIf="selectedItem4=='custom'?true:false">                          
+        <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="patternsDateTimePickerFrom" [(ngModel)]="sourcePort_start_time">
+          <nb-date-timepicker #patternsDateTimePickerFrom singleColumn  [step]="10" ></nb-date-timepicker>        
+          <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="patternsDateTimePickerTo" [(ngModel)]="sourcePort_end_time">
+          <nb-date-timepicker  #patternsDateTimePickerTo  singleColumn  [step]="10" ></nb-date-timepicker> &nbsp;
+          <button class="view-btn" nbButton size="tiny" status="primary" (click)="customizeThreatSrcport()">View</button>                         
+        </nb-card-header>
+      <nb-card-body>
+        
+        <div id="TopSources" echarts [options]="options2" [merge]="ThreatsourcePortOption" (chartInit)="onSrcportChartInit($event)" 
+        (chartClick)="onPieSliceSelect5($event)"  [loading]="loading4" [loadingOpts]="loadingOpts" class="echart" style="height: 93%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card  size="small" style="height:20rem;">
+      <nb-card-header>
+        <span>Top Destinations</span>
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem5" size="tiny" (selectedChange)="getThreatdestinationsport(selectedItem5)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <nb-icon class="pull-right"(click)="printChart('TopDestinations',selectedItem5,'Top Destinations',destinationsPort_start_time,destinationsPort_end_time)"icon="printer-outline" size="small"></nb-icon>
+        <img class="pdf-img" (click)="pdfChart('TopDestinations',selectedItem5,'Top Destinations',destinationsPort_start_time,destinationsPort_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+        </div>
+      </nb-card-header>
+      <nb-card-header  *ngIf="selectedItem5=='custom'?true:false">                          
+        <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="destinationsPortDateTimePickerFrom" [(ngModel)]="destinationsPort_start_time">
+          <nb-date-timepicker #destinationsPortDateTimePickerFrom singleColumn  [step]="10" ></nb-date-timepicker>        
+          <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="destinationsPortDateTimePickerTo" [(ngModel)]="destinationsPort_end_time">
+          <nb-date-timepicker  #destinationsPortDateTimePickerTo  singleColumn  [step]="10" ></nb-date-timepicker> &nbsp;
+          <button class="view-btn" nbButton size="tiny" status="primary" (click)="customizeDestinationsPort()">View</button>                         
+        </nb-card-header>
+      <nb-card-body>
+        
+        <div id="TopDestinations" echarts [options]="options2"  (chartClick)="onPieSliceSelect4($event)" [merge]="destinationsOption" (chartInit)="ondestinationsChartInit($event)"  [loading]="loading5" [loadingOpts]="loadingOpts" class="echart" style="height: 93%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-lg-12">
+    <nb-card>
+      <nb-card-header>
+        <span>Ransomware  </span>
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem6" size="tiny" (selectedChange)="getThreatStatsDetails(selectedItem6)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <nb-icon class="pull-right" (click)="printTable('RansomwareTable',selectedItem6,'Ransomware',ThreatStatsDetails_start_time,ThreatStatsDetails_end_time)"icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfTable('RansomwareTable',selectedItem6,'Ransomware',ThreatStatsDetails_start_time,ThreatStatsDetails_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+          <img class="csv-img" (click)="cvsDownload('RansomwareTable')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+        </div>
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem6=='custom'?true:false">
+        <span class="align-items:pull-right">
+          <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="ThreatStatsDetailsDateTimePickerFrom"
+            [(ngModel)]="ThreatStatsDetails_start_time">
+          <nb-date-timepicker #ThreatStatsDetailsDateTimePickerFrom singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+          <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="ThreatStatsDetailsDateTimePickerTo"
+            [(ngModel)]="ThreatStatsDetails_end_time">
+          <nb-date-timepicker #ThreatStatsDetailsDateTimePickerTo singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+          <button class="view-btn" nbButton size="tiny" status="primary"
+            (click)="customizeThreatStatsDetails()">View</button>
+        </span>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading6" nbSpinnerStatus="primary" nbSpinnerSize="medium"
+        class="smart-table-card-body">
+        <ng2-smart-table [settings]="settings" [source]="source"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12">
+    <nb-card>
+      <nb-card-header>
+        <span>Virus  </span>
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem7" size="tiny" (selectedChange)="getThreatStatsDetails1(selectedItem7)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <nb-icon class="pull-right" (click)="printTable('Virus',selectedItem7,'Virus',ThreatStatsDetails_start_time1,ThreatStatsDetails_end_time1)"icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfTable('Virus',selectedItem7,'Virus',ThreatStatsDetails_start_time1,ThreatStatsDetails_end_time1)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+          <img class="csv-img" (click)="cvsDownload('Virus')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+        </div>
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem7=='custom'?true:false">
+        <span class="align-items:pull-right">
+          <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="ThreatStatsDetailsDateTimePickerFrom"
+            [(ngModel)]="ThreatStatsDetails_start_time1">
+          <nb-date-timepicker #ThreatStatsDetailsDateTimePickerFrom singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+          <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="ThreatStatsDetailsDateTimePickerTo"
+            [(ngModel)]="ThreatStatsDetails_end_time1">
+          <nb-date-timepicker #ThreatStatsDetailsDateTimePickerTo singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+          <button class="view-btn" nbButton size="tiny" status="primary"
+            (click)="customizeThreatStatsDetails1()">View</button>
+        </span>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading7" nbSpinnerStatus="primary" nbSpinnerSize="medium"
+        class="smart-table-card-body">
+        <ng2-smart-table [settings]="settings1" [source]="source1"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-lg-12">
+    <nb-card>
+      <nb-card-header>
+        <span> DLP </span>
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem8" size="tiny" (selectedChange)="getThreatStatsDetails2(selectedItem8)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <nb-icon class="pull-right" (click)="printTable('DLP',selectedItem8,'DLP',ThreatStatsDetails_start_time2,ThreatStatsDetails_end_time2)"icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfTable('DLP',selectedItem8,'DLP',ThreatStatsDetails_start_time2,ThreatStatsDetails_end_time2)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+          <img class="csv-img" (click)="cvsDownload('DLP')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+        </div>
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem8=='custom'?true:false">
+        <span class="align-items:pull-right">
+          <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="ThreatStatsDetailsDateTimePickerFrom"
+            [(ngModel)]="ThreatStatsDetails_start_time2">
+          <nb-date-timepicker #ThreatStatsDetailsDateTimePickerFrom singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+          <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="ThreatStatsDetailsDateTimePickerTo"
+            [(ngModel)]="ThreatStatsDetails_end_time2">
+          <nb-date-timepicker #ThreatStatsDetailsDateTimePickerTo singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+          <button class="view-btn" nbButton size="tiny" status="primary"
+            (click)="customizeThreatStatsDetails2()">View</button>
+        </span>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading8" nbSpinnerStatus="primary" nbSpinnerSize="medium"
+        class="smart-table-card-body">
+        <ng2-smart-table [settings]="settings2" [source]="source2"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12">
+    <nb-card>
+      <nb-card-header>
+        <span>Malware </span>
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem9" size="tiny" (selectedChange)="getThreatStatsDetails3(selectedItem9)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <nb-icon class="pull-right" (click)="printTable('Malware',selectedItem9,'Malware',ThreatStatsDetails_start_time3,ThreatStatsDetails_end_time3)"icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfTable('Malware',selectedItem9,'Malware',ThreatStatsDetails_start_time3,ThreatStatsDetails_end_time3)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+          <img class="csv-img" (click)="cvsDownload('Malware')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+        </div>
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem9=='custom'?true:false">
+        <span class="align-items:pull-right">
+          <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="ThreatStatsDetailsDateTimePickerFrom"
+            [(ngModel)]="ThreatStatsDetails_start_time3">
+          <nb-date-timepicker #ThreatStatsDetailsDateTimePickerFrom singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+          <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="ThreatStatsDetailsDateTimePickerTo"
+            [(ngModel)]="ThreatStatsDetails_end_time3">
+          <nb-date-timepicker #ThreatStatsDetailsDateTimePickerTo singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+          <button class="view-btn" nbButton size="tiny" status="primary"
+            (click)="customizeThreatStatsDetails3()">View</button>
+        </span>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading9" nbSpinnerStatus="primary" nbSpinnerSize="medium"
+        class="smart-table-card-body">
+        <ng2-smart-table [settings]="settings3" [source]="source3"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

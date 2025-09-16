@@ -1,0 +1,23 @@
+@import "../../../@theme/styles/themes.scss";
+
+@include nb-install-component() {
+  nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    nb-select {
+      flex-basis: 30%;
+      min-width: 125px;
+    }
+
+    input {
+      min-width: 225px;
+    }
+  }
+}
+.echart{
+    width: 100% !important;
+    height:calc(100vh - 100px)!important
+}
+

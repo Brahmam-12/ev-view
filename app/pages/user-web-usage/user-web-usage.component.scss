@@ -1,0 +1,242 @@
+@import '../../@theme/styles/themes';
+@include nb-install-component() {
+  nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mandatory {
+    color: #FF0000;
+  }
+  .alert {
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 0rem;
+    font-size: 0.8rem;
+  }
+}
+
+
+.print-pdf-csv{
+  margin-left: auto;
+  width: 125px ;
+  
+}
+button.select-button {
+  min-width: 8rem;
+}
+nb-icon {
+  cursor: pointer;
+}
+nb-icon.pull-right {
+  height: 28px;
+  width: 50px;
+  //margin-right: 8px;
+  //margin-left: 8px;
+}
+img.csv-img {
+  width: 28px;
+  margin-left: 8px;
+  cursor: pointer;
+}
+.usage{
+    margin-left:20px;
+    margin-right:10px
+
+}
+
+.custom1{
+    width:250px
+}
+
+img.pdf-img {
+  width: 28px;
+  margin-left: 8px;
+  cursor: pointer;
+}
+.btn-details{
+  margin-left: 15px;
+  margin-right: 15px;
+}
+.application-statics-table{
+  margin-right: 15px;
+}
+.view-btn{
+  margin-left: 15px;
+  height: 37px;
+  width: 80px;
+}
+.selected-time{
+  display:flex
+}
+.end-time{
+  margin-left:20px;
+  margin-right:10px
+}
+
+.end-time-label{
+    margin-left:20px;
+  margin-right:10px
+}
+.select{
+  max-width:50%;
+}
+.custom{
+  max-width:50%
+}
+
+:host ::ng-deep ng2-smart-table {
+  .page-link { //smart-table-paging
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+  }
+  table tr th, table tr td { //smart-table-separator
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+  }
+  table tr.ng2-smart-titles th {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+  }
+  input {
+    color: #1a2138;
+  }
+}
+:host ::ng-deep .up {
+  color:  #00d68f;
+  font-weight:bold
+}
+:host ::ng-deep .down {
+  color: #ff3d71;
+  font-weight:bold
+}
+:host ::ng-deep .disable {
+  color: #808080;
+  font-weight:bold
+}
+
+.pdf-chart {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+ng-select {
+  width: 100%;
+}
+
+::ng-deep .nb-theme-dark nb-card {
+  margin-bottom: 0.875rem;
+}
+.box{
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  height: 25px;
+  left: 35px;
+  position: relative;
+}
+.red {
+  border: none;
+  border-radius: 10px;
+  background-color: red;
+  height: 15px;
+  width: 15px;
+}
+.green{
+  border: none;
+  background-color: green;
+  height: 15px;
+  width: 15px;
+  border-radius: 10px;
+}
+.yellow{
+  border: none;
+  background-color: yellow;
+  height: 15px;
+  width: 15px;
+  border-radius: 10px;
+}
+nb-card-body{
+  padding: 5px;
+}
+.col-xl-4, .col-xl-5, .col-xl-3, .col-xl-7, .col-md-12, .col-xl-6{
+  padding-right: 0px;
+}
+
+.dashboard-container {
+  text-align: center;
+}
+
+.security-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.security-category {
+  width: 300px;
+}
+
+.circle {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 5px solid;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  cursor: pointer;
+  margin: 5px 0;
+}
+
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  box-shadow: 0 0 10px black;
+}
+
+// ::ng-deep .nb-theme-default .echarts {
+//   color: red;
+// }
+.ssl{
+  display: flex ;
+  flex-direction: row;
+  height: 100%;
+}
+
+
+/* Optional: Adjust background colors for better contrast */
+::ng-deep .status-success {
+  background-color: #90EE90 !important; /* Light green */
+  color: black !important; /* Ensure text is black */
+}
+
+::ng-deep .status-warning  {
+  background-color: #FFD700 !important; /* Gold */
+  color: black !important; /* Ensure text is black */
+}
+
+::ng-deep .status-warning .title{
+  color: black !important; /* Ensure text is black */
+}
+
+::ng-deep .status-danger .title{
+  color: rgb(245, 240, 240) !important; /* Ensure text is black */
+}
+
+::ng-deep .status-success .title{
+  color: rgb(0, 0, 0) !important; /* Ensure text is black */
+}

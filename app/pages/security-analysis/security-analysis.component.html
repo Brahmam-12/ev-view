@@ -1,0 +1,70 @@
+<div class="row">
+    <div class="col-md-12">
+        <nb-card>
+            <nb-card-header>
+                <span class="w-50">Security Analysis</span>
+                <ng-select class="customs" style="width:200px" [items]="devices" bindLabel="name" bindValue="id"
+                    [(ngModel)]="selectedDevice" (change)="updateDisplayedDevice($event)" [clearable]="false"
+                    placeholder="Select a Device...">
+                </ng-select>
+                <nb-select [(ngModel)]="selectedItem" style="max-width: 12rem" (selectedChange)="updateSelectedTime(selectedItem)">
+                    <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+                </nb-select>
+            </nb-card-header>
+            <nb-card-header *ngIf="selectedItem=='custom'?true:false">
+                <span class="align-items:pull-right">
+                  <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="siemDateTimePickerFrom"
+                    [(ngModel)]="startTime">
+                  <nb-date-timepicker #siemDateTimePickerFrom singleColumn [step]="10"></nb-date-timepicker>
+                  &nbsp;
+                  <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="siemDateTimePickerTo"
+                    [(ngModel)]="endTime">
+                  <nb-date-timepicker #siemDateTimePickerTo singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+                  <button class="view-btn" nbButton size="tiny" status="primary" (click)="customTimeView()">View</button>
+                </span>
+            </nb-card-header>
+        </nb-card>
+    </div>
+    <div class="col-md-6">
+        <nb-card class="table-container">
+            <nb-card-header>
+                <span class="w-50">Mitre Tactics</span>
+                <nb-select [(ngModel)]="selectedTacticRows" size="small" (selectedChange)="getSecurityMitreTacticsData()">
+                    <nb-option *ngFor="let row of rows" [value]="row.value">{{ row.name }}</nb-option>
+                  </nb-select>
+                  <div class="drill-down">
+                    <nb-icon class="pull-right" (click)="printTable('Mitre Tactics')"icon="printer-outline" size="small"></nb-icon>
+                    <img class="pdf-img" (click)="pdfTable('Mitre Tactics', 'mitre-tactics')" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+                    <img class="csv-img" (click)="cvsDownload('Mitre Tactics')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+                </div>
+            </nb-card-header>
+            <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="smart-table-card-body">
+                <ng2-smart-table [settings]="settings" [source]="source"></ng2-smart-table>
+            </nb-card-body>
+        </nb-card>
+    </div>
+    <div class="col-md-6">
+        <nb-card class="table-container">
+            <nb-card-header>
+                <span class="w-50">Logon Report</span>
+                <nb-select [(ngModel)]="selectedLogonRows" size="small" (selectedChange)="getSecurityLogonData()">
+                    <nb-option *ngFor="let row of rows" [value]="row.value">{{ row.name }}</nb-option>
+                  </nb-select>
+                <div class="drill-down">
+                    <nb-icon class="pull-right" (click)="printTable('Logon Report')"icon="printer-outline" size="small"></nb-icon>
+                    <img class="pdf-img" (click)="pdfTable('Logon Report', 'logon-report')" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+                    <img class="csv-img" (click)="cvsDownload('Logon Report')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+                </div>
+            </nb-card-header>
+            <nb-card-body [nbSpinner]="loading1" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="smart-table-card-body">
+                <ng2-smart-table [settings]="settings1" [source]="source1"></ng2-smart-table>
+                <div *ngIf="isModalVisible" class="modal">
+                    <div class="modal-content">
+                      <span class="close" (click)="closeModal()">&times;</span>
+                      <pre>{{modalDescription}}</pre>
+                    </div>
+                  </div>
+            </nb-card-body>
+        </nb-card>
+    </div>
+</div>

@@ -1,0 +1,466 @@
+<div class="row">
+
+  <div class="col-md-12">
+
+    <nb-card>
+
+      <nb-card-header>
+
+        <ng-select class="custom" [items]="devices | async" bindLabel="device_name" bindValue="device_id" [(ngModel)]="selectedDevice" 
+
+          (change)="updateDisplayedData(selectedDevice)" (clear)="updateDisplayedData('undefined')" placeholder="Select a FatPipe...">
+
+        </ng-select>
+
+      </nb-card-header>
+
+    </nb-card>
+
+  </div>
+
+
+
+  <div class="col-md-12">
+
+    <nb-card>
+
+      <nb-card-header>
+
+        <span>Alerts in Last Hour</span>
+
+      </nb-card-header>
+
+      <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+
+        <div class="row">
+
+          <div class="col-6 col-md-3 summary-div">
+
+            <p class="critical type-text">Critical Alerts</p>
+
+            <p class="count-text">{{ criticalCount }}</p>
+
+          </div>
+
+        
+
+          <div class="col-6 col-md-3 summary-div">
+
+            <p class="major type-text">Major Alerts</p>
+
+            <p class="count-text">{{ majorCount }}</p>
+
+          </div>
+
+        
+
+          <div class="col-6 col-md-3 summary-div">
+
+            <p class="warning type-text">Warning Alerts</p>
+
+            <p class="count-text">{{ warningCount }}</p>
+
+          </div>
+
+        
+
+          <div class="col-6 col-md-3 summary-div">
+
+            <p class="type-text">Info Alerts</p>
+
+            <p class="count-text">{{ infoCount }}</p>
+
+          </div>
+
+        </div>
+
+      </nb-card-body>
+
+    </nb-card>
+
+  </div>
+
+
+
+  <div class="col-md-6">
+
+    <nb-card size="small">
+
+      <nb-card-header>
+
+        <span>Number of Alerts Generated</span>
+
+        <nb-select [(ngModel)]="selectedItem3" size="tiny" (selectedChange)="getAlertsStatsCount(selectedItem3)">
+
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+
+        </nb-select>
+
+      </nb-card-header>
+
+      <nb-card-body>
+
+        <div echarts [options]="options3" [merge]="countOption" (chartInit)="onCountChartInit($event)" [loading]="loading6" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+
+      </nb-card-body>
+
+    </nb-card>
+
+  </div>
+
+
+
+  <div class="col-md-6">
+
+    <nb-card size="small">
+
+      <nb-card-header>
+
+        <span>Timeline for All Alerts</span>
+
+        <nb-select [(ngModel)]="selectedItem" size="tiny" (selectedChange)="getAlertsChart(selectedItem)">
+
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+
+        </nb-select>
+
+      </nb-card-header>
+
+      <nb-card-body>
+
+        <div echarts [options]="options" [merge]="alertOption" (chartInit)="onAlertsChartInit($event)" [loading]="loading1" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+
+      </nb-card-body>
+
+    </nb-card>
+
+  </div>
+
+
+
+  <div class="col-lg-6 col-xl-4">
+
+    <nb-card size="medium">
+
+      <nb-card-header>
+
+        <span>Current Alert Rule States</span>
+
+        <button nbButton size="small" status="primary" (click)="getAlertStates()"><nb-icon icon="refresh-outline"></nb-icon></button>
+
+      </nb-card-header>
+
+      <nb-card-body [nbSpinner]="loading2" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+
+        <nb-radio-group [(ngModel)]="selectedAlertRule">
+
+          <nb-radio *ngFor="let alertState of alertStates" [value]="alertState.id" (valueChange)="getAlertHistory(selectedItem2, alertState.id, selectedAlarmOption); getAlertRuleDetails(alertState.id, alertState.okState);">
+
+            <span class="pre-text">{{ alertState.stats_name }} - </span>
+
+            <span class="ok-text" *ngIf="alertState.okState; else okElse"><nb-icon icon="checkmark-circle-2-outline"></nb-icon> OK</span>
+
+            <ng-template #okElse><span class="alarm-text"><nb-icon icon="alert-circle-outline"></nb-icon> ALARM</span></ng-template>
+
+          </nb-radio>
+
+        </nb-radio-group>
+
+      </nb-card-body>
+
+    </nb-card>
+
+
+
+    <nb-card size="medium">
+
+      <nb-card-header>
+
+        <span>Alert History</span>
+
+        <nb-select [(ngModel)]="selectedAlarmOption" size="tiny" (selectedChange)="getAlertHistory(selectedItem2, selectedAlertRule, selectedAlarmOption)">
+
+          <nb-option *ngFor="let option of alarmOptions" [value]="option.value">{{ option.name }}</nb-option>
+
+        </nb-select>
+
+        <nb-select [(ngModel)]="selectedItem2" size="tiny" (selectedChange)="getAlertHistory(selectedItem2, selectedAlertRule, selectedAlarmOption)">
+
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+
+        </nb-select>
+
+      </nb-card-header>
+
+      <nb-card-body [nbSpinner]="loading5" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="table-card-body">
+
+        <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+
+          <thead>
+
+            <tr>
+
+              <th scope="col">Time</th>
+
+              <th scope="col">Data</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let row of alertHistory">
+
+              <td>{{ row.time }}</td>
+
+              <td>
+
+                <span class="ok-text" *ngIf="row.state; else okElse">OK</span>
+
+                <ng-template #okElse><span class="alarm-text">ALARM</span></ng-template>
+
+                {{ row.data }}
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </nb-card-body>
+
+    </nb-card>
+
+  </div>
+
+
+
+  <div class="col-lg-6 col-xl-8">
+
+    <nb-card size="medium">
+
+      <nb-card-header>
+
+        <span>Alert Rule Details</span>
+
+      </nb-card-header>
+
+      <nb-card-body [nbSpinner]="loading4" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+
+        <div class="row">
+
+          <div class="col-md-4 details-div">
+
+            <div>
+
+              <p class="details-title">Alert Logging</p>
+
+              <p>{{ alertDetails.enabled }}</p>
+
+            </div>
+
+            <div>
+
+              <p class="details-title">Email/Phone Notifications</p>
+
+              <p>{{ alertDetails.enabled_notifications }}</p>
+
+            </div>
+
+            <div>
+
+              <p class="details-title">Alert Level</p>
+
+              <p>{{ alertDetails.alert_level }}</p>
+
+            </div>
+
+            <div>
+
+              <p class="details-title">Email</p>
+
+              <p>{{ alertDetails.email }}</p>
+
+            </div>
+
+            <div>
+
+              <p class="details-title">Phone</p>
+
+              <p>{{ alertDetails.phone }}</p>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="col-md-4 details-div">
+
+            <p class="details-title">Rule State</p>
+
+            <p class="details-text" style="font-weight: bold;">
+
+              <span class="ok-text" *ngIf="alertDetails.okState; else okElse"><nb-icon icon="checkmark-circle-2-outline"></nb-icon> OK</span>
+
+              <ng-template #okElse><span class="alarm-text"><nb-icon icon="alert-circle-outline"></nb-icon> ALARM</span></ng-template>
+
+            </p>
+
+            
+
+            <p class="details-title">Alert Rule Condition</p>
+
+            <p class="details-text">
+
+              <span class="pre-text">Whenever </span>
+
+              <span *ngIf="percent || ms || mbps">{{ alertDetails.option }}</span>
+
+              <span *ngIf="percent || ms || mbps"> of</span>
+
+              <span> {{ alertDetails.stats_name }}</span>
+
+            </p>
+
+            <p class="details-text">
+
+              <span *ngIf="percent || ms || mbps || status || line_status" class="pre-text">Is </span>
+
+              <span *ngIf="percent || ms || mbps">{{ alertDetails.operator }}</span>
+
+              <span *ngIf="percent || ms || mbps">{{ alertDetails.threshold }}</span>
+
+              <span *ngIf="status"> Failing</span>
+              <span *ngIf="line_status"> Activated or Data Usage Threshold Reached (90%/95%/100%)</span>
+              <span *ngIf="percent"> Percent</span>
+
+              <span *ngIf="ms"> ms</span>
+              <span *ngIf = "attempts" class="pre-text">Has Failed</span>
+              <span *ngIf="mbps"> Mbps</span>
+
+            </p>
+
+            <p class="details-text">
+
+              <span class="pre-text">For </span>
+
+              <span>{{ alertDetails.consecutive_periods }}</span>
+
+              <span *ngIf="percent || ms || mbps"> Consecutive Periods</span>
+              <span *ngIf = "attempts"> Times</span>
+            </p>
+
+            <p class="details-text">
+
+              <span *ngIf="percent || ms || mbps" class="pre-text">Of </span>
+              <span *ngIf = "attempts"> Within </span>
+
+              <span>{{ alertDetails.period }}</span>
+
+            </p>
+
+            <p class="details-text">
+
+              <span class="pre-text">For </span>
+
+              <span *ngIf="deviceType || systemType || loginType" class="pre-text">{{ alertDetails.device_name }}<br /></span>
+
+              <span *ngIf="ipsecTunnelType">{{ alertDetails.ipsec_tunnels }}</span>
+
+              <span *ngIf="bgpTunnelType">{{ alertDetails.bgp_stats_tunnels }}</span>
+              <span *ngIf="ospfTunnelType">{{ alertDetails.ospf_stats_tunnels }}</span>
+
+              <span *ngIf="tunnelType">{{ alertDetails.mpsec_tunnels }}<br /></span>
+
+              <span *ngIf="interfaceType">{{ alertDetails.interfaces }}</span>
+
+            </p>
+
+          </div>
+
+
+
+          <div class="col-md-4 details-div">
+
+            <div>
+
+              <p class="details-title">Instance Name</p>
+
+              <p>{{ alertDetails.device_name }}</p>
+
+            </div>
+
+            <div>
+
+              <p class="details-title">Instance ID</p>
+
+              <p>{{ alertDetails.device_id }}</p>
+
+            </div>
+
+            <div>
+
+              <p class="details-title">Alert Rule ID</p>
+
+              <p>{{ alertDetails.id }}</p>
+
+            </div>
+
+            <div>
+
+              <p class="details-title">Period</p>
+
+              <p>{{ alertDetails.period }}</p>
+
+            </div>
+
+            <div>
+
+              <p class="details-title">Last Run At</p>
+
+              <p>{{ alertDetails.lastRun }}</p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </nb-card-body>
+
+    </nb-card>
+
+
+
+    <nb-card size="medium">
+
+      <nb-card-header>
+
+        <span>Alert Rule Data</span>
+
+        <nb-select [(ngModel)]="selectedItem4" size="tiny" (selectedChange)="getReportChart(alertDetails, selectedItem4)">
+
+          <nb-option *ngFor="let interval of timeIntervals2" [value]="interval.value">{{ interval.name }}</nb-option>
+
+        </nb-select>
+
+      </nb-card-header>
+
+      <nb-card-body>
+
+        <div echarts [options]="options2" [merge]="reportOption" (chartInit)="onReportChartInit($event)" [loading]="loading3" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+
+      </nb-card-body>
+
+    </nb-card>
+
+  </div>
+
+</div>
+
+
+

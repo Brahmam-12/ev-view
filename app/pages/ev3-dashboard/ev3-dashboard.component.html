@@ -1,0 +1,175 @@
+<div class="row" *ngIf="isLogin()">
+  <div class="col-md-12 col-lg-4 col-xl-3">
+    <div class="row">
+      <div style="padding:5px" class="col-sm-6 col-md-6 col-lg-12">
+          <nb-card style="margin-bottom:0;"> 
+              <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+                  <table>
+                      <tr>
+                        <td>Total Alerts</td>
+                        <td><span style="cursor: pointer;text-align: center;text-decoration: underline;" (click)="navigateToAgentDetails('0', '17', selectedCustomer,selectedDevice)">{{totalAlertCount || '0'}}</span></td>
+                      </tr>
+                      <tr>
+                        <td>Total  Users</td>
+                        <td><span style="cursor: pointer;text-align: center;text-decoration: underline;" (click)="navigateToAgents(selectedCustomer,selectedDevice)">{{activeCount || '0'}}</span></td>
+                      </tr>
+                      <tr>
+                        <td>Total Active Users</td>
+                        <td><span style="cursor: pointer;text-align: center;text-decoration: underline;" (click)="navigateToAgents(selectedCustomer,selectedDevice)">{{totalAlert || '0'}}</span></td>
+                      </tr>
+                      <tr>
+                        <td>Level 12 & Above</td>
+                        <td><span style="cursor: pointer;text-align: center;text-decoration: underline;" (click)="navigateToAgentDetails('12', 'above', selectedCustomer,selectedDevice)">{{ alerts_gt12 || '0'}}</span></td>
+                      </tr>
+                      <tr>
+                        <td>Level 8 to 11</td>
+                        <td><span style="cursor: pointer;text-align: center;text-decoration: underline;" (click)="navigateToAgentDetails('8', '11', selectedCustomer, selectedDevice)">{{ alerts_9to12 || '0'}}</span></td>
+                      </tr>
+                      <tr>
+                        <td>Level 4 to 7</td>
+                        <td><span style="cursor: pointer;text-align: center;text-decoration: underline;" (click)="navigateToAgentDetails('4', '7', selectedCustomer,selectedDevice)">{{ alerts_5to8 || '0'}}</span></td>
+                      </tr>
+                      <tr>
+                        <td>Level 0 to 3</td>
+                        <td><span style="cursor: pointer;text-align: center;text-decoration: underline;" (click)="navigateToAgentDetails('0', '3', selectedCustomer,selectedDevice)">{{ alerts_0to4 || '0' }}</span></td>
+                      </tr>                        
+                    </table>
+              </nb-card-body>
+          </nb-card>
+      </div>
+      <div style="padding:5px" class="col-sm-6 col-md-6 col-lg-12">
+        <nb-card size="large">
+          <nb-card-header style="padding:5px" class = "alertHeader">
+            <span style="font-size: 13px;">Top Critical Alerts</span>
+            <div>
+            <nb-select [(ngModel)]="selectedItem" size="small" (selectedChange)="getAlert(selectedCustomer,selectedDevice,selectedItem)">
+              <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+            </nb-select>
+            </div>
+              <!-- <span><nb-icon style='margin-right:10px' *ngIf="!enabledAlert" icon="volume-mute-outline"></nb-icon>
+                <nb-icon   style='margin-right:10px' *ngIf="enabledAlert"  icon="volume-up-outline" status="info"></nb-icon>
+              <nb-toggle [checked]="enabledAlert" (checkedChange)="toggleAlert($event)" [(ngModel)]="enabledAlert" ></nb-toggle></span> -->
+          </nb-card-header>
+          <!-- <nb-card-body style="padding:8px 8px" [nbSpinner]="loading4" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+            <nb-alert *ngFor="let alert of criticalAlerts" outline="danger">{{alert.time}} - {{alert.data}}</nb-alert>
+            <nb-alert *ngIf="(criticalAlerts?.length == 0)" outline="control">No Alerts</nb-alert>
+          </nb-card-body> -->
+          <nb-card-body style="padding:8px 8px" [nbSpinner]="loading4" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+            <nb-alert *ngFor="let alert of criticalAlerts" [ngClass]="getAlertOutline(alert.alert_level)">
+              {{ alert.time }} - {{ alert.data }}
+            </nb-alert>
+            
+            <nb-alert *ngIf="criticalAlerts?.length == 0" outline="control">No Alerts</nb-alert>
+          </nb-card-body>
+        </nb-card>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:5px" class="col-md-12 col-lg-8 col-xl-9" *ngIf="agentsToggle">
+    <nb-card style="height: 52rem;">
+    <nb-card-header>
+      <div class="col-md-6 col-lg-4 col-xl-5 d-flex flex-column">
+        <!-- <span class="mb-2">Users</span> -->
+        <div class="d-flex flex-wrap gap-3">
+          <div class="d-flex align-items-center">
+            <button nbButton ghost status="danger">
+              <nb-icon icon="square-filled" style="background-color: red;"></nb-icon>
+            </button>
+            <span class="ms-2"><b>Level 12 & above</b></span>
+          </div>
+
+          <div class="d-flex align-items-center">
+            <button nbButton ghost status="success">
+              <nb-icon icon="square-filled" style="background-color: orange;"></nb-icon>
+            </button>
+            <span class="ms-2"><b>8 to 11</b></span>
+          </div>
+
+          <div class="d-flex align-items-center">
+            <button nbButton ghost status="warning">
+              <nb-icon icon="square-filled" style="background-color: #c5aef2;"></nb-icon>
+            </button>
+            <span class="ms-2"><b>4 to 7</b></span>
+          </div>
+
+          <div class="d-flex align-items-center">
+            <button nbButton ghost status="info">
+              <nb-icon icon="square-filled" style="background-color: #00d68f;"></nb-icon>
+            </button>
+            <span class="ms-2"><b>0 to 3</b></span>
+          </div>
+        </div>
+      </div>
+       
+        <div class="col-md-4">
+            <ng-select [items]="devices"  bindLabel="name" bindValue="id" groupBy="zone_name" [clearable]="false" name="inputSelectDevices" [(ngModel)]="selectedDevice" (change)="getData(selectedCustomer,selectedDevice)"
+                       placeholder="Select Device...">
+              <ng-template ng-optgroup-tmp let-item="item" let-item$="item$">{{item.name | uppercase}}</ng-template>
+            </ng-select>
+        </div>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+        <p style="font-weight: bold; text-align: right;">*Total active users based on alerts in the last 10 minutes</p>
+        <div class="row">
+          <div class="col-6 col-sm-4 col-md-3 col-lg-4 col-xl-2" *ngFor="let device of highLevel" style="padding: 0px 5px;">
+            <button nbButton  size="small" fullWidth class="device-btn" style="background-color:#FF0000" (click)="getAgentAlert('12','above',selectedCustomer,device.agent_name,selectedDevice)">{{ device.agent_name }}</button>
+          </div>
+          <div class="col-6 col-sm-4 col-md-3 col-lg-4 col-xl-2" *ngFor="let device of mediumLevel" style="padding: 0px 5px;">
+            <button nbButton size="small" fullWidth  class="device-btn info" style="background-color:#FFA500"  (click)="getAgentAlert('8','11',selectedCustomer,device.agent_name,selectedDevice)">{{ device.agent_name }}</button>
+          </div>
+          <div class="col-6 col-sm-4 col-md-3 col-lg-4 col-xl-2" *ngFor="let device of lowLevel" style="padding: 0px 5px;">
+            <button nbButton size="small" fullWidth  class="device-btn" style="background-color:#c5aef2"  (click)="getAgentAlert('4','7',selectedCustomer,device.agent_name,selectedDevice)">{{ device.agent_name }}</button>
+          </div>
+          <div class="col-6 col-sm-4 col-md-3 col-lg-4 col-xl-2" *ngFor="let device of ignorable" style="padding: 0px 5px;">
+              <button nbButton size="small" fullWidth  class="device-btn" style="background-color:#00D58F" (click)="getAgentAlert('0','3',selectedCustomer,device.agent_name,selectedDevice)">{{ device.agent_name }}</button>
+            </div>
+        </div>
+      </nb-card-body>
+      <!-- <nb-card-footer>
+        <div class="row">
+          <button nbButton ghost status="danger"><nb-icon icon="star"></nb-icon></button><span style="padding-top:10px"><b>- Level 12 & above</b></span>
+          <button nbButton ghost class="orange"><nb-icon icon="star"></nb-icon></button><span style="padding-top:10px"><b>- Level 8 to 11</b></span>
+          <button nbButton ghost status="warning"><nb-icon icon="star"></nb-icon></button><span style="padding-top:10px"><b>- Level 4 to 7</b></span>
+          <button nbButton ghost status="success"><nb-icon icon="star"></nb-icon></button><span style="padding-top:10px"><b>- Level 0 to 3</b></span>
+        </div>
+      </nb-card-footer> -->
+    </nb-card>
+  </div>
+  
+  <div style="padding:5px" class="col-md-12 col-lg-8 col-xl-9" *ngIf="alertsCountToggle">
+    <nb-card style="height: 52rem;">
+      <nb-card-header>
+        <div class="header">
+          <button nbButton status="primary" size="small" class="back-button"
+            (click)="navigateToAgents(selectedCustomer,selectedDevice)">
+            Back
+          </button>
+          <span>Level: {{ from_level }} to {{ to_level }} Users Alerts</span>
+        </div>
+
+        <span *ngIf="isDark" class="note">*Sort it by clicking the header of the column</span>
+        <span *ngIf="!isDark" class="note1">*Sort it by clicking the header of the column</span>
+      </nb-card-header>
+      <nb-card-body class="paddingTop" [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+        <ng2-smart-table [settings]="settings" [source]="source"  (userRowSelect)="onUserRowSelect($event)" (custom)="onCustomAction($event)"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div style="padding:5px" class="col-md-12 col-lg-8 col-xl-9" *ngIf="alertsCountToggle1">
+    <nb-card style="height: 52rem;">
+    <nb-card-header>
+        <span>Agent Based Alert Details</span>
+        <button nbButton status="primary" size="small" class="back-button"
+            (click)="navigateToAgents(selectedCustomer,selectedDevice)">
+            Back
+          </button>
+      </nb-card-header>
+      <nb-card-body class="paddingTop" [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+        <ng2-smart-table [settings]="settings1" [source]="source1"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  

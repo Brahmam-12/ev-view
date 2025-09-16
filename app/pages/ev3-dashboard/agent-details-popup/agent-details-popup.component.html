@@ -1,0 +1,35 @@
+<div class="row"  [ngClass]="{'dark-modal-body': isDark}">
+  <div class="col-md-12">
+    <div class="agent" >
+      <nb-checkbox [status]="'primary'" (change)="toggleChecked('Agent Phone', agentData.siem_agent_phone)"></nb-checkbox>
+      <span class="agent-info">End User Phone: {{agentData.siem_agent_phone}}</span><br>
+    </div>
+    <div class="agent">
+      <nb-checkbox [status]="'primary'" (change)="toggleChecked('Agent Email', agentData.siem_agent_email)"></nb-checkbox>
+      <span class="agent-info">End User Email: {{agentData.siem_agent_email}}</span><br>
+    </div>
+    <div class="agent">
+      <nb-checkbox [status]="'primary'" (change)="toggleChecked('Admin Email', agentData.admin_email)"></nb-checkbox>
+      <span class="agent-info">Admin Email: {{agentData.admin_email}}</span><br>
+    </div>
+    <div class="agent">
+      <nb-checkbox [status]="'primary'" (change)="toggleChecked('Admin Phone', agentData.admin_phone)"></nb-checkbox>
+      <span class="agent-info">Admin Phone: {{agentData.admin_phone}}</span><br>
+    </div>
+  </div>
+  <div class="col-md-12">
+    <div class="modal-footer" [ngClass]="{'dark-modal-footer': isDark}">
+      <button nbButton size="small" type="submit" status="success" (click)="submit()">Send</button>
+      <button nbButton size="small" status="danger" (click)="cancel()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="row">
+  <div class="col-md-12">
+    <div class="modal-footer" [ngClass]="{'dark-modal-footer': isDark}">
+      <button nbButton size="small" type="submit" status="success" (click)="submit()">Send</button>
+      <button nbButton size="small" status="danger" (click)="cancel()">Cancel</button>
+    </div>
+  </div>
+</div> -->

@@ -1,0 +1,54 @@
+@import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+  .mandatory {
+    color: #FF0000;
+  }
+
+  .pre-text {
+    white-space: pre;
+  }
+
+  .wider-select {
+    min-width: 20rem;
+  }
+
+  .align-text-end {
+    text-align: end;
+  }
+
+  .modal-footer {
+    padding-top: 0.75rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    padding-bottom: 0rem;
+  }
+
+  /* dark */
+  .dark-modal-header {
+    background-color: #222b45;
+    border-bottom: 1px solid #151a30;
+    color: #fff;
+  }
+
+  .dark-modal-body {
+    background-color: #222b45;
+    color: #fff;
+  }
+
+  .dark-modal-footer {
+    background-color: #222b45;
+    border-top: 1px solid #151a30;
+    color: #fff;
+  }
+
+  .close-dark {
+    color: #fff;
+  }
+
+  .alert {
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 0rem;
+    font-size: 0.8rem;
+  }
+}

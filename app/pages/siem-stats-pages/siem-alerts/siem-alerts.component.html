@@ -1,0 +1,198 @@
+<!-- <router-outlet></router-outlet> -->
+<div class="row">
+  <div class="col-md-12">
+    <nb-card>
+      <nb-card-header>
+        <span>Security Alert Statistics</span>
+        <div class="d-flex justify-content-around align-items-center">
+          <ng-select class="custom" style="width:300px" [items]="devices" bindLabel="name" bindValue="id"
+          groupBy="zone_name" [clearable]="false" name="inputSelectDevices" [(ngModel)]="selectedDevice"
+          (change)="onDeviceChange(selectedCustomer,selectedDevice)" placeholder="Select Device...">
+          <ng-template ng-optgroup-tmp let-item="item" let-item$="item$">{{item.name | uppercase}}</ng-template>
+        </ng-select>
+        <nb-select style="width:300px" [(ngModel)]="selectedItem" size="small" (selectedChange)="updateSelectedTime(selectedItem)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+        </div>
+
+
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem=='custom'?true:false">
+        <span class="align-items:pull-right">
+          <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="siemDateTimePickerFrom"
+            [(ngModel)]="siem_start_time">
+          <nb-date-timepicker #siemDateTimePickerFrom singleColumn [step]="10"></nb-date-timepicker>
+          &nbsp;
+          <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="siemDateTimePickerTo"
+            [(ngModel)]="siem_end_time">
+          <nb-date-timepicker #siemDateTimePickerTo singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+          <button class="view-btn" nbButton size="tiny" status="primary" (click)="siemCustomData()">View</button>
+        </span>
+      </nb-card-header>
+    </nb-card>
+  </div>
+  <div class="col-md-12 col-lg-4 col-xl-12">
+    <div class="row">
+      <div class="col-lg-3 col-xl-2">
+        <nb-card style="height: 6.65625rem;">
+          <nb-card-header>
+            <span>Total Alerts</span>
+            <!-- <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close"
+              (click)="getAlertDetails()"><span aria-hidden="true">&Xi;</span></button> -->
+          </nb-card-header>
+          <nb-card-body style="font-size: large;font-weight: bold; text-align: center"
+            class="d-flex justify-content-center align-items-center text-center">
+            {{alerts_total}}
+          </nb-card-body>
+        </nb-card>
+      </div>
+      <div class="col-lg-3 col-xl-4">
+        <nb-card style="height: 6.65625rem;">
+          <nb-card-header>
+            <span>Alerts By Level </span>
+          </nb-card-header>
+          <nb-card-body style="font-size: medium;font-weight: bold; text-align: center">
+            <div class='row'>
+              <div class="col-lg-3" style="display: flex;flex-direction: column;gap: 5px;">
+                <span>12 to 15</span>
+                <span style="color:#db1e1e;"> {{alerts_gt12}}</span>
+              </div>
+              <div class="col-lg-3" style="display: flex;flex-direction: column;gap: 5px;">
+                <span> 8 to 11</span>
+                <span style="color:#b92a2a;"> {{alerts_9to12}}</span>
+              </div>
+              <div class="col-lg-3" style="display: flex;flex-direction: column;gap: 5px;">
+                <span>4 to 7</span>
+                <span style="color:#d6560c;">{{alerts_5to8}}</span>
+              </div>
+              <div class="col-lg-3" style="display: flex;flex-direction: column;gap: 5px;">
+                <span>0 to 3</span>
+                <span style="color:#af7710;">{{alerts_0to4}}</span>
+              </div>
+            </div>
+          </nb-card-body>
+        </nb-card>
+      </div>
+
+      <div class="col-lg-3 col-xl-3">
+        <nb-card style="height: 6.65625rem;">
+          <nb-card-header>
+            <span>Authentication</span>
+            <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" (click)="getAlertAuth()"><span
+                aria-hidden="true">&Xi;</span></button>
+          </nb-card-header>
+          <nb-card-body
+            style="font-size: medium; font-weight: bold; display: flex; justify-content: space-around; align-items: center;">
+            <span>Success : <span style="color:#0aa86c;">{{alerts_authsuccess}} </span></span>
+            <span>Failures : <span style="color:#e09867;"> {{alerts_authfailure}} </span></span>
+          </nb-card-body>
+        </nb-card>
+      </div>
+
+      <div class="col-lg-3 col-xl-3">
+        <nb-card style="height: 6.65625rem;">
+          <nb-card-header>
+            <span>Users</span>
+            <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close"
+              (click)="getAgentStateDetails()"><span aria-hidden="true">&Xi;</span></button>
+          </nb-card-header>
+          <nb-card-body style="font-size: medium; font-weight: bold; display: flex; justify-content: space-around; align-items: center;">
+             <span>Active :<span style="color:#0aa86c;"> {{this.activeCount}} </span></span>
+            <span>Disconnected : <span style="color:#e09867;"> {{this.disconnectedCount}} </span></span>
+          </nb-card-body>
+        </nb-card>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6 col-xl-3 zoom1">
+    <nb-card size="small" style="height: 14.65625rem;">
+      <nb-card-header>
+        <span>Alerts By Date</span>
+      </nb-card-header>
+      <nb-card-body class="chart">
+        <div id="AlertCountChart" echarts [options]="options" [merge]="alertNumbers"
+          (chartInit)="onAppUsageChartInit($event)" (chartClick)="getAlertReportTable($event)" [loading]="loading"
+          [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-xl-6 col-xl-3 zoom">
+    <nb-card size="small " style="height: 14.65625rem;">
+      <nb-card-header>
+        <span>Alerts By Level</span>
+      </nb-card-header>
+      <nb-card-body class="chart ">
+        <div id="AlertEvolChart" echarts [options]="options1" [merge]="alertEvolNumbers"
+          (chartInit)="onAlertEvolChartInit($event)" [loading]="loading1" [loadingOpts]="loadingOpts" class="echart"
+          style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-xl-6 col-xl-3 zoom1">
+    <nb-card size="small " style="height: 14.65625rem;">
+      <nb-card-header>
+        <span>Top Mitre Tactics</span>
+      </nb-card-header>
+      <nb-card-body style="padding: 0px;">
+        <div id="AlertTopMitreChart" echarts [options]="options4" [merge]="topMitreOption"
+          (chartClick)="onPieSliceSelect2($event)" (chartInit)=" onTopMitreChartInit($event)" [loading]="loading3"
+          [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+      <span style="font-size: small;">Model for cyber adversary behavior, reflecting the various phases of an
+        adversary's attack lifecycle and the platforms they are known to target</span>
+    </nb-card>
+  </div>
+  <div class="col-xl-6 col-xl-3 zoom">
+    <nb-card size="small " style="height: 14.65625rem;">
+      <nb-card-header>
+        <span>Top Users</span>
+      </nb-card-header>
+      <nb-card-body style="padding: 0px;">
+        <div id="AlertTopAgentChart" echarts [options]="options4" [merge]="topAgentOption"
+          (chartClick)="onPieSliceSelect1($event)" (chartInit)="onTopAgentChartInit($event)" [loading]="loading2"
+          [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-xl-12 col-xl-6 zoom2">
+    <nb-card size="large" style="height: 14.65625rem;">
+      <nb-card-header>
+        <span>Alerts By Top Users</span>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="AlertByAgent" echarts [options]="options3" [merge]="alertTopEvolNumbers"
+          (chartInit)="onAlertTopEvolChartInit($event)" [loading]="loading4" [loadingOpts]="loadingOpts" class="echart"
+          style="height: 100%;width: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-md-6">
+    <nb-card class="table-container">
+      <nb-card-header>
+        <span>Alert Details</span>
+        <nb-select [(ngModel)]="selectedRows" size="small" (selectedChange)="getAlertDetailsData()">
+          <nb-option *ngFor="let row of rows" [value]="row.value">{{ row.name }}</nb-option>
+        </nb-select>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium"
+        class="smart-table-card-body">
+        <ng2-smart-table [settings]="settings" [source]="source"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-md-6">
+    <nb-card class="table-container">
+      <nb-card-header>
+        <span>Vulnerabilities</span>
+        <nb-select [(ngModel)]="selectedAgent" size="small" (selectedChange)="getAgentvulnerabilities()">
+          <nb-option *ngFor="let row of agentStateTable" [value]="row.id">{{ row.agent_name }}</nb-option>
+        </nb-select>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium"
+        class="smart-table-card-body">
+        <ng2-smart-table [settings]="vulner_header" [source]="source_vulnerability"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

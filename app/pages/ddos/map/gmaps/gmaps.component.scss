@@ -1,0 +1,103 @@
+@import '../../../../@theme/styles/themes';
+
+@include nb-install-component() {
+
+  /*nb-layout-column {    
+    padding: 0rem 0rem 0rem 0rem;
+    padding-bottom: 0rem;
+  }
+*/
+  nb-card-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 0px;   
+
+    nb-select {
+      flex-basis: 30%;
+      min-width: 125px;
+    }
+
+    ng-select {
+      font-size: 0.75rem;
+      flex-basis: 30%;
+    }
+
+
+    input {
+      min-width: 225px;
+    }
+
+    button {
+      padding: 0.25rem 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    .table-card-body {
+      padding: 0px 10px;
+    }
+  
+  }
+
+  ::ng-deep agm-map {
+    width: 100%;
+    color: black;
+    //height: 800px;
+    //height: 100%;
+    //position: absolute;
+  }
+
+  .icon-up {
+    color: #00d68f;
+    font-size: 1.25rem;
+  }
+
+  .icon-down {
+    color: #ff3d71;
+    font-size: 1.25rem;
+  }
+
+  table {
+    font-size: 0.6rem;
+    padding: 0px;
+    margin: 0px;
+    box-shadow: none;
+  }
+
+  
+  .dark-table {
+    color: #000000;
+    background-color: #ffffff;
+    padding: 0px;
+    margin: 0px;
+    box-shadow: none;
+  }
+
+  .dashboard {
+    height: 28.875rem;
+    margin-bottom: 1.875rem;
+  }
+
+  .map {
+    height: 900px;
+  }
+
+  :host nb-layout-column {
+    padding: 0;
+  }
+
+  #hit_count_id {    
+    font-size: 30px;
+  }
+
+  #doubledotdiv {
+    color:black;
+    width: 100%;
+    text-align: center;
+    padding: 2px;
+    margin: 0px;  
+  }
+  
+  a { text-decoration: none; }
+
+}

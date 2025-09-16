@@ -1,0 +1,16 @@
+<div class="row">
+  <div class="col-xl-12">
+    <nb-card>
+      <nb-card-header>
+        <span>Reports Configuration</span>
+      </nb-card-header>
+      <nb-card-body class="table-card-body" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+        <ng2-smart-table [nbSpinner]="loading" [settings]="settings" [source]="source" (edit)="downloadReport($event.data)" (delete)="emailReport()"></ng2-smart-table>
+        <label class="label">Recipient Emails (Comma Delimited): </label>
+        <input nbInput fullWidth type="email" [nbSpinner]="loadingEmail" id="reportsEmail" name="reportsEmail" placeholder="Email Addresses"
+               [(ngModel)]="emailsList" multiple (keyup.enter)="saveEmail()" (blur)="saveEmail()">
+      </nb-card-body>
+    </nb-card>
+    <span >*The monthly report will be sent on the scheduled day contains previous month data.</span>
+  </div>
+</div>

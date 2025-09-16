@@ -1,0 +1,27 @@
+.menu-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .menu-table td {
+    padding: 5px;
+    border: 1px solid #3a3f51;
+    color: white;
+  }
+  
+  .menu-table a {
+    color: #4da6ff;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  
+  .menu-table a:hover {
+    text-decoration: underline;
+  }
+  .disabled-link {
+    pointer-events: none;
+    color: gray !important;
+    cursor: not-allowed;
+    text-decoration: none !important;
+  }
+  

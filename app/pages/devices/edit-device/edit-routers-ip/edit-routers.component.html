@@ -1,0 +1,152 @@
+<div class="modal-header" [ngClass]="{ 'dark-modal-header': isDark }">
+  <span class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }">Edit Router  </span>
+  <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" (click)="cancel()">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+<form class="modal-body" [ngClass]="{ 'dark-modal-body': isDark }" [nbSpinner]="loading" nbSpinnerStatus="primary"
+nbSpinnerSize="medium">
+<div class="row">
+  <div class="col-sm-4">
+    <div class="form-group-1">
+      <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputispname">ISP
+        Name<span class="mandatory">*</span></label>
+    </div>
+   
+    <div class="form-group">
+      <nb-select size="small" [(ngModel)]="EditrouterInfo.isp_name" name="inputoptions" class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }">
+        <nb-option *ngFor="let option of options" [value]="option.name">{{ option.name }}</nb-option>
+      </nb-select>
+    </div>
+    
+  </div>
+  <div class="col-sm-4">
+    <div class="form-group">
+      <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputispphone">ISP Phone</label>
+      <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="EditrouterInfo.isp_phone" id="inputispphone"
+        name="inputispphone">
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="form-group">
+      <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputisemail">ISP Email</label>
+      <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="EditrouterInfo.isp_email" id="inputisemail"
+        name="inputisemail">
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="form-group">
+      <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputCircuitid">Circuit ID</label>
+      <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="EditrouterInfo.circuit_id" id="inputCircuitid"
+        name="inputCircuitid">
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="form-group">
+      <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputBandwidth">Bandwidth (Mbps)</label>
+      <input nbInput fullWidth fieldSize="medium" type="number" [(ngModel)]="EditrouterInfo.bandwidth" id="inputBandwidth"
+        name="inputBandwidth">
+    </div>
+  </div>
+  <!-- <div class="col-sm-4">
+    <div class="form-group">
+      <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputRouterIp"> Router IPs<span class="mandatory">*</span></label>
+      <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="EditrouterInfo.router_ip" id="inputRouterIp"
+        name="inputRouterIp">
+        <div *ngIf="(!EditrouterInfo.router_ip && submitted)" class="alert alert-danger">Router Ips is required</div>
+    </div>
+  </div> -->
+  <div class="col-sm-4">
+    <div class="form-group">
+      <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputRouterIp"> Router
+        IPs</label>
+          <div class="styled-div">{{ EditrouterInfo.router_ip }}</div>
+      <!-- <div *ngIf="(!Router_data.router_ip && submitted)" class="alert alert-danger">Router Ips is required</div> -->
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="form-group">
+      <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputWanIp"> WAN IPs (Comma separated)</label>
+      <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="EditrouterInfo.wan_ip" id="inputWanIp"
+        name="inputWanIp">
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div>
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputContactInfo">Contact Info</label>
+        <textarea nbInput fullWidth fieldSize="small" type="text" [(ngModel)]="EditrouterInfo.contact_info" id="inputContactInfo"
+          name="inputContactInfo"></textarea>
+      </div>
+    </div>   
+  </div> 
+  <div class="col-sm-4">
+    <div>
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputuserphone">User Phone </label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="EditrouterInfo.user_phone" id="inputuserphone"
+          name="inputuserphone">
+      </div>
+    </div>   
+  </div> 
+  <div class="col-sm-4">
+    <div>
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputuseremail">User Email</label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="EditrouterInfo.user_email" id="inputuseremail"
+          name="inputuseremail">
+      </div>
+    </div>   
+  </div> 
+  <div class="col-sm-4">
+    <div>
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputuserconpers">User Contact Person  </label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="EditrouterInfo.user_contact_person" id="inputuserconpers"
+          name="inputuserconpers">
+      </div>
+    </div>   
+  </div> 
+  <div class="col-sm-4">
+    <div>
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputsendalert">Send Alert </label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="EditrouterInfo.send_email" id="inputsendalert"
+          name="inputsendalert">
+      </div>
+    </div>   
+  </div> 
+  <div class="col-sm-4">
+    <div>
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="customer_partner">Customer Partner </label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="EditrouterInfo.customer_partner" id="customer_partner"
+          name="customer_partner">
+      </div>
+    </div>   
+  </div> 
+  <div class="col-sm-4">
+    <div>
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="inputispcustname">ISP Customer Name </label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="EditrouterInfo.isp_cust_name" id="inputispcustname"
+          name="inputispcustname">
+      </div>
+    </div>   
+  </div> 
+  <div class="col-sm-4">
+    <div>
+      <div class="form-group">
+        <label class="label device-name-label" [ngClass]="{ 'dark-modal-body': isDark }" for="isp_contact_person">ISP Contact Person  </label>
+        <input nbInput fullWidth fieldSize="medium" type="text" [(ngModel)]="EditrouterInfo.isp_contact_person" id="isp_contact_person"
+          name="isp_contact_person">
+      </div>
+    </div>   
+  </div>
+</div>
+
+<div class="modal-footer" [ngClass]="{ 'dark-modal-footer': isDark }">
+  <button nbButton size="small" type="submit" status="success" (click)="submit()">Submit</button>
+  <button nbButton size="small" status="danger" (click)="cancel()">Cancel</button>
+</div>
+</form>

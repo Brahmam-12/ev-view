@@ -1,0 +1,49 @@
+<div class="modal-header" [ngClass]="{'dark-modal-header': isDark}">
+    <span>Edit SMS Configuration</span>
+    <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" (click)="cancel()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<div [ngClass]="{'dark-modal-header': isDark}" [nbSpinner]="loading" nbSpinnerStatus="success" nbSpinnerSize="large">
+    <form #dataForm="ngForm" class="modal-body">
+        <div class="row">
+
+
+            <div class="form-group col-md-12">
+                <label class="label">Account Sid<span class="mandatory">*</span></label>
+                <input type="text" [(ngModel)]="data.accountSid" nbInput fullWidth name="inputaccountsid"
+                    id="inputaccountsid" fieldSize="medium" placeholder="Account Sid" required host #hostAddr="ngModel"
+                    ngbAutofocus />
+                <div class="alert alert-danger" *ngIf="hostAddr.errors && submitClicked && !validForm">
+                    <div *ngIf="hostAddr.errors.required">Account Sid is required</div>
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <label class="label">Auth Token<span class="mandatory">*</span></label>
+                <input type="text" [(ngModel)]="data.tokenid" nbInput fullWidth name="inputport" id="inputport"
+                    fieldSize="medium" placeholder="Auth Token" required port #portAddr="ngModel" />
+                <div class="alert alert-danger" *ngIf="portAddr.errors && submitClicked && !validForm">
+                    <div *ngIf="portAddr.errors.required">Auth Token is required</div>
+                </div>
+            </div>
+
+            <div class="form-group col-md-12">
+                <label class="label">Phone Number<span class="mandatory">*</span></label>
+                <input type="text" [(ngModel)]="data.from_phone" nbInput fullWidth name="inputphone" id="inputphone"
+                    fieldSize="medium" placeholder="Phone Number" required from_phone #emailAddr="ngModel" />
+                <div class="alert alert-danger" *ngIf="emailAddr.errors && submitClicked && !validForm">
+                    <div *ngIf="emailAddr.errors.required">Phone Number is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class=" form-group col-md-12">
+                <div class="modal-footer" [ngClass]="{'dark-modal-footer': isDark}">
+                    <button nbButton size="small" type="submit" status="success"
+                        (click)="submit(dataForm)">Submit</button>
+                    <button nbButton size="small" status="danger" (click)="cancel()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

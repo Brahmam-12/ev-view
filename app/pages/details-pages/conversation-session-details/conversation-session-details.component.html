@@ -1,0 +1,26 @@
+<div class="row">
+    <div class="col-md-12 spacing">
+      <button nbButton size="small" routerLink="/pages/statistics/application">Application</button>
+      <span style="font-weight: 700;"> / </span>
+      <button nbButton size="small" routerLink="/pages/details-pages/top-conversations" [queryParams]="{timePeriod:selectedItem,fromDateTime:conversations_start_time,toDateTime:conversations_end_time}">Top Conversations</button>
+      <span style="font-weight: 700;"> / </span>
+      <button *ngIf="this.src_ip==''" style="color:blue" nbButton size="small">No Data</button>
+      <button *ngIf="this.src_ip" style="color:blue" nbButton size="small">{{this.ads_user}}</button>
+    </div>
+    <div class="col-md-12">
+        <nb-card>
+          <nb-card-header>
+            <span>Conversation Details - {{this.ads_user}} </span>
+            <div class="print-csv-pdf">
+              <!-- <input size="tiny" class="search" nbInput type="text" [(ngModel)]="inbound" placeholder="Search"/>  -->
+              <nb-icon class="pull-right" (click)="printTable(rowData,selectedItem,rowData,conversations_start_time,conversations_end_time)"icon="printer-outline" size="small"></nb-icon>
+              <img class="pdf-img" (click)="pdfTable(rowData,selectedItem,rowData,conversations_start_time,conversations_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+              <img class="csv-img" (click)="cvsDownload(rowData)"  [src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+            </div>
+          </nb-card-header>
+          <nb-card-body [nbSpinner]="loading4" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="smart-table-card-body">
+            <ng2-smart-table [settings]="settings" [source]="source1"></ng2-smart-table>
+          </nb-card-body>
+        </nb-card>
+      </div>
+  </div>

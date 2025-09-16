@@ -1,0 +1,45 @@
+<!-- <div class="col-lg-6"> 
+    <nb-card>
+        <nb-card-header>Email</nb-card-header>
+        <nb-card-body>
+            <div class="container">
+                <div class="cont">
+                    <label for="">Host </label>&nbsp;
+                    <input nbInput type="text">
+                </div>
+                <div class="cont">
+                    <label for="">Port </label>&nbsp;&nbsp;
+                    <input nbInput type="number">
+                </div>
+                <div class="cont">
+                    <label for="">User Email </label>&nbsp;
+                    <input nbInput type="text">
+                </div>
+                <div class="cont">
+                    <label for="">Password</label>&nbsp;
+                    <input nbInput type="password">
+                </div>
+                <div >
+                    <input  type="checkbox" id="html" name="fav_language" value="True">
+                    <label for="html">Secure</label><br>
+                </div>
+                <div>
+                    <input nbInput type="submit">
+                </div>
+            </div>    
+        </nb-card-body>
+    </nb-card>
+</div> -->
+
+<div class="row">
+    <div class="col-sm-6 col-sm-6">
+      <nb-card>
+        <nb-card-header>
+          <span>Email Config</span>
+        </nb-card-header>
+        <nb-card-body class="table-card-body" [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+          <ng2-smart-table [settings]="settings" [source]="source"(create)="openAddEmail()"(edit)="openEditEmail($event.data)" (delete)="openDeleteEmail($event.data)"></ng2-smart-table>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>

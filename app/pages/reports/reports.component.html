@@ -1,0 +1,59 @@
+<div class="row">
+  <div class="col-xl-12">
+    <nb-card>
+      <nb-card-header>
+        <span>Charts</span>
+      </nb-card-header>
+      <nb-card-body>
+        <div class="row">
+          <div class="col-sm-6 col-xl-4">
+            <label class="label" for="selChartDevices">Devices</label>
+            <ng-select [items]="devices | async" groupBy="zone_name" bindLabel="device_name" bindValue="device_id" name="selChartDevice" [(ngModel)]="selectedChartDevice"
+                       placeholder="Select Device..." (change)="updateSelectedChartDevice(selectedChartDevice)">
+              <ng-template ng-optgroup-tmp let-item="item" let-item$="item$">{{item.zone_name | uppercase}}</ng-template>
+            </ng-select>
+          </div>
+          <div class="col-sm-6 col-xl-2">
+            <label class="label" for="chartTimeInterval">Time</label>
+            <ng-select [items]="timeIntervals" bindLabel="name" bindValue="value" name="chartTimeInterval" [clearable]="false"
+                       [(ngModel)]="selectedChartInterval" (change)="updateSelectedChartInterval(selectedChartInterval)">
+            </ng-select>
+          </div>
+          <div class="col-sm-6 col-xl-2">
+            <label class="label" for="chartPeriod">Resolution</label>
+            <input nbInput fullWidth bindLabel="name" bindValue="value" name="chartPeriod" 
+                       [(ngModel)]="selectedChartPeriod"  [disabled]="true" />
+            
+          </div>
+          <div class="col-sm-6 col-xl-2">
+            <label class="label" for="chartOption">Option</label>
+            <ng-select [items]="options" bindLabel="name" bindValue="value" name="chartOption" [clearable]="false"
+                       [(ngModel)]="selectedChartOption" (change)="updateSelectedChartOption(selectedChartOption)">
+            </ng-select>
+          </div>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-xl-12">
+    <wan-data-rate-report-chart></wan-data-rate-report-chart>
+  </div>
+  <div class="col-xl-12">
+    <bwutil-report-chart></bwutil-report-chart>
+  </div>
+  <div class="col-xl-12">
+    <interface-usage-report-chart></interface-usage-report-chart>
+  </div>
+  <div class="col-xl-6">
+    <jitter-report-chart></jitter-report-chart>
+  </div>
+  <div class="col-xl-6">
+    <packet-loss-report-chart></packet-loss-report-chart>
+  </div>
+  <div class="col-xl-6">
+    <latency-report-chart></latency-report-chart>
+  </div>
+  <div class="col-xl-6">
+    <cpu-mem-report-chart></cpu-mem-report-chart>
+  </div>
+</div>

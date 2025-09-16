@@ -1,0 +1,88 @@
+@import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+  .mandatory {
+    color: #FF0000;
+  }
+
+  .pre-text {
+    white-space: pre;
+  }
+
+  .wider-select {
+    min-width: 20rem;
+  }
+
+  .align-text-end {
+    text-align: end;
+  }
+
+  .modal-footer {
+    padding: 1rem; /* Increased padding for better spacing */
+  }
+
+  .modal-body {
+    padding: 1rem; /* Add padding to the modal body */
+  }
+
+  .form-group {
+    margin-bottom: 1rem; /* Add bottom margin to form groups */
+  }
+
+  /* dark */
+  .dark-modal-header {
+    background-color: #222b45;
+    border-bottom: 1px solid #151a30;
+    color: #fff;
+  }
+
+  .dark-modal-body {
+    background-color: #222b45;
+    color: #fff;
+  }
+
+  .dark-modal-footer {
+    background-color: #222b45;
+    border-top: 1px solid #151a30;
+    color: #fff;
+  }
+
+  .close-dark {
+    color: #fff;
+  }
+
+  .select-button-dark {
+    background-color: #1a2138;
+    border-color: #151a30;
+    color: #fff;
+    border-width: 1px;
+    padding: 0.4375rem 2.2rem 0.4375rem 1.125rem !important;
+  }
+
+  .alert {
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 0;
+    font-size: 0.8rem;
+  }
+  
+  /* Add margin and padding to input fields */
+  input[nbInput] {
+    margin-bottom: 0.5rem; /* Add margin to input fields */
+    padding: 0.5rem; /* Add padding for better touch targets */
+  }
+  
+  /* Add padding to checkbox */
+  nb-checkbox {
+    margin-bottom: 1rem; /* Add margin below checkbox */
+  }
+  
+  /* Add spacing to select elements */
+  nb-select {
+    margin-bottom: 1rem; /* Add margin below select elements */
+  }
+  
+  /* Add margin to the header */
+  .modal-header {
+    padding: 1rem; /* Add padding to the header */
+  }
+}

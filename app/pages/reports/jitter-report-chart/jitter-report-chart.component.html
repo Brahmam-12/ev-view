@@ -1,0 +1,9 @@
+<nb-card size="medium">
+  <nb-card-header>
+    <span>Jitter</span>
+    <!-- <button nbButton size="small" status="primary" (click)="getData()">Fetch Data</button> -->
+  </nb-card-header>
+  <nb-card-body>
+    <div echarts [options]="options" [merge]="mergeOption" (chartInit)="onChartInit($event)" [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+  </nb-card-body>
+</nb-card>

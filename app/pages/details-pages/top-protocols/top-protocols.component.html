@@ -1,0 +1,139 @@
+<div class="row">
+  <div class="col-md-12 spacing">
+    <button class="font" nbButton size="small" routerLink="/pages/statistics/application">Application</button>
+    <span style="font-weight: 700;"> / </span>
+    <button class="font" nbButton size="small" style="color:blue" disabled
+      routerLink="/pages/details-pages/top-protocols">Top Protocols</button>
+  </div>
+  <div class="col-md-12">
+    <nb-card>
+      <nb-card-header>
+        <span style="font-size:20px">Top Protocols</span>
+        <div>
+          <a class="header-link" routerLink="/pages/details-pages/top-conversations"
+          [queryParams]="{timePeriod:selectedItem,value:'protocol',fromDateTime:protocols_start_time,toDateTime:protocols_end_time}">Top-Conversations</a>&nbsp; &nbsp; &nbsp; 
+        <nb-select [(ngModel)]="selectedItem" size="small" (selectedChange)="getData(selectedItem)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+        </div>    
+      </nb-card-header>
+            <nb-card-header  *ngIf="selectedItem=='custom'?true:false">  
+              <span class="align-items:pull-right">                        
+        <input   size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="protocolsDateTimePickerFrom" [(ngModel)]="protocols_start_time">
+        <nb-date-timepicker #protocolsDateTimePickerFrom  singleColumn  [step]="10" ></nb-date-timepicker> &nbsp;        
+        <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="protocolsDateTimePickerTo" [(ngModel)]="protocols_end_time">
+        <nb-date-timepicker #protocolsDateTimePickerTo singleColumn  [step]="10" ></nb-date-timepicker> &nbsp;
+        <button class="view-btn" nbButton size="tiny" status="primary" (click)="customizeProtocols()">View</button>                         
+        </span>
+      </nb-card-header>
+    </nb-card>
+  </div>
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Top Inbound Protocols</span>
+        <div class="pdf-chart">
+          <nb-icon class="pull-right" (click)="printChart('top-protocols-inbound',selectedItem,'Top Protocols Inbound',protocols_start_time,protocols_end_time)"
+            icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('top-protocols-inbound',selectedItem,'Top Protocols Inbound',protocols_start_time,protocols_end_time)"
+          [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"  alt="">
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="top-protocols-inbound" echarts [options]="options" [merge]="inboundHostsOption"
+          (chartInit)="onInboundHostsChartInit($event)" [loading]="loading" [loadingOpts]="loadingOpts" class="echart"
+          style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>Top Outbound Protocols</span>
+        <div class="pdf-chart">
+          <nb-icon class="pull-right"
+            (click)="printChart('top-protocols-outbound',selectedItem,'Top Protocols Outbound',protocols_start_time,protocols_end_time)" icon="printer-outline"
+            size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('top-protocols-outbound',selectedItem,'Top Protocols Outbound',protocols_start_time,protocols_end_time)"
+          [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="top-protocols-outbound" echarts [options]="options" [merge]="outboundHostsOption"
+          (chartInit)="onOutboundHostsChartInit($event)" [loading]="loading1" [loadingOpts]="loadingOpts" class="echart"
+          style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-lg-12 col-xl-12">
+    <nb-card>
+      <nb-card-header>
+        <span>Top Inbound Protocols</span>
+        <div class="print-csv-pdf">
+          <!-- <input size="tiny" class="search" nbInput type="text" [(ngModel)]="inbound" placeholder="Search"/>  -->
+          <nb-icon class="pull-right" (click)="printTable('Top-Inbound-Protocols',selectedItem,'Top Inbound Protocols',protocols_start_time,protocols_end_time)"icon="printer-outline" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfTable('Top-Inbound-Protocols',selectedItem,'Top Inbound Protocols',protocols_start_time,protocols_end_time)"[src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+          <img class="csv-img" (click)="cvsDownload('Top-Inbound-Protocols')"  [src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'"  >
+        </div>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading2" nbSpinnerStatus="primary" nbSpinnerSize="small" class="table-card-body">
+        <!-- <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+          <thead>
+            <tr>
+              <th scope="col">Protocol</th>
+              <th scope="col">Usage</th>
+              <th scope="col">Packets</th>
+              <th scope="col">Flows</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let inboundtable of inboundTable | customerFilter:inbound">
+              <td><a routerLink="/pages/details-pages/top-protocols-details"
+                  [queryParams]="{protocol:inboundtable.protocol,timePeriod:selectedItem}">{{inboundtable.protocol}}</a></td>
+              <td>{{inboundtable.usage}}</td>
+              <td>{{inboundtable.packets}}</td>
+              <td>{{inboundtable.flows}}</td>
+            </tr>
+          </tbody>
+        </table> -->
+        <ng2-smart-table [settings]="settings" [source]="source"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-12">
+    <nb-card>
+      <nb-card-header>
+        <span>Top Outbound Protocols</span>
+        <div class="print-csv-pdf">
+          <!-- <input size="tiny" class="search" nbInput type="text" [(ngModel)]="outbound" placeholder="Search"/>  -->
+          <nb-icon class="pull-right" (click)="printTable('Top-Outbound-Protocols',selectedItem,'Top Outbound Protocols',protocols_start_time,protocols_end_time)"icon="printer-outline" size="small"></nb-icon>
+              <img class="pdf-img" (click)="pdfTable('Top-Outbound-Protocols',selectedItem,'Top Outbound Protocols',protocols_start_time,protocols_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+              <img class="csv-img" (click)="cvsDownload('Top-Outbound-Protocols')"  [src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'"  >
+            </div>
+      </nb-card-header>
+      <nb-card-body [nbSpinner]="loading3" nbSpinnerStatus="primary" nbSpinnerSize="small" class="table-card-body">
+        <!-- <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+          <thead>
+            <tr>
+              <th scope="col">Protocol</th>
+              <th scope="col">Usage</th>
+              <th scope="col">Packets</th>
+              <th scope="col">Flows</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let outboundtable of outboundTable | customerFilter:outbound">
+              <td><a routerLink="/pages/details-pages/top-protocols-details"
+                  [queryParams]="{protocol:outboundtable.protocol,timePeriod:selectedItem}">{{outboundtable.protocol}}</a></td>
+              <td>{{outboundtable.usage}}</td>
+              <td>{{outboundtable.packets}}</td>
+              <td>{{outboundtable.flows}}</td>
+            </tr>
+          </tbody>
+        </table> -->
+        <ng2-smart-table [settings]="settings1" [source]="source1"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

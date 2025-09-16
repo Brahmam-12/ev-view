@@ -1,0 +1,615 @@
+<!-- <nb-card>
+    <nb-card-header>Pages</nb-card-header>
+    <nb-card-body>
+        <table class="menu-table" style="width: 100%;">
+            <thead>
+              <tr>
+                <th style="text-align: center;"><strong>Monitoring</strong></th>
+                <th style="text-align: center;"><strong>Configuration</strong></th>
+                <th style="text-align: center;"><strong>Reports</strong></th>
+              </tr>
+            </thead>
+        <tbody>
+          <tr>
+            <td><a [routerLink]="'/pages/analytics'">Analytics</a></td>
+            <td><a [routerLink]="'/pages/agent-based-alert-config'">Agent-based SIEM Alerts</a></td>
+            <td><a [routerLink]="'/pages/alert-history'">Alert History</a></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/ev3-dashboard'">Security Monitoring</a></td>
+            <td><a [routerLink]="'/pages/alerts'">Alerts</a></td>
+            <td><a [routerLink]="'/pages/alert-reports'">Alert Notification Report</a></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/device-status-dashboard'">Device Info</a></td>
+            <td><a [routerLink]="'/pages/Compliance-Config'">Compliance Configuration</a></td>
+            <td><a [routerLink]="'/pages/authlog'">Authlog</a></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/monitoring'">Device Live Monitoring</a></td>
+            <td><a [routerLink]="'/pages/customers'">Customers</a></td>
+            <td><a [routerLink]="'/pages/device-status'">Device Status</a></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/noc-page'">NOC</a></td>
+            <td><a [routerLink]="'/pages/customers'">Devices</a></td>
+            <td><a [routerLink]="'/pages/dns-filter'">DNS Filtering</a></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/reports'">Charts</a></td>
+            <td><a [routerLink]="'/pages/siem-agent-alerts-config'">Group-based SIEM Alerts</a></td>
+            <td><a [routerLink]="'/pages/ids'">IDS</a></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/siem-stats-pages/Dashboard'">Security Dashboard</a></td>
+            <td><a [routerLink]="'/pages/siem-user-config'">SIEM User Configuration</a></td>
+            <td><a [routerLink]="'/pages/instance-report'">Instance Report</a></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/user-web-usage'">User-Web Usage Monitoring</a></td>
+            <td><a [routerLink]="'/pages/user-block-config'">User Block Configuration</a></td>
+            <td><a [routerLink]="'/pages/license-info'">License Info</a></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/users'">Admin Users</a></td>
+            <td></td>
+            <td><a [routerLink]="'/pages/line-failover'">Line Failover</a></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/agent-details'">Agent Info</a></td>
+            <td></td>
+            <td><a [routerLink]="'/pages/login-stats'">Login Stats</a></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td><a [routerLink]="'/pages/security-analysis'">Security Analysis</a></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td><a [routerLink]="'/pages/siem-alert-reports'">SIEM Alerts Notification</a></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td><a [routerLink]="'/pages/siem-stats-pages/Compliance'">Compliance</a></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td><a [routerLink]="'/pages/ssl-vpn-stats'">SSL-VPN Stats</a></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td><a [routerLink]="'/pages/threat-overview-dashboard'">Customer Threats</a></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td><a [routerLink]="'/pages/threat-stats'">Threat-Stats</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </nb-card-body>
+  </nb-card>
+   -- -->
+   <nb-card>
+    <nb-card-header> Report Pages </nb-card-header>
+    <nb-card-body>
+      <table  *ngIf ="isAllLicense()" class="menu-table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr>
+            <!-- <th style="padding: 15px; "><strong>Reports</strong></th> -->
+            <th style="padding: 15px; "><strong>Reports </strong></th>
+            <th style="padding: 15px; "><strong>Monitoring</strong></th>
+            <th style="padding: 15px; "><strong>Configuration</strong></th>
+            <th style="padding: 15px; "><strong>SIEM</strong></th>
+          </tr>
+        </thead>
+
+        <!-- all_license -->
+        <tbody>
+  
+          <!-- Row 1 -->
+          <tr>
+            <td><a [routerLink]="'/pages/global-alerts'">Global Alerts</a></td>
+            <td><a [routerLink]="'/pages/monitoring'">Device Live Monitoring</a></td>
+            <td><a [routerLink]="'/pages/devices'">Devices</a></td>
+            <td><a [routerLink]="'/pages/security-analysis'">Security Analysis</a></td>
+          </tr>
+  
+          <!-- Row 2 -->
+          <tr>
+            <td><a [routerLink]="'/pages/ips'">IPS</a></td>
+            <td><a [routerLink]="'/pages/analytics'">Network Analytics</a></td>
+            <td><a [routerLink]="'/pages/email'">Email Configuration</a></td>
+            <td><a [routerLink]="'/pages/agent-based-alert-config'">Agent-based SIEM Alerts</a></td>
+          </tr>
+  
+          <!-- Row 3 -->
+          <tr>
+            <td><a [routerLink]="'/pages/ids'">IDS</a></td>
+            <td><a [routerLink]="'/pages/reports'">Charts</a></td>
+            <td><a [routerLink]="'/pages/custom-dashboard'">Custom Dashboard</a></td>
+            <td><a [routerLink]="'/pages/siem-stats-pages/Compliance'">Compliance</a></td>
+          </tr>
+  
+          <!-- Row 4 -->
+          <tr>
+            <td><a [routerLink]="'/pages/threat-overview-dashboard'">Customer Threats</a></td>
+            <td><a [routerLink]="'/pages/map'">Map View</a></td>
+            <td><a [routerLink]="'/pages/user-config'">User Configuration</a></td>
+            <td><a [routerLink]="'/pages/ev3-dashboard'">Security Monitoring</a></td>
+          </tr>
+  
+          <!-- Row 5 -->
+          <tr>
+            <td><a [routerLink]="'/pages/ddos/map'">DDOS Map</a></td>
+            <td><a [routerLink]="'/pages/statistics/bgp'">BGP Stats</a></td>
+            <td><a [routerLink]="'/pages/alerts'">Alerts Configuration</a></td>
+            <td><a [routerLink]="'/pages/siem-stats-pages/Dashboard'">SIEM Dashboard</a></td>
+          </tr>
+  
+          <!-- Row 6 -->
+          <tr>
+            <td><a [routerLink]="'/pages/web-filter/dashboard'">Web Filter</a></td>
+            <td><a [routerLink]="'/pages/statistics/wan-data-rate'">WAN Data Rate</a></td>
+            <td><a [routerLink]="'/pages/sms-config'">SMS Configuration</a></td>
+            <td></td>
+          </tr>
+  
+          <!-- Row 7 -->
+          <tr>
+            <td><a [routerLink]="'/pages/statistics/threat-stats'">Threat Stats</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+  
+          <!-- Row 8 -->
+          <tr>
+            <td><a [routerLink]="'/pages/ddos/ddos-ip-hits'">DDOS Hits</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/statistics/ipsec-tunnel'">IPSec Tunnel</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/scan-reports'">Scan Reports</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/ssl-vpn-stats'">SSL-VPN Stats</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/statistics/application'">Application</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/login-stats'">Login Stats</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/user-web-usage'">User Usage</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/statistics/qos'">QoS Stats</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+  <!--  { title: 'DLP Statistics', link: '/pages/dlp-report', icon: 'shield-outline' }, -->
+      <tr>
+            <td><a [routerLink]="'/pages/dlp-report'">DLP Statistics</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <table  *ngIf ="isFatpipe()" class="menu-table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr>
+            <!-- <th style="padding: 15px; "><strong>Reports</strong></th> -->
+            <th style="padding: 15px; "><strong>Reports </strong></th>
+            <th style="padding: 15px; "><strong>Monitoring</strong></th>
+            <th style="padding: 15px; "><strong>Configuration</strong></th>
+            <th style="padding: 15px; "><strong>SIEM</strong></th>
+          </tr>
+        </thead>
+
+        <!-- all_license -->
+        <tbody>
+  
+          <!-- Row 1 -->
+          <tr>
+            <td><a [routerLink]="'/pages/global-alerts'">Global Alerts</a></td>
+            <td><a [routerLink]="'/pages/monitoring'">Device Live Monitoring</a></td>
+            <td><a [routerLink]="'/pages/devices'">Devices</a></td>
+            <td><a class="disabled-link">Security Analysis</a></td>
+          </tr>
+  
+          <!-- Row 2 -->
+          <tr>
+            <td><a [routerLink]="'/pages/ips'">IPS</a></td>
+            <td><a [routerLink]="'/pages/analytics'">Network Analytics</a></td>
+            <td><a [routerLink]="'/pages/email'">Email Configuration</a></td>
+            <td><a class="disabled-link">Agent-based SIEM Alerts</a></td>
+          </tr>
+  
+          <!-- Row 3 -->
+          <tr>
+            <td><a  [routerLink]="'/pages/statistics/qos'">QoS Stats</a></td>
+            <td><a [routerLink]="'/pages/reports'">Charts</a></td>
+            <td><a [routerLink]="'/pages/custom-dashboard'">Custom Dashboard</a></td>
+            <td><a class="disabled-link">Compliance</a></td>
+          </tr>
+  
+          <!-- Row 4 -->
+          <tr>
+            <td><a [routerLink]="'/pages/web-filter/dashboard'">Web Filter</a></td>
+            <td><a [routerLink]="'/pages/map'">Map View</a></td>
+            <td><a [routerLink]="'/pages/user-config'">User Configuration</a></td>
+            <td><a class="disabled-link">Security Monitoring</a></td>
+          </tr>
+  
+          <!-- Row 5 -->
+          <tr>
+            <td><a [routerLink]="'/pages/statistics/ipsec-tunnel'">IPSec Tunnel</a></td>
+            <td><a [routerLink]="'/pages/statistics/bgp'">BGP Stats</a></td>
+            <td><a [routerLink]="'/pages/alerts'">Alerts Configuration</a></td>
+            <td><a class="disabled-link">SIEM Dashboard</a></td>
+          </tr>
+  
+          <!-- Row 6 -->
+          <tr>
+            <td><a [routerLink]="'/pages/login-stats'">Login Stats</a></td>
+            <td><a [routerLink]="'/pages/statistics/wan-data-rate'">WAN Data Rate</a></td>
+            <td><a [routerLink]="'/pages/sms-config'">SMS Configuration</a></td>
+            <td></td>
+          </tr>
+  
+          <!-- Row 7 -->
+          <tr>
+            <td><a class="disabled-link">Threat Stats</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+  
+          <!-- Row 8 -->
+          <tr>
+            <td><a class="disabled-link">DDOS Map</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a class="disabled-link">Customer Threats</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a class="disabled-link" >Scan Reports</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a  class="disabled-link">SSL-VPN Stats</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a class="disabled-link">Application</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a class="disabled-link">DDOS Hits</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a class="disabled-link" >User Usage</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a class="disabled-link">IDS</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/dlp-report'">DLP Statistics</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+  
+        </tbody>
+      </table>
+      <table  *ngIf ="isNetwork()" class="menu-table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr>
+            <!-- <th style="padding: 15px; "><strong>Reports</strong></th> -->
+            <th style="padding: 15px; "><strong>Reports </strong></th>
+            <th style="padding: 15px; "><strong>Monitoring</strong></th>
+            <th style="padding: 15px; "><strong>Configuration</strong></th>
+            <th style="padding: 15px; "><strong>SIEM</strong></th>
+          </tr>
+        </thead>
+
+        <!-- all_license -->
+        <tbody>
+  
+          <!-- Row 1 -->
+          <tr>
+            <td><a [routerLink]="'/pages/global-alerts'">Global Alerts</a></td>
+            <td><a [routerLink]="'/pages/monitoring'">Device Live Monitoring</a></td>
+            <td><a [routerLink]="'/pages/devices'">Devices</a></td>
+            <td><a class="disabled-link">Security Analysis</a></td>
+          </tr>
+  
+          <!-- Row 2 -->
+          <tr>
+            <td><a [routerLink]="'/pages/ips'">IPS</a></td>
+            <td><a [routerLink]="'/pages/analytics'">Network Analytics</a></td>
+            <td><a [routerLink]="'/pages/email'">Email Configuration</a></td>
+            <td><a class="disabled-link">Agent-based SIEM Alerts</a></td>
+          </tr>
+  
+          <!-- Row 3 -->
+          <tr>
+            <td><a [routerLink]="'/pages/statistics/application'">Application</a></td>
+            <td><a [routerLink]="'/pages/reports'">Charts</a></td>
+            <td><a [routerLink]="'/pages/custom-dashboard'">Custom Dashboard</a></td>
+            <td><a class="disabled-link">Compliance</a></td>
+          </tr>
+  
+          <!-- Row 4 -->
+          <tr>
+            <td><a [routerLink]="'/pages/login-stats'">Login Stats</a></td>
+            <td><a [routerLink]="'/pages/map'">Map View</a></td>
+            <td><a [routerLink]="'/pages/user-config'">User Configuration</a></td>
+            <td><a class="disabled-link">Security Monitoring</a></td>
+          </tr>
+  
+          <!-- Row 5 -->
+          <tr>
+            <td><a [routerLink]="'/pages/ddos/map'">DDOS Map</a></td>
+            <td><a [routerLink]="'/pages/statistics/bgp'">BGP Stats</a></td>
+            <td><a [routerLink]="'/pages/alerts'">Alerts Configuration</a></td>
+            <td><a class="disabled-link">SIEM Dashboard</a></td>
+          </tr>
+  
+          <!-- Row 6 -->
+          <tr>
+            <td><a [routerLink]="'/pages/web-filter/dashboard'">Web Filter</a></td>
+            <td><a [routerLink]="'/pages/statistics/wan-data-rate'">WAN Data Rate</a></td>
+            <td><a [routerLink]="'/pages/sms-config'">SMS Configuration</a></td>
+            <td></td>
+          </tr>
+  
+          <!-- Row 7 -->
+          <tr>
+            <td><a [routerLink]="'/pages/statistics/qos'">QoS Stats</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+  
+          <!-- Row 8 -->
+          <tr>
+            <td><a [routerLink]="'/pages/ddos/ddos-ip-hits'">DDOS Hits</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/statistics/ipsec-tunnel'">IPSec Tunnel</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a class="disabled-link" >Scan Reports</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a  class="disabled-link">SSL-VPN Stats</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a class="disabled-link">IDS</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a class="disabled-link">Customer Threats</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a class="disabled-link" >User Usage</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a class="disabled-link">Threat Stats</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/dlp-report'">DLP Statistics</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+  
+        </tbody>
+      </table>
+      <table  *ngIf ="cybersecurity()" class="menu-table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr>
+            <!-- <th style="padding: 15px; "><strong>Reports</strong></th> -->
+            <th style="padding: 15px; "><strong>Reports </strong></th>
+            <th style="padding: 15px; "><strong>Monitoring</strong></th>
+            <th style="padding: 15px; "><strong>Configuration</strong></th>
+            <th style="padding: 15px; "><strong>SIEM</strong></th>
+          </tr>
+        </thead>
+
+        <!-- all_license -->
+        <tbody>
+  
+          <!-- Row 1 -->
+          <tr>
+            <td><a [routerLink]="'/pages/global-alerts'">Global Alerts</a></td>
+            <td><a [routerLink]="'/pages/monitoring'">Device Live Monitoring</a></td>
+            <td><a [routerLink]="'/pages/devices'">Devices</a></td>
+            <td><a class="disabled-link">Security Analysis</a></td>
+          </tr>
+  
+          <!-- Row 2 -->
+          <tr>
+            <td><a [routerLink]="'/pages/ips'">IPS</a></td>
+            <td><a [routerLink]="'/pages/analytics'">Network Analytics</a></td>
+            <td><a [routerLink]="'/pages/email'">Email Configuration</a></td>
+            <td><a class="disabled-link">Agent-based SIEM Alerts</a></td>
+          </tr>
+  
+          <!-- Row 3 -->
+          <tr>
+            <td><a [routerLink]="'/pages/ids'">IDS</a></td>
+            <td><a [routerLink]="'/pages/reports'">Charts</a></td>
+            <td><a [routerLink]="'/pages/custom-dashboard'">Custom Dashboard</a></td>
+            <td><a class="disabled-link">Compliance</a></td>
+          </tr>
+  
+          <!-- Row 4 -->
+          <tr>
+            <td><a [routerLink]="'/pages/threat-overview-dashboard'">Customer Threats</a></td>
+            <td><a [routerLink]="'/pages/map'">Map View</a></td>
+            <td><a [routerLink]="'/pages/user-config'">User Configuration</a></td>
+            <td><a class="disabled-link">Security Monitoring</a></td>
+          </tr>
+  
+          <!-- Row 5 -->
+          <tr>
+            <td><a [routerLink]="'/pages/ddos/map'">DDOS Map</a></td>
+            <td><a [routerLink]="'/pages/statistics/bgp'">BGP Stats</a></td>
+            <td><a [routerLink]="'/pages/alerts'">Alerts Configuration</a></td>
+            <td><a class="disabled-link">SIEM Dashboard</a></td>
+          </tr>
+  
+          <!-- Row 6 -->
+          <tr>
+            <td><a [routerLink]="'/pages/web-filter/dashboard'">Web Filter</a></td>
+            <td><a [routerLink]="'/pages/statistics/wan-data-rate'">WAN Data Rate</a></td>
+            <td><a [routerLink]="'/pages/sms-config'">SMS Configuration</a></td>
+            <td></td>
+          </tr>
+  
+          <!-- Row 7 -->
+          <tr>
+            <td><a [routerLink]="'/pages/statistics/threat-stats'">Threat Stats</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+  
+          <!-- Row 8 -->
+          <tr>
+            <td><a [routerLink]="'/pages/ddos/ddos-ip-hits'">DDOS Hits</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/statistics/ipsec-tunnel'">IPSec Tunnel</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/scan-reports'">Scan Reports</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/ssl-vpn-stats'">SSL-VPN Stats</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/statistics/application'">Application</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/login-stats'">Login Stats</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/user-web-usage'">User Usage</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/statistics/qos'">QoS Stats</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a [routerLink]="'/pages/dlp-report'">DLP Statistics</a></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+  
+        </tbody>
+      </table>
+    </nb-card-body>
+  </nb-card>
+

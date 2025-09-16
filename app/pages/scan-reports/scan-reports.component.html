@@ -1,0 +1,29 @@
+<div class="row">
+    <div class="col-md-10">
+      <nb-card>
+        <nb-card-header>
+          <span> Antivirus Email Scan Reports  </span>
+          <div  class="print-csv-pdf-table">
+            <nb-select class="application-statics-table" [(ngModel)]="selectedItem" size="small" (selectedChange)="getScanReports(selectedItem)">
+              <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+            </nb-select>
+            <nb-icon class="pull-right" (click)="printTable('Scan-Report',selectedItem,'Antivirus Email Scan Reports',scan_report_start_time,scan_report_end_time)"icon="printer-outline" size="small"></nb-icon>
+            <img class="pdf-img" (click)="pdfTable('Scan-Report',selectedItem,'Antivirus Email Scan Reports',scan_report_start_time,scan_report_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+            <img class="csv-img" (click)="cvsDownload('Scan-Report')"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+          </div>
+        </nb-card-header>
+        <nb-card-header *ngIf="selectedItem=='custom'?true:false">
+          <span class="align-items:pull-right">
+            <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="sslDateTimePickerFrom" [(ngModel)]="scan_report_start_time">
+            <nb-date-timepicker #sslDateTimePickerFrom   singleColumn  [step]="10" ></nb-date-timepicker> &nbsp;
+            <input  size="tiny"  nbInput placeholder="To Date Time" [nbDatepicker]="sslDateTimePickerTo" [(ngModel)]="scan_report_end_time">
+            <nb-date-timepicker #sslDateTimePickerTo singleColumn [step]="10" ></nb-date-timepicker> &nbsp;
+            <button class="view-btn"  nbButton size="tiny" status="primary" (click)="getScanReports(selectedItem)">View</button>   
+          </span>
+        </nb-card-header>  
+        <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="large" class="smart-table-card-body">
+          <ng2-smart-table [settings]="settings" [source]="source"></ng2-smart-table>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>

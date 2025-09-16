@@ -1,0 +1,60 @@
+<div class="row">
+  <div class="col-xl-12" *ngIf="chartVisible">
+    <nb-card class="table-container">
+      <nb-card-header>
+        <span>SSL VPN Login Hours</span>
+        <div class="right-header">
+          <nb-select [(ngModel)]="selectedItem" size="small" (selectedChange)="updateSelectedTime(selectedItem)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" aria-label="Close"
+            (click)="cancel()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem=='custom'?true:false">
+        <span class="align-items:pull-right">
+          <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="customerStatsDateTimePickerFrom"
+            [(ngModel)]="user_start_time">
+          <nb-date-timepicker #customerStatsDateTimePickerFrom singleColumn [step]="10"></nb-date-timepicker>
+          &nbsp;
+          <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="customerStatsDateTimePickerTo"
+            [(ngModel)]="user_end_time">
+          <nb-date-timepicker #customerStatsDateTimePickerTo singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+          <button class="view-btn" nbButton size="small" status="primary" (click)="customizeUserApp()">View</button>
+        </span>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts (chartInit)="onSSLVPNUsageChartInit($event)" class="echarts" [options]="baseOptions"
+          [merge]="sslvpnoptions" [loading]="loading1" [loadingOpts]="loadingOpts" (chartClick)="openPopup($event)">
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-xl-12">
+    <nb-card class="table-container">
+      <nb-card-header>
+        <span>{{device_name}} / {{stats}} Details</span>
+        <div class="right-header">
+          <div>
+            <nb-icon class="pull-right" (click)="printTable()" icon="printer-outline" size="small"></nb-icon>
+            <img class="pdf-img" (click)="pdfTable()"
+              [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+              alt="">
+            <img class="csv-img" (click)="cvsDownload()"
+              [src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'">
+          </div>
+          <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" aria-label="Close"
+            (click)="cancel()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <ng2-smart-table [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium" [settings]="settings"
+          [source]="source"></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<div [ngClass]="{'dark-modal-header': isDark}" [nbSpinner]="loading" nbSpinnerStatus="success" nbSpinnerSize="large">
+  <!-- <div class="modal-row" style="border: none;">
+    <div class="modal-body" style="border: none;"> -->
+      <div class="col-md-12" style="padding: 0px;">
+        <nb-card class="table-container" style="margin: 0px;">
+          <nb-card-header>
+            <span>{{initials.header}} Alert Compliance Details</span>
+            <!-- <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" (click)="cancel()">
+              <span aria-hidden="true">&times;</span>
+            </button> -->
+            <div class="right-header">
+              <div >
+                <nb-icon class="pull-right" (click)="printTable()" icon="printer-outline" size="small"></nb-icon>
+                <img class="pdf-img" (click)="pdfTable()" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+                <img class="csv-img" (click)="cvsDownload()" [src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+                <!-- <nb-icon class="pull-right" (click)="printTable()"icon="printer-outline" size="small"></nb-icon>
+                <img class="pdf-img" (click)="pdfTable()" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+                <img class="csv-img" (click)="cvsDownload()"[src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" > -->
+              </div>
+              <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" aria-label="Close" (click)="cancel()">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+          </nb-card-header>
+          <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium"
+            class="smart-table-card-body">
+            <ng2-smart-table [settings]="settings" [source]="alertDetails"></ng2-smart-table>
+          </nb-card-body>
+        </nb-card>
+      </div>
+    <!-- </div>
+  </div> -->
+</div>

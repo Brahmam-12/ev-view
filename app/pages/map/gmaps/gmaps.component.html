@@ -1,0 +1,51 @@
+<agm-map #gm [latitude]="lat" [longitude]="lng" [zoom]="router.url.includes('/pages/dashboard') ? dashboardZoom : mapZoom" [class]="router.url.includes('/pages/dashboard') ? 'dashboard' : 'map'"
+         [styles]="isDark ? darkStyle : lightStyle" [zoomControl]="false" [streetViewControl]="false" [fullscreenControl]="true">
+  <ng-container *ngFor="let mark of markers;">
+    <agm-marker [latitude]="mark.lat" [longitude]="mark.long" [iconUrl]="currentDevicesUp.includes(mark.id) ? greenMarker : redMarker" (markerClick)="gm.lastOpen?.close(); gm.lastOpen = infoWindow; getInterfaceStats(mark.id);">
+      <agm-info-window [disableAutoPan]="false" #infoWindow>
+        Instance ID: {{mark.id}}<br />
+        Instance Name: {{mark.name}}<br />
+        Zone Name: {{mark.zone_name}}<br />
+        <br />
+        <nb-card>
+          <nb-card-body>
+            <table class="table table-sm" [ngClass]="{ 'dark-table': isDark }">
+              <thead>
+                <tr>
+                  <th scope="col">Interface</th>
+                  <th scope="col">Internet</th>
+                  <th scope="col">Router</th>
+                  <th scope="col">ISP</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let interface of interfaces">
+                  <td>{{interface.wan}}</td>
+                  <td>
+                    <nb-icon *ngIf="interface.router; else routerElse" class="icon-up" icon="arrow-up"></nb-icon>
+                    <ng-template #routerElse><nb-icon class="icon-down" icon="arrow-down"></nb-icon></ng-template>
+                  </td>
+                  <td>
+                    <nb-icon *ngIf="interface.internet; else internetElse" class="icon-up" icon="arrow-up"></nb-icon>
+                    <ng-template #internetElse><nb-icon class="icon-down" icon="arrow-down"></nb-icon></ng-template>
+                  </td>
+                  <td>
+                    <nb-icon *ngIf="interface.isp; else ispElse" class="icon-up" icon="arrow-up"></nb-icon>
+                    <ng-template #ispElse><nb-icon class="icon-down" icon="arrow-down"></nb-icon></ng-template>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </nb-card-body>
+        </nb-card>
+      </agm-info-window>
+    </agm-marker>
+  </ng-container>
+
+  <!--<agm-polyline *ngFor="let connection of connections;" [clickable]="false" [geodesic]="true"
+    [strokeColor]="connection.status">
+    <agm-polyline-point [latitude]="connection.fromLat" [longitude]="connection.fromLong"></agm-polyline-point>
+    <agm-polyline-point [latitude]="connection.toLat" [longitude]="connection.toLong"></agm-polyline-point>
+  </agm-polyline>-->
+
+</agm-map>

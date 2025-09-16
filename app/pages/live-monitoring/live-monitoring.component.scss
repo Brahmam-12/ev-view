@@ -1,0 +1,89 @@
+@import '../../@theme/styles/themes';
+
+@include nb-install-component() {
+  nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    ng-select {
+      font-size: 0.75rem;
+      flex-basis: 30%;
+      min-width: 15rem;
+    }
+  }
+
+  .table-card-body {
+    padding: 0px 10px;
+    font-size: 0.8rem;
+  }
+
+  .dark-table {
+    color: #fff;
+  }
+
+  nb-alert {
+    font-size: 0.75rem;
+    margin-bottom: 0.25rem;
+    padding: 0.25rem 0.75rem;
+  }
+
+  .custom-span {
+    display: inline-block;
+    margin-right: 5px;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 0.25rem;
+    vertical-align: middle;
+  }
+
+  .red-span {
+    background-color: #ff3d71;
+  }
+
+  .green-span {
+    background-color: #00d68f;
+  }
+
+  .blue-span {
+    background-color: #0095ff;
+  }
+
+  .device-btn {
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 3px;
+    color: #1a2138;
+    justify-content: left;
+    overflow-x: hidden;
+  }
+
+  .up-device-text {
+    color: #00d68f;
+    font-size: 4rem;
+    line-height: 4rem;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .up-status-text {
+    color: #00d68f;
+    font-size: 1.5rem;
+    line-height: 1.5rem;
+    text-align: center;
+  }
+
+  .down-device-text {
+    color: #ff3d71;
+    font-size: 4rem;
+    line-height: 4rem;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .down-status-text {
+    color: #ff3d71;
+    font-size: 1.5rem;
+    line-height: 1.5rem;
+    text-align: center;
+  }
+}

@@ -1,0 +1,82 @@
+@import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+  .mandatory {
+    color: #FF0000;
+  }
+
+  .alert {
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 0rem;
+    font-size: 0.8rem;
+  }
+
+  .modal-footer {
+    padding-top: 0.75rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    padding-bottom: 0rem;
+  }
+
+  /* dark */
+  .dark-modal-header {
+    background-color: #222b45;
+    border-bottom: 1px solid #151a30;
+    color: #ffffff;
+  }
+
+  .dark-modal-body {
+    background-color: #222b45;
+    color: #ffffff;
+  }
+
+  .dark-modal-footer {
+    background-color: #222b45;
+    border-top: 1px solid #151a30;
+    color: #ffffff;
+  }
+
+  .close-dark {
+    color: #ffffff;
+  }
+  .input-with-icon {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  
+  .input-with-icon input {
+    padding-right: 30px; /* Adjust the padding as needed to accommodate the icon */
+  }
+  
+  .input-with-icon nb-icon {
+    position: absolute;
+    right: 8px; /* Adjust the positioning as needed */
+    pointer-events: none; /* Ensure the icon does not interfere with input interaction */
+    z-index: 1; /* Ensure the icon is positioned above the input */
+  }
+
+  .disabled-input {
+    //margin-left: 10px;
+    margin-right: 5px;
+  }
+
+  .copy-btn {
+    //margin-left: 5px;
+    margin-right: 5px;
+  }
+  
+}
+.device-name-label {
+  color: black;
+}
+.dark-mode .device-name-label {
+  color: white;
+}
+.device-name-label label {
+  color: black;
+}
+
+.dark-modal-body .device-name-label label {
+  color: white;
+}

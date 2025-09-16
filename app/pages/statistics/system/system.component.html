@@ -1,0 +1,110 @@
+<!-- <div class="
+row">
+  <div class="col-lg-12 col-xl-12">
+      <nb-card size="small">
+        <nb-card-header>
+          <span>CPU Core Temperature Status</span>
+          <button nbButton size="small" status="primary" (click)="getData('some-interval')">
+            <nb-icon icon="refresh-outline"></nb-icon>
+          </button>
+        </nb-card-header>
+    <nb-card-body style="padding: 5px;">
+  <div *ngIf="!loading" class="gauge-grid">
+    <div *ngFor="let gauge of gaugeConfigs" class="gauge-item">
+      <div class="gauge-label">{{ gauge.label }}</div>
+      <div echarts [options]="gauge" class="chart"></div>
+    </div>
+  </div>
+</nb-card-body>
+
+      </nb-card>
+    </div> 
+</div> -->
+
+<div class="row">
+  <div class="col-lg-12 col-xl-7">
+    <nb-card size="large">
+      <nb-card-header>
+        <span>CPU & Memory Utilization</span>
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem" size="small" (selectedChange)="updateSelectedTime(selectedItem)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('CPUUtilization',selectedItem,'CPU & Memory Utilization')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('CPUUtilization',selectedItem,'CPU & Memory Utilization')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div id="CPUUtilization" echarts [options]="options" [merge]="mergeOption" (chartInit)="onChartInit($event)"
+          [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-5">
+    <nb-card size="large">
+      <nb-card-header>
+        <span>Disk Usage</span>
+        <div class="pdf-chart">
+          <button nbButton size="small" status="primary" (click)="getDiskUsage()"><nb-icon
+              icon="refresh-outline"></nb-icon></button>
+          <nb-icon class="pull-right" icon="printer-outline" size="small"
+            (click)="printChart('DiskUsage',selectedItem,'Disk Usage')"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('DiskUsage',selectedItem,'Disk Usage')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div id='DiskUsage' echarts [options]="options2" [merge]="mergeOption2" (chartInit)="onChartTwoInit($event)"
+          [loading]="loading2" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-lg-12 col-xl-7">
+    <nb-card size="large">
+      <nb-card-header>
+        <span>CPU Temperature History</span>
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem1" size="small" (selectedChange)="updateSelectedTime(selectedItem1)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+          <nb-icon class="pull-right" icon="printer-outline" size="small"
+            (click)="printChart('TempHistory',selectedItem,'CPU Temperature History')"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('TempHistory',selectedItem,'CPU Temperature History')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div id='TempHistory' echarts [options]="options3" [merge]="mergeOption3" (chartInit)="onChartThreeInit($event)"
+          [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-5 scroll">
+    <nb-card size="large">
+      <nb-card-header>
+        <span>CPU Core Temperature Status</span>
+        <button nbButton size="small" status="primary" (click)="getData1()">
+          <nb-icon icon="refresh-outline"></nb-icon>
+        </button>
+      </nb-card-header>
+      <nb-card-body class="scroll">
+        <div *ngIf="!loading" class="gauge-grid">
+          <div *ngFor="let gauge of gaugeConfigs" class="gauge-item">
+            <div class="gauge-label" [ngStyle]="{ color: gauge.color }">{{ gauge.label }}</div>
+            <div echarts [options]="gauge" class="chart"></div>
+          </div>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

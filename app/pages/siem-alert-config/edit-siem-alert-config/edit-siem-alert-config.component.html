@@ -1,0 +1,108 @@
+
+<div class="modal-header" [ngClass]="{'dark-modal-header': isDark}">
+    <span>Edit SIEM Alert Configuration</span>
+  </div>
+  <div [ngClass]="{'dark-modal-header': isDark}" [nbSpinner]="loading" nbSpinnerStatus="success" nbSpinnerSize="large">
+    <form #alertForm="ngForm" class="modal-body">
+      <div class="row">
+        <div class="col-md-12">
+            <div class="form-group row">
+              <label class="col-md-3">Location</label>
+              <div class="col-md-9">
+              <input nbInput fullWidth type="text" id="location" name="location" [(ngModel)]="location" placeholder="Location"/>
+            </div>
+            </div>
+          </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+            <div class="form-group row">
+              <label class="col-md-3">Server IP</label>
+              <div class="col-md-9">
+              <input nbInput fullWidth type="text" id="serverip" name="serverip" [(ngModel)]="serverip" placeholder="Server IP"/>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+            <div class="form-group row">
+              <label class="col-md-3">Username</label>
+              <div class="col-md-9">
+              <input nbInput fullWidth type="text" id="username" name="username" [(ngModel)]="username" placeholder="Username"/>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+      <div class="col-md-12">
+        <div class="form-group row">
+          <label class="col-md-3">Password</label>
+          <div class="col-md-9">
+          <input nbInput fullWidth type="password" id="password" name="password" [(ngModel)]="password" placeholder="Password"/>
+        </div>
+      </div>
+      </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <!-- <table>
+            <tr>
+              <td class="align-text-end"> -->
+                <span class="align-text-end">Within : </span>
+              <!-- </td>
+              <td> -->
+                <nb-select size="small" [(ngModel)]="selectedPeriod" id="periodSelect" name="periodSelect" style="min-width: 125px;">
+                  <nb-option *ngFor="let period of periods" [value]="period.value">{{period.name}}</nb-option>
+                </nb-select>
+              <!-- </td>
+            </tr>
+          </table> -->
+        </div>
+        <div class="col-sm-6">
+          <div class="form-group">
+          <label>Alert Level: </label>
+          <nb-select size="small" (selectedChange)="changeAlertLevel($event)" [(ngModel)]="selectedAlertLevel" id="selAlertLvl" name="selAlertLvl">
+            <nb-option *ngFor="let level of alertLevels" [value]="level.value">{{level.name}}</nb-option>
+          </nb-select>
+        </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <nb-checkbox [checked]="enabledNotifications" (checkedChange)="toggleNotifications($event)"> Enable Alert Notifications</nb-checkbox>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="form-group row">
+            <label class="col-md-3">Email<span class="mandatory" *ngIf="enabledNotifications">*</span></label>
+            <div class="col-md-9">
+            <input nbInput fullWidth type="email" id="inputREmail" name="inputREmail" [(ngModel)]="receiverEmail" required multiple placeholder="Email" [disabled]="!enabledNotifications" (keydown)="onEmailInput()" (blur)="onEmailInput()"/>
+              <div *ngIf="enabledNotifications && !receiverEmail && submitClicked" class="alert alert-danger">Receiver Email is required</div>
+              <div *ngIf="enabledNotifications && emailInvalid" class="alert alert-danger">Receiver Email invalid</div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="form-group row">
+            <label class="col-md-3">Phone</label>
+            <div class="col-md-9">
+            <input nbInput fullWidth type="text" id="inputPhoneNum" name="inputPhoneNum" [(ngModel)]="phone" (keydown)="onPhoneNumInput($event)" [disabled]="!enabledNotifications" placeholder="Phone" />
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="modal-footer" [ngClass]="{'dark-modal-footer': isDark}">
+            <button nbButton size="small" type="submit" status="success" (click)="submit(alertForm)">Submit</button>
+            <button nbButton size="small" status="danger" (click)="cancel()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  

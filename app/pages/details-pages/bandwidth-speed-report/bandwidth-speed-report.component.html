@@ -1,0 +1,52 @@
+<div class="row">
+    <div class="col-md-12 spacing">
+      <button nbButton size="small" routerLink="/pages/statistics/application">Application</button>
+      <span style="font-weight: 700;"> / </span>
+      <button *ngIf="this.ads_user==''" style="color:blue" nbButton size="small">No Data</button>
+      <button *ngIf="this.application" style="color:blue" nbButton size="small">{{this.application}}</button>
+    </div>
+    <div class="col-md-12">
+      <nb-card size="medium">
+        <nb-card-header>
+          <span>Bandwidth Speed - {{this.application}}</span>
+          <div class="pdf-chart">
+            <nb-icon class="pull-right"(click)="printChart('SpeedChart',selectedItem,'SpeedChart',speed_start_time,speed_end_time)"icon="printer-outline" size="small"></nb-icon>
+            <img class="pdf-img" (click)="pdfChart('SpeedChart',selectedItem,'SpeedChart',speed_start_time,speed_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+          </div>
+        </nb-card-header>
+        <nb-card-body>
+          <div id="SpeedChart" echarts [options]="options" [merge]="mergeOption" (chartInit)="onChartInit($event)" [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+        </nb-card-body>
+      </nb-card>
+      
+    </div>
+    <div class="col-md-12">
+        <nb-card>
+          <nb-card-header>
+            <span>Speed Details - {{this.application}} </span>
+            <!-- <nb-select [(ngModel)]="selectedItem" size="small">
+              <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+            </nb-select>    -->
+            <div class="print-csv-pdf">
+              <!-- <input size="tiny" class="search" nbInput type="text" [(ngModel)]="inbound" placeholder="Search"/>  -->
+              <nb-icon class="pull-right" (click)="printTable('SpeedChart',selectedItem,'SpeedChart',speed_start_time,speed_end_time)"icon="printer-outline" size="small"></nb-icon>
+              <img class="pdf-img" (click)="pdfTable('SpeedChart',selectedItem,'SpeedChart',speed_start_time,speed_end_time)" [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'" alt="">
+              <img class="csv-img" (click)="cvsDownload('SpeedChart')"  [src]="getTheme()=='default'?'assets/images/eva-custom-csv.svg' :'assets/images/eva-custom-csv-white.svg'" >
+            </div>
+          </nb-card-header>
+          <!--<nb-card-header *ngIf="selectedItem=='custom'?true:false">
+            <span class="align-items:pull-right">
+              <input    size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="applicationsDateTimePickerFrom" [(ngModel)]="applications_start_time">
+              <nb-date-timepicker #applicationsDateTimePickerFrom singleColumn [step]="10" ></nb-date-timepicker>
+              &nbsp;
+              <input  size="tiny"  nbInput placeholder="To Date Time" [nbDatepicker]="applicationsDateTimePickerTo" [(ngModel)]="applications_end_time">
+              <nb-date-timepicker #applicationsDateTimePickerTo singleColumn [step]="10" ></nb-date-timepicker> &nbsp;
+              <button class="view-btn"  nbButton size="tiny" status="primary" (click)="customizeApplication()">View</button>   
+          </span>
+        </nb-card-header>  -->
+          <nb-card-body [nbSpinner]="loading4" nbSpinnerStatus="primary" nbSpinnerSize="medium" class="smart-table-card-body">
+            <ng2-smart-table [settings]="settings" [source]="source1"></ng2-smart-table>
+          </nb-card-body>
+        </nb-card>
+      </div>
+  </div>

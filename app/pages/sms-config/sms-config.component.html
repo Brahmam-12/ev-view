@@ -1,0 +1,12 @@
+<div class="row">
+    <div class="col-md-12 col-lg-8">
+      <nb-card>
+        <nb-card-header>
+          <span>SMS Configuration</span>
+        </nb-card-header>
+        <nb-card-body class="table-card-body" [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+          <ng2-smart-table [settings]="settings" [source]="source" (create)="openAddSmsConfig()" (edit)="openEditSmsConfig($event.data)"  (delete)="openDeleteSmsConfig($event.data)"></ng2-smart-table>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>

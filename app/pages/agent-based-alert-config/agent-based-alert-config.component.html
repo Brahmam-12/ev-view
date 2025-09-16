@@ -1,0 +1,69 @@
+<div class="row">
+    <div class="col-md-12">
+      <nb-card>
+        <nb-card-header>
+          <div class="row">
+          <div class ='col-lg-4'>
+          <span>SIEM Alert Configuration</span>
+          </div>
+          <div class="row col-md-8" style="padding-left:500px">
+            <!-- <ng-select class="custom" style="width:300px;padding-right:5px" [items]="customers" bindLabel="name" bindValue="id" [(ngModel)]="selectedCustomer"  (change)="updateDisplayedCustomer(selectedCustomer)" 
+         [clearable]="false" placeholder="Select a Customer...">
+          </ng-select> -->
+    
+      
+          <ng-select class="customs" style="width:300px; margin-left: 300px;" [items]="devices | async" bindLabel="device_name"
+          bindValue="device_id" name="selChartDevice" [(ngModel)]="selectedChartDevice"
+          placeholder="Select Device..." (change)="updateSelectedChartDevice(selectedChartDevice)">
+        </ng-select>
+       
+          </div>
+        </div>
+          <!-- <div class ="col-md-3">
+            <ng-select class="custom" [items]="customers" [searchFn]="customSearchFn" bindLabel="name" bindValue="id" name="name"  [(ngModel)]="selectedCustomer" (change)="getData(selectedCustomer)" [clearable]="false" [searchable]="true" placeholder="Select a Customer">
+                  </ng-select>
+      </div>  -->
+            <!-- <nb-select   [(ngModel)]="customers" [(selected)]="default" id="selCustomer" name="selCustomer">
+              <nb-option *ngFor="let customer of customers" [value]="customers.id">{{customers.name}}</nb-option>
+            </nb-select> 
+          </div> -->
+        </nb-card-header>
+        <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+          <!-- <ng2-smart-table [settings]="settings" [source]="source"  (userRowSelect)="onUserRowSelect($event)" (custom)="onCustomAction($event)"></ng2-smart-table> -->
+          <ng2-smart-table [settings]="settings" [source]="source" (editConfirm)="openEditAgentDetails($event)"   (deleteConfirm)="openDeleteAgent($event)"  ></ng2-smart-table>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>
+  
+
+  <style>
+
+  ::ng-deep .nb-theme-default nb-select.appearance-outline.status-basic .select-button {
+    background-color: #f7f9fc;
+    border-color: #e4e9f2;
+    color: #222b45;
+    height: 25px;
+
+}
+
+::ng-deep .nb-theme-default nb-select.appearance-outline.status-basic .select-button  {
+    background-color: #f7f9fc;
+    border-color: #e4e9f2;
+    color: #222b45;
+    height: 25px;
+    
+}
+
+::ng-deep nb-select.drop-down1
+{
+  width:20px
+}
+::ng-deep .nb-theme-default nb-select.size-medium .select-button {
+  font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 0.5;
+
+}
+
+</style>

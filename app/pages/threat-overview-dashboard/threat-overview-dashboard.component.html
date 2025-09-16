@@ -1,0 +1,77 @@
+<div class="row">
+  <div class="col-xl-12">
+    <nb-card>
+      <nb-card-header>
+        <span>Customer Stats Summary</span>
+        <div class="pdf-chart">
+          <nb-select [(ngModel)]="selectedItem" size="tiny" (selectedChange)="updateSelectedTime(selectedItem)">
+            <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+          </nb-select>
+        </div>
+      </nb-card-header>
+      <nb-card-header *ngIf="selectedItem=='custom'?true:false">
+        <span class="align-items:pull-right">
+          <input size="tiny" nbInput placeholder="From Date Time" [nbDatepicker]="customerStatsDateTimePickerFrom"
+            [(ngModel)]="user_start_time">
+          <nb-date-timepicker #customerStatsDateTimePickerFrom singleColumn [step]="10"></nb-date-timepicker>
+          &nbsp;
+          <input size="tiny" nbInput placeholder="To Date Time" [nbDatepicker]="customerStatsDateTimePickerTo"
+            [(ngModel)]="user_end_time">
+          <nb-date-timepicker #customerStatsDateTimePickerTo singleColumn [step]="10"></nb-date-timepicker> &nbsp;
+          <button class="view-btn" nbButton size="small" status="primary" (click)="customizeUserApp()">View</button>
+        </span>
+      </nb-card-header>
+    </nb-card>
+  </div>
+
+  <div class="col-xl-12">
+    <nb-card>
+      <nb-card-body 
+        style="min-height: 3rem;" 
+        class="table-container" 
+        [nbSpinner]="loading" 
+        nbSpinnerStatus="primary" 
+        nbSpinnerSize="medium">
+
+        <div class="stats-header">
+          <span class="bold-font">Customer Name</span>
+          <span class="bold-font">IDS</span>
+          <span class="bold-font">Threats</span>
+          <!-- <span class="bold-font">SIEM</span> -->
+          <span class="bold-font">DNS</span>
+          <span class="bold-font">WebFilter</span>
+          <span class="bold-font">Sessions</span>
+          <span class="bold-font">SSL VPN</span>
+        </div>
+
+        <nb-accordion>
+          <nb-accordion-item *ngFor="let customer of customers">
+            <nb-accordion-item-header>
+              <div class="customer-data">
+                <span >{{ customer.name }}</span>
+                <span>{{ customer.ids_stats }}</span>
+                <span>{{ customer.threat_stats }}</span>
+                <!-- <span>{{ customer.siem_alerts }}</span> -->
+                <span>{{ customer.dns_stats }}</span>
+                <span>{{ customer.webfilter_stats }}</span>
+                <span>{{ customer.session_stats }}</span>
+                <span>{{ customer.ssl_vpn }}</span>
+              </div>
+            </nb-accordion-item-header>
+
+
+            <nb-accordion-item-body>
+              <ng2-smart-table 
+                [settings]="settings" 
+                [source]="customer.devices" 
+                (userRowSelect)="onRowSelect($event, customer.name)">
+              </ng2-smart-table>
+            </nb-accordion-item-body>
+
+          </nb-accordion-item>
+        </nb-accordion>
+
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

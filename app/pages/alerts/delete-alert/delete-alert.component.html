@@ -1,0 +1,15 @@
+<div class="modal-header" [ngClass]="{ 'dark-modal-header': isDark }">
+  <span>Delete Alert Rule</span>
+  <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" (click)="cancel()">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+
+<div class="modal-body" [ngClass]="{ 'dark-modal-body': isDark }" [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+  <label>Are you sure you want to delete this alert rule?</label>
+</div>
+
+<div class="modal-footer" [ngClass]="{ 'dark-modal-footer': isDark }">
+  <button nbButton ngbAutofocus size="small" status="success" (click)="submit()">Confirm</button>
+  <button nbButton size="small" status="danger" (click)="cancel()">Cancel</button>
+</div>

@@ -1,0 +1,307 @@
+<div class="modal-header" [ngClass]="{'dark-modal-header': isDark}">
+  <span>Add Alert Rule</span>
+  <button class="close" [ngClass]="{ 'close-dark': isDark }" aria-label="Close" (click)="cancel()">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+
+<div [ngClass]="{'dark-modal-header': isDark}" [nbSpinner]="loading" nbSpinnerStatus="success" nbSpinnerSize="large">
+  <form #alertForm="ngForm" class="modal-body">
+    <div class="row">
+      <div class="col-sm-3">
+        <nb-checkbox ngbAutofocus [checked]="enabledAlert" (checkedChange)="toggleAlertRule($event)">Enable Alert
+          Logging</nb-checkbox>
+      </div>
+
+      <div class="col-sm-3">
+        <span class="pre-text">Alert Level: </span>
+        <nb-select size="small" (selectedChange)="changeAlertLevel($event)" [(ngModel)]="selectedAlertLevel"
+          id="selAlertLvl" name="selAlertLvl">
+          <nb-option *ngFor="let level of alertLevels" [value]="level.value">{{level.name}}</nb-option>
+        </nb-select>
+      </div>
+
+      <div class="col-sm-3">
+        <nb-checkbox ngbAutofocus [checked]="enabledCooldown" (checkedChange)="toggleCooldownEnabled($event)">Enable
+          Cooldown</nb-checkbox>
+      </div>
+
+      <div class="col-sm-3">
+        <nb-select size="small" [(ngModel)]="selectedCooldownPeriod" id="cooldownPeriodSelect"
+          name="cooldownPeriodSelect" style="min-width: 125px;" [disabled]="!enabledCooldown"
+          placeholder="Cooldown Period:">
+          <nb-option *ngFor="let period of cooldowmPeriods" [value]="period.value">{{period.name}}</nb-option>
+        </nb-select>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-group">
+          <label class="label">Device<span class="mandatory">*</span></label>
+          <ng-select [items]="devices" groupBy="zone_name" bindLabel="name" [clearable]="false"
+            name="inputSelectDevices" [(ngModel)]="selectedDevice" placeholder="Select Device..."
+            (change)="getConnectionsInfo(selectedDevice)">
+            <ng-template ng-optgroup-tmp let-item="item" let-item$="item$">{{item.zone_name | uppercase}}</ng-template>
+          </ng-select>
+          <div *ngIf="!selectedDeviceID && submitClicked" class="alert alert-danger">Device is required</div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-group">
+          <label class="label">Alert Trigger</label>
+          <ng-select [items]="alertTriggers" groupBy="alertGroup" bindLabel="name" [clearable]="false"
+            name="selAlertTrigger" [(ngModel)]="alertTrigger" (change)="changeAlertTrigger(alertTrigger)"
+            placeholder="Select Trigger...">
+            <ng-template ng-optgroup-tmp let-item="item"><b>{{item.alertGroup | uppercase}}</b></ng-template>
+          </ng-select>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12">
+        <table>
+          <tr>
+            <td class="align-text-end">
+              <span class="pre-text">Whenever: </span>
+            </td>
+            <td>
+              <nb-select *ngIf="percent || ms || mbps" size="small" [(ngModel)]="selectedOption" id="optionSelect"
+                name="optionSelect">
+                <nb-option *ngFor="let option of options" [value]="option.value">{{option.name}}</nb-option>
+              </nb-select>
+              <span *ngIf="percent || ms || mbps"> of</span>
+              <span> {{alertTriggerName}}</span>
+            </td>
+          </tr>
+
+          <tr *ngIf="status || percent || ms || mbps || line_status">
+            <td class="align-text-end">
+              <span class="pre-text">Is: </span>
+            </td>
+            <td>
+              <nb-select *ngIf="percent || ms || mbps" size="small" [(ngModel)]="selectedComparison"
+                id="comparisonSelect" name="comparisonSelect" style="min-width: 12.5rem;">
+                <nb-option *ngFor="let comparison of comparisons"
+                  [value]="comparison.value">{{comparison.name}}</nb-option>
+              </nb-select>
+              <input *ngIf="percent || ms || mbps" nbInput type="text" fieldSize="small" [(ngModel)]="threshold"
+                name="thresholdInput" (keydown)="onKeyDown($event)" style="margin-left: 5px; max-width: 7rem;">
+              <span *ngIf="status"> Failing</span>
+              <span *ngIf="line_status"> Activated or Data Usage Threshold Reached (90%/95%/100%)</span>
+              <span *ngIf="percent"> Percent</span>
+              <span *ngIf="ms"> ms</span>
+              <span *ngIf="mbps"> Mbps</span>
+              <div *ngIf="(percent || ms || mbps) && submitClicked && !threshold" class="alert alert-danger">Value is
+                required</div>
+            </td>
+          </tr>
+
+          <tr>
+            <td *ngIf="status || percent || ms || mbps || line_status" class="align-text-end">
+              <span class="pre-text">For: </span>
+            </td>
+
+            <td *ngIf="status || percent || ms || mbps || line_status">
+              <input nbInput type="text" fieldSize="small" [(ngModel)]="consecutive_periods"
+                name="consecutivePeriodsInput" (keydown)="onKeyDown($event)" style="max-width: 7rem;">
+              <span> Consecutive Period(s)</span>
+              <div *ngIf="submitClicked && !consecutive_periods" class="alert alert-danger">Value is required</div>
+            </td>
+
+            <td *ngIf="attempts" class="align-text-end">
+              <span class="pre-text">Has Failed: </span>
+            </td>
+            <td *ngIf="temp" class="align-text-end">
+              <span class="pre-text">Has Reached: </span>
+            </td>
+            <td *ngIf="ids || threat" class="align-text-end">
+              <span class="pre-text">Severity: </span>
+            </td>
+            <td *ngIf="temp">
+              <input nbInput type="text" fieldSize="small" [(ngModel)]="count" name="consecutivePeriodsInput"
+                (keydown)="onKeyDown($event)" style="max-width: 7rem;">
+              <span> &deg;C</span>
+              <div *ngIf="submitClicked && !count" class="alert alert-danger">Value is required</div>
+            </td>
+            <td *ngIf="attempts">
+              <input nbInput type="text" fieldSize="small" [(ngModel)]="count" name="consecutivePeriodsInput"
+                (keydown)="onKeyDown($event)" style="max-width: 7rem;">
+              <span>Times</span>
+              <div *ngIf="submitClicked && !count" class="alert alert-danger">Value is required</div>
+            </td>
+            <td *ngIf="ids || threat" class="align-text-end">
+              <span class="pre-text">High / Major</span>
+            </td>
+          </tr>
+
+          <tr>
+            <td *ngIf="status || percent || ms || mbps || line_status" class="align-text-end">
+              <span class="pre-text">Of: </span>
+            </td>
+
+            <td *ngIf="status || percent || ms || mbps || line_status">
+              <nb-select size="small" [(ngModel)]="selectedPeriod" id="periodSelect" name="periodSelect"
+                style="min-width: 125px;">
+                <nb-option *ngFor="let period of periods" [value]="period.value">{{period.name}}</nb-option>
+              </nb-select>
+            </td>
+            <td *ngIf="attempts || ids || threat || temp" class="align-text-end">
+              <span class="pre-text">Within: </span>
+            </td>
+
+            <td *ngIf="attempts  || ids || threat || temp">
+              <nb-select size="small" [(ngModel)]="loginSelectedPeriod" id="periodSelect" name="periodSelect"
+                style="min-width: 125px;">
+                <nb-option *ngFor="let period of periods" [value]="period.value">{{period.name}}</nb-option>
+              </nb-select>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="align-text-end">
+              <span class="pre-text">For: </span>
+            </td>
+
+            <td>
+              <span *ngIf=" deviceType || systemType || loginType ||idsType || threatType || tempType"
+                class="pre-text">{{ selectedDeviceName }}</span>
+              <ng-select *ngIf="ipsecTunnelType" [items]="ipsecTunnels" [multiple]="true" [closeOnSelect]="false"
+                bindLabel="name" bindValue="name" name="inputSelectIPSecTunnel" class="wider-select"
+                [(ngModel)]="selectedIPSecTunnels" placeholder="Select IPSec Tunnel(s)...">
+              </ng-select>
+
+              <div *ngIf="submitClicked && ipsecTunnelType && selectedIPSecTunnels.length == 0"
+                class="alert alert-danger">At least one IPSec Tunnel is required to be selected</div>
+              <ng-select *ngIf="bgpTunnelType" [items]="bgpTunnels" [multiple]="true" [closeOnSelect]="false"
+                bindLabel="name" bindValue="name" name="inputSelectBgpTunnel" class="wider-select"
+                [(ngModel)]="selectedBgpTunnels" placeholder="Select Bgp Tunnel(s)...">
+              </ng-select>
+
+              <div *ngIf="submitClicked && bgpTunnelType && selectedBgpTunnels.length == 0" class="alert alert-danger">
+                At least one Bgp Tunnel is required to be selected</div>
+              <ng-select *ngIf="ospfTunnelType" [items]="ospfTunnels" [multiple]="true" [closeOnSelect]="false"
+                bindLabel="name" bindValue="name" name="inputSelectOspfTunnel" class="wider-select"
+                [(ngModel)]="selectedOspfTunnels" placeholder="Select ospf Tunnel(s)...">
+              </ng-select>
+
+              <div *ngIf="submitClicked && ospfTunnelType && selectedOspfTunnels.length == 0"
+                class="alert alert-danger">At least one ospf Tunnel is required to be selected</div>
+
+              <ng-select *ngIf="tunnelType" [items]="tunnels" [multiple]="true" [closeOnSelect]="false" bindLabel="name"
+                bindValue="name" name="inputSelectTunnel" class="wider-select" [(ngModel)]="selectedTunnels"
+                placeholder="Select Overlay(s)...">
+              </ng-select>
+              <div *ngIf="tunnelType" class="alert alert-warning">Caution: Overlay Names with commas may not work
+                properly</div>
+
+              <div
+                *ngIf="submitClicked && tunnelType && selectedTunnels.length == 0 && alertTriggerName != 'Device Route Overlay Status'"
+                class="alert alert-danger">At least one MPSec Overlay is required to be selected</div>
+              <ng-select *ngIf="interfaceType" [items]="interfaces" [multiple]="true" [closeOnSelect]="false"
+                bindLabel="name" bindValue="value" name="inputSelectInterface" class="wider-select"
+                [(ngModel)]="selectedInterfaces" placeholder="Select Interface(s)...">
+              </ng-select>
+              <div *ngIf="submitClicked && interfaceType && selectedInterfaces.length == 0" class="alert alert-danger">
+                At least one Interface is required to be selected</div>
+
+            </td>
+
+          </tr>
+
+        </table>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="row">
+
+      <div class="col-md-12">
+
+        <div class="form-group">
+
+          <label class="label" for="labelRuleDesc">Rule Description</label>
+
+          <textarea nbInput fullWidth [(ngModel)]="alertRule.description" id="inputRuleDesc" name="inputRuleDesc"
+            placeholder="Describe or Name your Alert Rule..."></textarea>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="col-md-12">
+
+        <nb-checkbox [checked]="enabledNotifications" (checkedChange)="toggleNotifications($event)"
+          [disabled]="!enabledAlert"> Enable Alert Notifications</nb-checkbox>
+
+      </div>
+
+
+
+      <div class="col-md-6">
+
+        <div class="form-group">
+
+          <label class="label">Recipient Email (Comma Delimited):<span class="mandatory"
+              *ngIf="enabledNotifications">*</span></label>
+
+          <input nbInput fullWidth type="email" id="inputREmail" name="inputREmail" [(ngModel)]="receiverEmail" required
+            multiple [disabled]="!enabledNotifications" placeholder="Email" (keydown)="onEmailInput()"
+            (blur)="onEmailInput()" />
+
+
+          <div *ngIf="enabledNotifications && !receiverEmail && submitClicked" class="alert alert-danger">Receiver Email
+            is required</div>
+
+          <div *ngIf="enabledNotifications && emailInvalid" class="alert alert-danger">Receiver Email invalid</div>
+
+
+        </div>
+
+      </div>
+
+
+
+      <div class="col-md-6">
+
+        <div class="form-group">
+
+          <label class="label">Recipient Text Phone Number</label>
+
+          <input nbInput fullWidth type="text" id="inputPhoneNum" name="inputPhoneNum" [(ngModel)]="phone"
+            (keydown)="onPhoneNumInput($event)" [disabled]="!enabledNotifications" placeholder="Phone" />
+          <i style="font-size: 15px;">To Subscribe send 'START' from configured Phone Number to '+14354324888'<br>To
+            Unsubscribe send 'STOP' from configured Phone Number to '+14354324888'</i>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="row">
+
+      <div class="col-md-12">
+
+        <div class="modal-footer" [ngClass]="{'dark-modal-footer': isDark}">
+
+          <button nbButton size="small" type="submit" status="success" (click)="submit(alertForm)">Submit</button>
+
+          <button nbButton size="small" status="danger" (click)="cancel()">Cancel</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </form>
+
+</div>

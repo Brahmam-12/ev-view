@@ -1,0 +1,162 @@
+<div class="row">
+  <div class="col-md-12">
+    <nb-card>
+      <nb-card-header>
+        <span>QoS Statistics</span>
+        <!-- <nb-select placeholder="No Rules Available" [(ngModel)]="selectedRule" size="small" (selectedChange)="updateSelectedRule(selectedRule)">
+          <nb-option *ngFor="let rule of qosRules" [value]="rule">{{ rule }}</nb-option>
+        </nb-select> -->
+
+        <ng-select [items]="qosRules" bindLabel="rule" bindValue="rule" [clearable]="false" name="qosRuleSelect" [(ngModel)]="selectedRule" (change)="getData(selectedRule)" placeholder="No Rules Available"></ng-select>
+
+        <nb-select [(ngModel)]="selectedTime" size="small" (selectedChange)="updateSelectedTime(selectedTime)">
+          <nb-option *ngFor="let interval of timeIntervals" [value]="interval.value">{{ interval.name }}</nb-option>
+        </nb-select>
+      </nb-card-header>
+    </nb-card>
+  </div>
+  
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>QoS Inbound Primary Rate</span>
+         <div class="pdf-chart">
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('QOSInbound',selectedTime,'QOS Inbound Primary Rate')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('QOSInbound',selectedTime,'QOS Inbound Primary Rate')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="QOSInbound" [options]="options" [merge]="inPrimaryOption" (chartInit)="onInPrimaryChartInit($event)" [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>QoS Outbound Primary Rate</span>
+         <div class="pdf-chart">
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('QOSOutbound',selectedTime,'QOS Outbound Primary Rate')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('QOSOutbound',selectedTime,'QOS Outbound Primary Rate')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="QOSOutbound" [options]="options" [merge]="outPrimaryOption" (chartInit)="onOutPrimaryChartInit($event)" [loading]="loading2" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>QoS Inbound Downgraded Rate</span>
+         <div class="pdf-chart">
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('InboundDowngrade',selectedTime,'QoS Inbound Downgraded Rate')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('InboundDowngrade',selectedTime,'QoS Inbound Downgraded Rate')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="InboundDowngrade" [options]="options" [merge]="inDowngradedOption" (chartInit)="onInDowngradedChartInit($event)" [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>QoS Outbound Downgraded Rate</span>
+         <div class="pdf-chart">
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('OutboundDowngrade',selectedTime,'QoS Outbound Downgraded Rate')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('OutboundDowngrade',selectedTime,'QoS Outbound Downgraded Rate')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts  id="OutboundDowngrade" [options]="options" [merge]="outDowngradedOption" (chartInit)="onOutDowngradedChartInit($event)" [loading]="loading2" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>QoS Inbound Discarded</span>
+         <div class="pdf-chart">
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('InboundDiscard',selectedTime,'QoS Inbound Discarded')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('InboundDiscard',selectedTime,'QoS Inbound Discarded')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="InboundDiscard" [options]="options" [merge]="inDiscardedOption" (chartInit)="onInDiscardedChartInit($event)" [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>QoS Outbound Discarded</span>
+         <div class="pdf-chart">
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('OutboundDiscard',selectedTime,'QoS Outbound Discarded')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('OutboundDiscard',selectedTime,'QoS Outbound Discarded')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="OutboundDiscard" [options]="options" [merge]="outDiscardedOption" (chartInit)="onOutDiscardedChartInit($event)" [loading]="loading2" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>QoS Inbound Loss</span>
+         <div class="pdf-chart">
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('Inboundloss',selectedTime,'QoS Inbound Loss')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('Inboundloss',selectedTime,'QoS Inbound Loss')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="Inboundloss" [options]="options2" [merge]="inPktLossOption" (chartInit)="onInPktLossChartInit($event)" [loading]="loading3" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+  <div class="col-lg-12 col-xl-6">
+    <nb-card size="medium">
+      <nb-card-header>
+        <span>QoS Outbound Loss</span>
+         <div class="pdf-chart">
+         <nb-icon class="pull-right" icon="printer-outline"
+            (click)="printChart('Outboundloss',selectedTime,'QoS Outbound Loss')" size="small"></nb-icon>
+          <img class="pdf-img" (click)="pdfChart('Outboundloss',selectedTime,'QoS Outbound Loss')"
+            [src]="getTheme()=='default'?'assets/images/eva-custom-pdf.svg' :'assets/images/eva-custom-pdf-white.svg'"
+            alt="">
+            </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div echarts id="Outboundloss" [options]="options2" [merge]="outPktLossOption" (chartInit)="onOutPktLossChartInit($event)" [loading]="loading4" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

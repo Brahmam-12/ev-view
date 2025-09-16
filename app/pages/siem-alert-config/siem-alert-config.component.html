@@ -1,0 +1,21 @@
+<div class="row">
+    <div class="col-md-12">
+      <nb-card>
+        <nb-card-header>
+          <span>SIEM Alert Configuration</span>
+          <!-- <div class ="col-md-3">
+            <ng-select class="custom" [items]="customers" [searchFn]="customSearchFn" bindLabel="name" bindValue="id" name="name"  [(ngModel)]="selectedCustomer" (change)="getData(selectedCustomer)" [clearable]="false" [searchable]="true" placeholder="Select a Customer">
+                  </ng-select>
+      </div>  -->
+            <!-- <nb-select   [(ngModel)]="customers" [(selected)]="default" id="selCustomer" name="selCustomer">
+              <nb-option *ngFor="let customer of customers" [value]="customers.id">{{customers.name}}</nb-option>
+            </nb-select> 
+          </div> -->
+        </nb-card-header>
+        <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="medium">
+          <ng2-smart-table [settings]="settings" [source]="source" (create)="openAddAlert()" (edit)="openEditAlert($event.data)" (delete)="openDeleteAlert($event.data)"></ng2-smart-table>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>
+  

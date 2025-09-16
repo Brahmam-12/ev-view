@@ -1,0 +1,9 @@
+<nb-card size="giant">
+  <nb-card-header>
+    <span>Top Protocols</span>
+    <!-- <button nbButton size="small" status="primary" (click)="getProtocols()">Fetch Data</button> -->
+  </nb-card-header>
+  <nb-card-body>
+    <div echarts [options]="options" [merge]="protocolOption" (chartInit)="onProtocolChartInit($event)" [loading]="loading" [loadingOpts]="loadingOpts" class="echart" style="height: 100%;"></div>
+  </nb-card-body>
+</nb-card>
